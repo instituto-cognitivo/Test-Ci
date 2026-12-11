@@ -1,0 +1,3596 @@
+<!-- Build definitivo GitHub Pages -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Instituto Cognitivo & Perfil de Poder — Test Oficial de CI (40 Preguntas)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #06080F;
+      --bg-mid: #0C1220;
+      --bg-card: rgba(15, 23, 42, 0.76);
+      --bg-card-hover: rgba(20, 30, 54, 0.90);
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.48);
+      --gold: #D4AF37;
+      --gold-bright: #F5C542;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --crimson: #E11D48;
+      --emerald: #10B981;
+      --whatsapp: #25D366;
+      --yape: #742284;
+      --yape-light: #C084FC;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-gold: 0 0 32px rgba(212, 175, 55, 0.16);
+      --shadow-emerald: 0 0 28px rgba(16, 185, 129, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.12), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 95% 20%, rgba(225, 29, 72, 0.08), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 5% 85%, rgba(16, 185, 129, 0.07), transparent 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* TOP NAVBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 8, 15, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 18px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F5C542, #9A7516);
+      color: #06080F;
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+    }
+    .nav-pill.vip-active {
+      border-color: var(--emerald);
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 96px;
+    }
+
+    /* RESUME DRAFT BANNER */
+    .resume-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.15), rgba(16, 185, 129, 0.12));
+      border: 1px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .resume-banner.show { display: flex; }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, rgba(16, 24, 43, 0.92), rgba(8, 12, 24, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 36px 26px;
+      box-shadow: var(--shadow-gold), 0 24px 60px rgba(0,0,0,0.65);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(245, 197, 66, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .authority-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--gold-bright);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: blink 1.6s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .hero h1 {
+      font-size: clamp(27px, 4.4vw, 44px);
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #F5C542, #FFF1B8, #D4AF37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--text-soft);
+      max-width: 600px;
+      margin-bottom: 22px;
+    }
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .metric-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .metric-chip strong { color: var(--gold-bright); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-decoration: none;
+    }
+    .btn-primary-gold {
+      background: linear-gradient(135deg, #F5C542 0%, #D4AF37 55%, #B88A1E 100%);
+      color: #06080F;
+      padding: 15px 24px;
+      font-size: 14.5px;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
+    }
+    .btn-primary-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(245, 197, 66, 0.45);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #25D366 0%, #10B981 100%);
+      color: #04130C;
+      padding: 14px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      box-shadow: var(--shadow-emerald);
+      animation: pulseEmerald 2.2s infinite;
+    }
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    @keyframes pulseEmerald {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45), 0 8px 24px rgba(16, 185, 129, 0.35); }
+      60% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0), 0 8px 24px rgba(16, 185, 129, 0.35); }
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      padding: 12px 18px;
+      font-size: 13.5px;
+    }
+    .btn-outline:hover {
+      background: var(--gold-dim);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text-soft);
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.32);
+      color: #fff;
+    }
+    .btn-yape {
+      background: rgba(116, 34, 132, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      color: #E9D5FF;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+    .btn-yape:hover {
+      background: rgba(116, 34, 132, 0.48);
+    }
+    .btn-block { width: 100%; }
+
+    /* HERO RIGHT CARD */
+    .hero-card {
+      background: rgba(6, 10, 20, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 20px;
+      padding: 22px;
+      position: relative;
+    }
+    .hero-card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #FDA4AF;
+      margin-bottom: 12px;
+    }
+    .hero-card h3 {
+      font-size: 18px;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .iq-scale-preview {
+      margin: 14px 0;
+      display: grid;
+      gap: 8px;
+    }
+    .iq-tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .iq-tier-row.highlight {
+      border-color: rgba(245, 197, 66, 0.45);
+      background: rgba(212, 175, 55, 0.1);
+    }
+    .iq-tier-row strong { color: var(--gold-bright); }
+    .hero-guarantee {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* USER PROFILE STRIP */
+    .profile-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-ring {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(16,185,129,0.2));
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    /* SECTION HEADERS */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: clamp(20px, 3vw, 27px);
+      color: #fff;
+    }
+    .section-head p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+    .free-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* TESTS GRID */
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    .test-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+    }
+    .test-card.unlocked-card {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .test-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .test-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+    .status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .status-open {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .status-locked-res {
+      background: rgba(245, 197, 66, 0.15);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+    }
+    .status-done {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+    .test-badge-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .test-card h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .test-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .test-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-soft);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* VIEWS */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.32s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* QUIZ SCREEN & STICKY TIMER */
+    .quiz-sticky-bar {
+      position: sticky;
+      top: 63px;
+      z-index: 45;
+      background: rgba(10, 15, 28, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .quiz-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .quiz-title-small {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .timer-box.danger {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: var(--crimson);
+      color: #FDA4AF;
+      animation: crimsonPulse 1.1s infinite;
+    }
+    @keyframes crimsonPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+    }
+
+    /* FREE NAVIGATION QUESTION MAP (CI & PSYCH) */
+    .q-map-wrap {
+      max-width: 780px;
+      margin: 0 auto 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .q-map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .q-map-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .q-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .q-dot.answered {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6EE7B7;
+    }
+    .q-dot.current {
+      border-color: var(--gold-bright);
+      background: rgba(245, 197, 66, 0.24);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    /* MILESTONE BANNER */
+    .milestone-banner {
+      display: none;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(225, 29, 72, 0.16));
+      border: 1px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: #FEF3C7;
+      font-size: 13.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .milestone-banner.show { display: flex; }
+
+    /* QUESTION CARD */
+    .quiz-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .q-cat-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .q-text {
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-soft);
+      padding: 15px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: all 0.18s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .opt-btn:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.09);
+      color: #fff;
+    }
+    .opt-btn.selected {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.18);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      color: var(--gold-bright);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--gold-bright);
+      color: #06080F;
+      border-color: var(--gold-bright);
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ILLUSION OF LABOR OVERLAY */
+    .labor-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 7, 13, 0.96);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .labor-overlay.active { display: flex; }
+    .labor-box {
+      max-width: 460px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-gold);
+    }
+    .spinner-gold {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.18);
+      border-top-color: var(--gold-bright);
+      margin: 0 auto 20px;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .labor-steps {
+      text-align: left;
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .labor-step.done { color: #6EE7B7; }
+    .labor-step.current { color: var(--gold-bright); font-weight: 600; }
+
+    /* RESULT PAYWALL & UNLOCKED REPORT */
+    .result-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .dossier-card {
+      background: linear-gradient(165deg, rgba(16, 23, 41, 0.94), rgba(8, 12, 23, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-gold), 0 24px 60px rgba(0,0,0,0.6);
+      margin-bottom: 22px;
+    }
+    .dossier-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      margin-bottom: 20px;
+    }
+    .exp-id {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .urgency-strip {
+      background: rgba(225, 29, 72, 0.13);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #FECDD3;
+    }
+
+    /* ZEIGARNIK PRE-DIAGNOSIS */
+    .pre-diag-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .pre-diag-box h4 {
+      color: #6EE7B7;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 8px;
+    }
+    .pre-diag-box p { font-size: 14px; color: var(--text-soft); }
+
+    /* BLURRED LOCKED VAULT */
+    .locked-vault {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: rgba(6, 10, 20, 0.85);
+      margin-bottom: 22px;
+    }
+    .blurred-fake-report {
+      padding: 28px 22px;
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .vault-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(6, 8, 15, 0.72), rgba(6, 8, 15, 0.93));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+    }
+    .lock-emblem {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.22), rgba(212, 175, 55, 0.08));
+      border: 2px solid var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px rgba(245, 197, 66, 0.3);
+    }
+
+    /* YAPE / PLIN FRICTIONLESS BOX */
+    .yape-box {
+      background: linear-gradient(135deg, rgba(116, 34, 132, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* TWO-TIER OFFER */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .offer-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .offer-card.recommended {
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1.5px solid var(--gold-bright);
+      position: relative;
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.15);
+    }
+    .rec-ribbon {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: linear-gradient(90deg, #F5C542, #D4AF37);
+      color: #06080F;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .price-anchor {
+      font-size: 13px;
+      color: #6EE7B7;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .offer-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+    .offer-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* UNLOCK INPUT BOX */
+    .unlock-box {
+      background: rgba(6, 10, 20, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .unlock-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .input-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-field:focus {
+      border-color: var(--gold-bright);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .unlock-row .input-field { flex: 1; min-width: 190px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    .code-msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
+
+    /* UNLOCKED FULL REPORT */
+    .score-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.22), rgba(6, 8, 15, 0.92));
+      border: 3px solid var(--gold-bright);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 0 26px rgba(245, 197, 66, 0.25);
+    }
+    .score-circle strong {
+      font-size: 32px;
+      line-height: 1;
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+    }
+    .score-circle span {
+      font-size: 10.5px;
+      color: var(--text-soft);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+    .dim-bars { display: grid; gap: 14px; margin: 20px 0; }
+    .dim-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--text-soft);
+    }
+    .dim-bar-track {
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      border-radius: 999px;
+    }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .insight-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .insight-box h4 {
+      font-size: 13px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .insight-box p { font-size: 13.5px; color: var(--text-soft); }
+
+    /* PERMANENT LINK & SHARE BAR */
+    .share-tools-box {
+      margin-top: 22px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .share-tools-box h4 {
+      color: var(--gold-bright);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* CROSS DIAGNOSIS MASTER CARD */
+    .cross-card {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.14), rgba(16, 185, 129, 0.09), rgba(10, 15, 28, 0.95));
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* INTEGRAL PROFILE GRID */
+    .integral-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .integral-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .integral-item.is-unlocked {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 6, 12, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      max-width: 520px;
+      width: 100%;
+      background: #0D1426;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-gold), 0 24px 60px rgba(0,0,0,0.75);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .code-output-card {
+      background: rgba(6, 10, 20, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .code-big {
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+      margin: 6px 0 10px;
+    }
+
+    /* SOCIAL PROOF TOAST ("Acción verificada") */
+    .social-toast {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 80;
+      max-width: 345px;
+      background: rgba(11, 17, 32, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-left: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 12px 15px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .social-toast.show { transform: translateY(0); opacity: 1; }
+    .toast-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .toast-body strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6EE7B7;
+      margin-bottom: 2px;
+    }
+    .toast-body p { font-size: 12.5px; color: var(--text-main); line-height: 1.35; }
+    .toast-body span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* COPY FEEDBACK TOAST */
+    .mini-feedback {
+      position: fixed;
+      top: 78px;
+      right: 18px;
+      z-index: 150;
+      background: #064E3B;
+      border: 1px solid var(--emerald);
+      color: #ECFDF5;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .mini-feedback.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .score-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .social-toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+      .brand-text span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandLogoTrigger" onclick="handleBrandTap()">
+        <div class="brand-mark">CI</div>
+        <div class="brand-text">
+          <strong>INSTITUTO COGNITIVO</strong>
+          <span>Evaluación de CI & Perfil Psicológico</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-pill" id="btnPerfilIntegral" onclick="openIntegralView()">
+          📊 Perfil Integral (<span id="navCompletedCount">0</span>/10)
+        </button>
+        <button class="nav-pill" id="btnUserBadge" onclick="openUserModal()">
+          👤 <span id="navUserName">Ingresar datos</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="viewHome" class="view active">
+
+      <!-- AUTO-SAVE RESUME BANNER -->
+      <div class="resume-banner" id="resumeBanner">
+        <div>
+          <strong style="color:var(--gold-bright); font-size:14px;">⚡ Tienes una evaluación pausada sin terminar</strong>
+          <div style="font-size:12.5px; color:var(--text-soft);" id="resumeBannerDesc">Tus respuestas se guardaron automáticamente.</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary-gold" style="padding:9px 16px; font-size:13px;" onclick="resumeSavedDraft()">Retomar Ahora →</button>
+          <button class="btn btn-ghost" style="padding:9px 12px; font-size:12px;" onclick="discardSavedDraft()">Descartar</button>
+        </div>
+      </div>
+
+      <!-- HERO: GANCHO PRINCIPAL CI -->
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="authority-badge">
+              <span class="live-dot"></span>
+              Evaluación Oficial Cronometrada • 2026
+            </div>
+            <h1>Mide tu <span>Coeficiente Intelectual (CI)</span> con Precisión Real</h1>
+            <p class="hero-sub">
+              Solo el <strong>2.1% de la población</strong> supera los 130 puntos en razonamiento lógico, numérico, verbal y espacial bajo presión de tiempo. Realiza la prueba completa de <strong>40 reactivos en 25 minutos</strong> totalmente abierta y descubre tu percentil real.
+            </p>
+            <div class="hero-metrics">
+              <div class="metric-chip">🧠 <strong>40 Preguntas</strong> Verificadas</div>
+              <div class="metric-chip">⏱️ <strong>25:00 min</strong> Cronómetro Real</div>
+              <div class="metric-chip">🔓 <strong>10 Evaluaciones</strong> Abiertas</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button class="btn btn-primary-gold" onclick="startTest('ci')">
+                🚀 Iniciar Test Oficial de CI Ahora
+              </button>
+              <button class="btn btn-outline" onclick="scrollToComplementarios()">
+                Explorar 9 Pruebas Psicológicas ↓
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <span class="hero-card-tag">Escala Psicométrica Estándar</span>
+            <h3>¿En qué franja está tu mente?</h3>
+            <p style="font-size:12.5px; color:var(--text-muted);">
+              Tu expediente genera tu CI estimado, percentil poblacional, enlace permanente y tarjeta descargable.
+            </p>
+            <div class="iq-scale-preview">
+              <div class="iq-tier-row highlight">
+                <span>130 – 148 CI</span>
+                <strong>Top 2% • Mente Superior</strong>
+              </div>
+              <div class="iq-tier-row">
+                <span>115 – 129 CI</span>
+                <strong style="color:#6EE7B7;">Alta Capacidad Analítica</strong>
+              </div>
+              <div class="iq-tier-row">
+                <span>95 – 114 CI</span>
+                <strong style="color:#CBD5E1;">Promedio Funcional</strong>
+              </div>
+              <div class="iq-tier-row">
+                <span>&lt; 95 CI</span>
+                <strong style="color:#FDA4AF;">Potencial por Entrenar</strong>
+              </div>
+            </div>
+            <div class="hero-guarantee">
+              <span>🛡️</span>
+              <span>Realiza las <strong>10 pruebas gratis</strong> con auto-guardado. Al terminar, solicita tu código único intransferible mediante aporte voluntario para abrir tu informe y conservar tu link permanente.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER PROGRESS STRIP -->
+      <div class="profile-strip">
+        <div class="profile-left">
+          <div class="avatar-ring" id="homeAvatar">?</div>
+          <div>
+            <div style="font-weight:700; font-size:15px;" id="homeUserTitle">Expediente Sin Identificar</div>
+            <div style="font-size:12.5px; color:var(--text-muted);" id="homeUserSub">
+              Completa tus evaluaciones y guarda tu expediente automáticamente.
+            </div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Progreso del Expediente Integral</span>
+            <strong style="color:var(--gold-bright);" id="homeProgressLabel">0 de 10 completados</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="homeProgressBar"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline" onclick="openIntegralView()">Ver Mi Expediente</button>
+      </div>
+
+      <!-- FEATURED CI TEST CARD -->
+      <div class="section-head">
+        <div>
+          <h2>Evaluación Principal — Coeficiente Intelectual</h2>
+          <p>4 áreas cognitivas de alto rigor con cronómetro sincronizado al reloj real, navegación libre y alertas cada 5 y 10 minutos.</p>
+        </div>
+        <span class="free-pill">✓ Abierto para realizar gratis</span>
+      </div>
+      <div id="ciHeroCardSlot" style="margin-bottom: 36px;"></div>
+
+      <!-- 9 COMPLEMENTARY PSYCHOLOGICAL TESTS -->
+      <div class="section-head" id="secComplementarios">
+        <div>
+          <h2>9 Evaluaciones Psicológicas de Poder y Profundidad</h2>
+          <p>15 preguntas intensas en cada evaluación (135 reactivos adicionales) que cruzan liderazgo, estrategia fría, Tríada Oscura, Sesgo de Confirmación, blindaje emocional y sombra.</p>
+        </div>
+        <span class="free-pill">🔓 Todas abiertas • Código único por expediente</span>
+      </div>
+
+      <div class="tests-grid" id="psychTestsGrid"></div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ RUNNER ==================== -->
+    <section id="viewQuiz" class="view">
+      <div class="quiz-sticky-bar">
+        <div class="quiz-bar-top">
+          <div>
+            <div class="quiz-title-small" id="quizHeaderTitle">Test Oficial de CI</div>
+            <div style="font-size:12px; color:var(--text-muted);" id="quizHeaderSub">Pregunta 1 de 40</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="timer-box" id="quizTimerBox" style="display:none;">
+              ⏱️ <span id="quizTimerText">25:00</span>
+            </div>
+            <button class="btn btn-ghost" style="padding:7px 12px; font-size:12px;" onclick="confirmExitQuiz()">Guardar y Salir</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- FREE NAVIGATION QUESTION MAP -->
+      <div class="q-map-wrap">
+        <div class="q-map-head" onclick="toggleQuestionMap()">
+          <span>🧭 <strong>Mapa de Preguntas</strong> (toca cualquier número para saltar o revisar)</span>
+          <span id="qMapToggleText">Ocultar ▲</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+
+      <!-- MILESTONE BANNER (5, 10, 15, 20, 24 min) -->
+      <div class="milestone-banner" id="milestoneBanner">
+        <div id="milestoneText"></div>
+        <button onclick="hideMilestone()" style="background:none; border:none; color:#FEF3C7; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="quiz-card">
+        <span class="q-cat-pill" id="qCatPill">Razonamiento</span>
+        <div class="q-text" id="qText">Cargando pregunta...</div>
+        <div class="options-list" id="qOptions"></div>
+        <div class="quiz-nav">
+          <button class="btn btn-ghost" id="btnPrevQ" onclick="prevQuestion()">← Anterior</button>
+          <span style="font-size:12px; color:var(--text-muted);" id="qAnsweredCount">0 respondidas</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="btnSkipQ" onclick="skipQuestion()" style="display:none;">Saltar por ahora</button>
+            <button class="btn btn-primary-gold" style="padding:11px 22px; font-size:14px;" id="btnNextQ" onclick="nextQuestion()">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULT (LOCKED OR UNLOCKED) ==================== -->
+    <section id="viewResult" class="view">
+      <div class="result-wrap" id="resultContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: INTEGRAL PROFILE ==================== -->
+    <section id="viewIntegral" class="view">
+      <div class="result-wrap" id="integralContainer"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong>Instituto Cognitivo & Perfil de Poder</strong> • Evaluación Psicométrica y Perfil Conductual</p>
+    <p style="margin-top:6px;">Activación de códigos únicos confidenciales con <strong>Isaac Escobedo</strong> vía WhatsApp Oficial.</p>
+  </footer>
+
+  <!-- USER DATA MODAL -->
+  <div class="modal-backdrop" id="userModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="color:var(--gold-bright); font-size:19px;">Registro de Expediente</h3>
+        <button onclick="closeUserModal()" style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">
+        Ingresa tus datos una sola vez para emitir tus IDs de expediente, generar tu código único intransferible y tu enlace permanente de resultados.
+      </p>
+      <form id="userForm" onsubmit="saveUserAndContinue(event)">
+        <div class="form-group">
+          <label for="inputNombre">Nombre completo *</label>
+          <input class="input-field" id="inputNombre" type="text" placeholder="Ej. Carlos Mendoza" required />
+        </div>
+        <div class="form-group">
+          <label for="inputContacto">Tu WhatsApp o correo de contacto *</label>
+          <input class="input-field" id="inputContacto" type="text" placeholder="Ej. +51 987 654 321" required />
+        </div>
+        <button type="submit" class="btn btn-primary-gold btn-block" style="margin-top:8px;">
+          Guardar y Continuar a la Evaluación →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRIVATE ADMIN CODE GENERATOR MODAL (ONLY FOR ISAAC ESCOBEDO) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="color:var(--gold-bright); font-size:18px;">🔐 Generador Privado — Isaac Escobedo</h3>
+        <button onclick="closeAdminModal()" style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- PIN LOCK -->
+      <div id="adminPinGate">
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+          Acceso restringido para emitir códigos únicos e intransferibles vinculados a cada ID de expediente.
+        </p>
+        <div class="form-group">
+          <label for="adminPinInput">PIN de Administrador</label>
+          <input class="input-field" id="adminPinInput" type="password" placeholder="Ingresa tu PIN" onkeydown="if(event.key==='Enter') unlockAdminPanel()" />
+        </div>
+        <button class="btn btn-primary-gold btn-block" onclick="unlockAdminPanel()">Ingresar al Generador</button>
+        <div class="code-msg" id="adminPinMsg"></div>
+      </div>
+
+      <!-- GENERATOR PANEL -->
+      <div id="adminGeneratorBody" style="display:none;">
+        <p style="font-size:12.5px; color:var(--text-soft); margin-bottom:14px;">
+          Pega el <strong>ID de Expediente</strong> que te envió el usuario por WhatsApp (ej. <code>EXP-CI-48291</code> o <code>EXP-USR-50214</code>) para generar sus claves únicas.
+        </p>
+        <div class="form-group">
+          <label for="admExpInput">ID de Expediente del cliente *</label>
+          <input class="input-field" id="admExpInput" type="text" placeholder="EJ: EXP-CI-48291" style="text-transform:uppercase; font-weight:700;" oninput="generateAdminCodes()" />
+        </div>
+        <div class="form-group">
+          <label for="admClientName">Nombre del cliente (opcional, para el mensaje de WhatsApp)</label>
+          <input class="input-field" id="admClientName" type="text" placeholder="Ej. Carlos" oninput="generateAdminCodes()" />
+        </div>
+
+        <div id="admOutputWrap" style="display:none;">
+          <div class="code-output-card">
+            <div style="font-size:11.5px; color:var(--gold); font-weight:700; text-transform:uppercase;">1. Código Único Individual (Solo abre ese test)</div>
+            <div class="code-big" id="admIndivCode">—</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('indivCode')">📋 Copiar Código</button>
+              <button class="btn btn-emerald" style="animation:none; padding:8px 12px; font-size:12px;" onclick="copyAdminText('indivMsg')">💬 Copiar Respuesta WhatsApp</button>
+            </div>
+          </div>
+
+          <div class="code-output-card" style="border-color: var(--emerald);">
+            <div style="font-size:11.5px; color:#6EE7B7; font-weight:700; text-transform:uppercase;">2. Código Único Maestro VIP (Abre los 10 tests para este usuario)</div>
+            <div class="code-big" style="color:#6EE7B7;" id="admVipCode">—</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('vipCode')">📋 Copiar Código VIP</button>
+              <button class="btn btn-emerald" style="animation:none; padding:8px 12px; font-size:12px;" onclick="copyAdminText('vipMsg')">💬 Copiar Respuesta WhatsApp VIP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILLUSION OF LABOR OVERLAY -->
+  <div class="labor-overlay" id="laborOverlay">
+    <div class="labor-box">
+      <div class="spinner-gold"></div>
+      <h3 style="color:var(--gold-bright); font-size:19px; margin-bottom:6px;">Procesando Evaluación</h3>
+      <p style="font-size:13px; color:var(--text-muted);" id="laborSubtitle">No cierres esta ventana...</p>
+      <div class="labor-steps">
+        <div class="labor-step" id="lStep1">⏳ Verificando consistencia de respuestas...</div>
+        <div class="labor-step" id="lStep2">⏳ Calibrando curva psicométrica y percentiles...</div>
+        <div class="labor-step" id="lStep3">⏳ Detectando patrones ocultos y sesgos cognitivos...</div>
+        <div class="labor-step" id="lStep4">⏳ Sellando Expediente Confidencial...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF TOAST ("Acción verificada") -->
+  <div class="social-toast" id="socialToast">
+    <div class="toast-check">✓</div>
+    <div class="toast-body">
+      <strong>Acción verificada</strong>
+      <p id="toastMsg">Valeria R. (Arequipa) desbloqueó su Test de CI</p>
+      <span id="toastTime">Hace 2 minutos</span>
+    </div>
+  </div>
+
+  <!-- MINI COPY FEEDBACK -->
+  <div class="mini-feedback" id="miniFeedback">✓ Copiado al portapapeles</div>
+
+  <!-- HIDDEN CANVAS FOR VIRAL RESULT CARD EXPORT -->
+  <canvas id="shareCardCanvas" width="1080" height="1350" style="display:none;"></canvas>
+
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN CENTRAL (Editable por Isaac Escobedo)
+       ========================================================================= */
+    const CONFIG = {
+      appsScriptUrl: "https://script.google.com/macros/s/AKfycbxfl28KXlwYcAZ89ZryMKxtjXTVIZzOt0kdX6U9E7MGnJpQr9pgJPFDRQeUGHf6uBL-QA/exec",
+      whatsappNumber: "51930201691",
+      yapePlinDisplay: "930 201 691",
+      yapePlinRaw: "930201691",
+      advisorName: "Isaac Escobedo",
+      suggestedIndivOffer: "Aporte voluntario sugerido: desde S/ 10 (o el monto que elijas)",
+      suggestedVipOffer: "Aporte voluntario sugerido VIP: desde S/ 25 (Acceso Total 10 Tests)",
+      ciDurationSeconds: 25 * 60, // 25 minutos exactos
+      // Clave secreta para derivar códigos únicos por expediente (NO compartir)
+      secretSalt: "ISAAC-COGNITIVO-PODER-2026-V2",
+      // PIN para abrir el generador privado (5 toques en el logo CI o añadiendo #admin-isaac a la URL)
+      adminPin: "2026"
+    };
+
+    /* =========================================================================
+       BANCO COMPLETO DE 175 PREGUNTAS (40 CI + 9x15 COMPLEMENTARIOS)
+       ========================================================================= */
+    const CI_QUESTIONS = [{"cat": "Numérica", "q": "¿Qué número continúa la secuencia? 2, 6, 12, 20, 30, ___", "opts": ["38", "40", "42", "44"], "ans": 2}, {"cat": "Numérica", "q": "Encuentra el número que falta: 3, 9, 27, 81, ___", "opts": ["162", "243", "216", "270"], "ans": 1}, {"cat": "Numérica", "q": "¿Qué número sigue en la serie? 1, 1, 2, 3, 5, 8, 13, ___", "opts": ["18", "20", "21", "23"], "ans": 2}, {"cat": "Numérica", "q": "Completa la serie alterna: 100, 95, 85, 70, 50, ___", "opts": ["25", "30", "20", "35"], "ans": 0}, {"cat": "Numérica", "q": "Si 5 máquinas fabrican 5 piezas en 5 minutos, ¿cuántos minutos tardarán 100 máquinas en fabricar 100 piezas?", "opts": ["100 minutos", "20 minutos", "5 minutos", "1 minuto"], "ans": 2}, {"cat": "Numérica", "q": "Un bate y una pelota cuestan $1.10 en total. El bate cuesta $1.00 más que la pelota. ¿Cuánto cuesta la pelota?", "opts": ["$0.10", "$0.05", "$0.15", "$0.01"], "ans": 1}, {"cat": "Numérica", "q": "¿Qué número completa la secuencia? 4, 7, 13, 25, 49, ___", "opts": ["96", "97", "98", "99"], "ans": 1}, {"cat": "Numérica", "q": "Si en un estanque los lirios duplican su tamaño cada día y tardan 48 días en cubrir todo el estanque, ¿en qué día cubrieron la mitad?", "opts": ["Día 24", "Día 36", "Día 46", "Día 47"], "ans": 3}, {"cat": "Numérica", "q": "Encuentra el valor que falta: 2, 5, 11, 23, 47, ___", "opts": ["94", "95", "91", "89"], "ans": 1}, {"cat": "Numérica", "q": "¿Cuál es el 15% del 20% de 1,000?", "opts": ["30", "35", "300", "15"], "ans": 0}, {"cat": "Lógica", "q": "Todos los estrategas son analíticos. Algunos analíticos son impulsivos. Entonces se deduce con certeza que:", "opts": ["Algunos estrategas son impulsivos", "Ningún estratega es impulsivo", "No se puede asegurar si algún estratega es impulsivo", "Todos los impulsivos son estrategas"], "ans": 2}, {"cat": "Lógica", "q": "Si A es mayor que B, C es menor que B y D es mayor que A, ¿quién ocupa el segundo lugar de mayor a menor?", "opts": ["D", "A", "B", "C"], "ans": 1}, {"cat": "Lógica", "q": "En una carrera adelantas al que va en segundo lugar. ¿En qué posición quedas ahora?", "opts": ["Primero", "Segundo", "Tercero", "Empatado en primero"], "ans": 1}, {"cat": "Lógica", "q": "Si ayer hubiese sido mañana, hoy sería viernes. ¿Qué día es realmente hoy?", "opts": ["Miércoles", "Jueves", "Domingo", "Sábado"], "ans": 2}, {"cat": "Lógica", "q": "Ningún X es Y. Todos los Z son X. Por lo tanto:", "opts": ["Algunos Z son Y", "Ningún Z es Y", "Todos los Y son Z", "Algunos Y no son X, pero podrían ser Z"], "ans": 1}, {"cat": "Lógica", "q": "Tres cajas están mal etiquetadas: 'Oro', 'Plata' y 'Mezcla'. Solo puedes sacar UNA moneda de UNA caja para corregir todas las etiquetas. ¿De cuál caja debes sacarla?", "opts": ["De la etiquetada 'Oro'", "De la etiquetada 'Plata'", "De la etiquetada 'Mezcla'", "Es matemáticamente imposible con un solo intento"], "ans": 2}, {"cat": "Lógica", "q": "Si llueve, la calle se moja. La calle está mojada. ¿Qué podemos concluir lógicamente?", "opts": ["Seguro que llovió", "No llovió", "Pudo haber llovido o haberse mojado por otra causa", "Está a punto de llover"], "ans": 2}, {"cat": "Lógica", "q": "El hermano de mi tío no es mi tío. ¿Quién es?", "opts": ["Mi primo", "Mi abuelo", "Mi padre", "Mi cuñado"], "ans": 2}, {"cat": "Lógica", "q": "En una habitación hay 4 personas. Cada una saluda con la mano exactamente una vez a todas las demás. ¿Cuántos apretones de manos hubo en total?", "opts": ["4", "6", "8", "12"], "ans": 1}, {"cat": "Lógica", "q": "Si todos los códigos rojos son seguros y el archivo K no es seguro, entonces:", "opts": ["El archivo K es un código rojo", "El archivo K no es un código rojo", "Algunos archivos no seguros son códigos rojos", "No hay suficiente información"], "ans": 1}, {"cat": "Verbal", "q": "ARQUITECTO es a PLANO como COMPOSITOR es a:", "opts": ["Instrumento", "Partitura", "Concierto", "Sonido"], "ans": 1}, {"cat": "Verbal", "q": "¿Cuál palabra NO pertenece al grupo por su naturaleza lógica?", "opts": ["Perspicaz", "Astuto", "Sagaz", "Inocuo"], "ans": 3}, {"cat": "Verbal", "q": "EFÍMERO es a PERPETUO como LATENTE es a:", "opts": ["Oculto", "Manifiesto", "Profundo", "Silencioso"], "ans": 1}, {"cat": "Verbal", "q": "Selecciona el sinónimo más preciso de 'PRAGMÁTICO':", "opts": ["Idealista", "Práctico y orientado a resultados", "Dramático", "Indeciso"], "ans": 1}, {"cat": "Verbal", "q": "ANTÍDOTO es a VENENO como BÁLSAMO es a:", "opts": ["Herida", "Médico", "Planta", "Peligro"], "ans": 0}, {"cat": "Verbal", "q": "Si ordenas las letras 'A R G E T E S A T', obtienes un término relacionado con:", "opts": ["Un mineral precioso", "Un planificador táctico", "Una constelación", "Un instrumento óptico"], "ans": 1}, {"cat": "Verbal", "q": "¿Qué palabra completa mejor la analogía? CAUSA : EFECTO :: PREMISA : ___", "opts": ["Duda", "Conclusión", "Pregunta", "Silencio"], "ans": 1}, {"cat": "Verbal", "q": "¿Cuál es el antónimo directo de 'PROLIJO' en el sentido de extenso y detallado en exceso?", "opts": ["Conciso", "Ordenado", "Elegante", "Metódico"], "ans": 0}, {"cat": "Verbal", "q": "BRÚJULA es a ORIENTACIÓN como BALANZA es a:", "opts": ["Metal", "Equilibrio", "Comercio", "Altura"], "ans": 1}, {"cat": "Verbal", "q": "Identifica la relación correcta: 'El silencio estratégico suele comunicar más que la defensa apresurada'. ¿Qué implica la frase?", "opts": ["Nunca se debe hablar en una negociación", "Justificarse rápido suele percibirse como debilidad", "Quien calla siempre oculta una mentira", "Hablar mucho garantiza convencer a otros"], "ans": 1}, {"cat": "Espacial", "q": "Un cubo sólido de 3×3×3 se pinta por completo de rojo en su exterior y luego se corta en 27 cubitos de 1×1×1. ¿Cuántos cubitos NO tienen ninguna cara pintada?", "opts": ["0", "1", "6", "8"], "ans": 1}, {"cat": "Espacial", "q": "En el mismo cubo de 3×3×3 pintado por fuera, ¿cuántos cubitos pequeños tienen exactamente 3 caras pintadas?", "opts": ["4", "6", "8", "12"], "ans": 2}, {"cat": "Espacial", "q": "Si miras un reloj analógico en un espejo y marca las 3:15, ¿qué hora real es?", "opts": ["8:45", "9:45", "8:15", "9:15"], "ans": 0}, {"cat": "Espacial", "q": "Caminas 10 km al Norte, luego 10 km al Este, luego 10 km al Sur y finalmente 10 km al Oeste. ¿A qué distancia estás del punto de partida (en un plano)?", "opts": ["40 km", "20 km", "10 km", "0 km"], "ans": 3}, {"cat": "Espacial", "q": "Si doblas una hoja cuadrada a la mitad dos veces (formando un cuadrado de 1/4) y cortas exactamente la esquina que corresponde al centro original, al desdoblarla verás:", "opts": ["4 agujeros en las esquinas", "1 agujero en el centro", "2 agujeros en los bordes", "La hoja dividida en 4 partes"], "ans": 1}, {"cat": "Espacial", "q": "¿Cuántos grados recorre la manecilla de las horas de un reloj desde las 12:00 hasta las 3:30?", "opts": ["90°", "105°", "110°", "120°"], "ans": 1}, {"cat": "Espacial", "q": "Un caracol sube un pozo de 10 metros. Cada día sube 3 metros y cada noche resbala 2 metros. ¿En qué día alcanza la cima por primera vez?", "opts": ["Día 10", "Día 9", "Día 8", "Día 7"], "ans": 2}, {"cat": "Espacial", "q": "Si giras la letra mayúscula 'N' 90 grados en sentido horario, ¿a qué letra se parece más?", "opts": ["M", "Z", "W", "H"], "ans": 1}, {"cat": "Espacial", "q": "Tienes una balanza de dos platillos y 9 monedas idénticas, pero 1 es ligeramente más pesada. ¿Cuál es el mínimo número de pesadas garantizadas para encontrarla?", "opts": ["1 pesada", "2 pesadas", "3 pesadas", "4 pesadas"], "ans": 1}, {"cat": "Espacial", "q": "¿Cuál es la cantidad mínima de cortes rectos necesarios para dividir un pastel cilíndrico en 8 porciones iguales (permitiendo corte horizontal)?", "opts": ["3 cortes", "4 cortes", "6 cortes", "8 cortes"], "ans": 0}];
+    const PSYCH_TESTS = [{"id": "alfa", "prefix": "ALF", "cluster": "poder", "badge": "Liderazgo y Dominancia", "icon": "👑", "title": "Test del Alfa", "subtitle": "Evalúa tu jerarquía natural, temple bajo presión y capacidad real de liderar entornos hostiles.", "duration": "4 min", "dimLabels": ["Presencia y Autoridad", "Resiliencia al Conflicto", "Autonomía Estratégica"], "questions": [["Al entrar a una sala donde nadie se conoce, ¿cuál es tu reacción automática?", ["Busco un lugar discreto y observo sin llamar atención", "Saludo a quien esté más cerca para romper el hielo", "Evalúo quién tiene influencia y me acerco con seguridad", "Marco presencia desde el inicio y dirijo la dinámica grupal"]], ["Cuando alguien cuestiona tu criterio frente a un grupo, tú:", ["Cedo rápido para evitar incomodidad", "Me justifico dando muchas explicaciones", "Escucho con calma y rebato con un dato preciso", "Mantengo silencio dos segundos y devuelvo el marco a mi favor"]], ["Ante una crisis inesperada donde todos entran en pánico:", ["Espero a que alguien con más experiencia decida", "Intento calmar a los demás aunque también dude", "Analizo opciones rápidas y propongo un plan concreto", "Asumo el mando sin pedir permiso y asigno tareas claras"]], ["¿Cómo manejas el rechazo en negocios o relaciones?", ["Me afecta días enteros y dudo de mi valor", "Me incomoda, pero trato de no demostrarlo", "Lo proceso como información útil y ajusto mi enfoque", "No lo tomo personal; paso al siguiente objetivo de inmediato"]], ["Si notas que una norma del grupo es ineficiente pero todos la obedecen:", ["La cumplo igual para no generar roces", "La comento en privado con alguien de confianza", "Propongo una mejora formal cuando haya oportunidad", "La rompo de forma calculada y demuestro mejores resultados"]], ["En una negociación importante, cuando la otra parte guarda silencio incómodo:", ["Hablo rápido y hago una concesión para llenar el vacío", "Reitero mi oferta con tono más suave", "Sostengo la mirada con tranquilidad hasta que hablen", "Uso el silencio para aumentar la presión y mejorar mi posición"]], ["¿Qué papel juega la aprobación ajena en tus decisiones clave?", ["Es decisiva; necesito sentir respaldo antes de actuar", "Me importa bastante lo que piense mi círculo cercano", "La escucho como referencia, pero decido por mi cuenta", "Irrelevante; priorizo resultados y principios propios"]], ["Cuando un aliado comete un error que perjudica tu proyecto:", ["Lo dejo pasar para no dañar la relación", "Me molesto internamente pero no lo confronto directo", "Le señalo el fallo en privado y exigimos corrección", "Establezco consecuencias claras y reasigno responsabilidades"]], ["¿Cómo reaccionas ante la competencia directa en tu campo?", ["Me genera ansiedad e intento evitar chocar", "Me enfoco en lo mío esperando que no me afecte", "Estudio sus movimientos para superar su estándar", "Me motiva; la competencia afila mi ventaja y acelera mi dominio"]], ["Al negociar tu tiempo o tarifa profesional:", ["Suelo cobrar menos o ceder por miedo a perder la oportunidad", "Acepto rebajas si insisten un poco", "Defiendo mi valor explicando el beneficio concreto", "Fijo condiciones firmes; quien no las cumple, no trabaja conmigo"]], ["Cuando recibes una crítica dura pero parcialmente cierta:", ["Me desanimo y pierdo impulso", "Me pongo a la defensiva al instante", "Filtro el tono, extraigo lo útil y corrijo", "Agradezco la información fría y la convierto en ventaja competitiva"]], ["En tu círculo social o laboral, ¿quién define realmente el rumbo de los planes?", ["Casi siempre me adapto a lo que decide la mayoría", "Opino, pero suelo ceder si otro insiste", "Influyo con frecuencia y co-lidero las decisiones", "Casi siempre termino marcando la agenda y los tiempos"]], ["¿Cómo manejas tus impulsos emocionales cuando te provocan?", ["Exploto o me bloqueo visiblemente", "Me cuesta disimular que me alteraron", "Contengo la reacción y respondo de forma medida", "Mantengo frialdad absoluta; nunca cedo mi control emocional"]], ["Frente a una meta ambiciosa con alto riesgo de fracaso:", ["Prefiero un camino seguro aunque pague menos", "Avanzo solo si tengo garantías casi totales", "Calculo el riesgo máximo aceptable y ejecuto", "Asumo la presión; el riesgo calculado es el precio de la cima"]], ["¿Cuál frase refleja mejor tu relación con el poder personal?", ["Prefiero la paz antes que asumir responsabilidades grandes", "El poder es útil, pero desgasta demasiado", "El poder es una herramienta para proteger mi libertad", "Si no ocupas tu espacio de poder, otro decidirá tu destino"]]]}, {"id": "maquiavelismo", "prefix": "MAQ", "cluster": "poder", "badge": "Estrategia Fría", "icon": "♟️", "title": "Maquiavelismo Táctico", "subtitle": "Mide tu capacidad de lectura política, cálculo a largo plazo y frialdad estratégica en escenarios competitivos.", "duration": "4 min", "dimLabels": ["Cálculo a Largo Plazo", "Lectura de Incentivos", "Control de Información"], "questions": [["Antes de confiar en alguien nuevo en un entorno competitivo, tú:", ["Confío de entrada hasta que me demuestren lo contrario", "Soy amable pero mantengo cautela básica", "Observo sus incentivos ocultos más que sus palabras", "Pongo pequeñas pruebas discretas para medir su lealtad real"]], ["Respecto a tus verdaderos planes y objetivos ambiciosos:", ["Los cuento con entusiasmo a casi todo el mundo", "Los comparto con amigos y colegas cercanos", "Solo revelo lo estrictamente necesario según a quién hablo", "Mantengo opacidad total hasta que el resultado sea irreversible"]], ["Si descubres una debilidad clave de un rival en un proyecto:", ["La ignoro porque no me gusta aprovechar fallos ajenos", "La anoto mentalmente pero prefiero no usarla", "La reservo como defensa por si intenta perjudicarme", "La incorporo a mi estrategia para neutralizarlo en el momento exacto"]], ["¿Qué opinas de decir siempre el 100% de lo que piensas?", ["Es obligatorio; la transparencia total siempre es mejor", "Es bueno, aunque a veces hay que suavizar el tono", "La honestidad selectiva evita enemigos innecesarios", "Quien muestra todas sus cartas pierde la partida antes de empezar"]], ["Cuando necesitas que alguien con más autoridad apruebe tu idea:", ["La presento tal cual y espero que reconozca su mérito", "Insisto en por qué es justa y beneficiosa para todos", "La adapto a sus intereses personales para que gane crédito", "Hago que sienta que la idea nació de su propia visión"]], ["¿Cómo manejas una alianza que dejó de ser útil pero no es abiertamente hostil?", ["La mantengo igual por costumbre o culpa", "Me alejo poco a poco sin explicar nada", "Reduzco mi inversión y diversifico contactos clave", "Extraigo el último beneficio mutuo y cierro en buenos términos sin quemar puentes"]], ["Al evaluar las promesas de un socio o jefe, te guías principalmente por:", ["Su buena intención y el tono en que lo dice", "Su reputación general entre otras personas", "Su historial previo de cumplimiento concreto", "Lo que le conviene hacer si nadie lo está vigilando"]], ["Si un conflicto entre terceros ocurre cerca de tu área de influencia:", ["Intento reconciliarlos de inmediato para que haya paz", "Me mantengo al margen y no presto atención", "Analizo quién saldrá fortalecido para alinear mi postura", "Capitalizo el vacío de poder posicionándome como la opción estable"]], ["¿Qué tan fácil te resulta sonreír y ser cordial con alguien que sabes que no te aprecia?", ["Imposible; se me nota todo en la cara", "Me incomoda mucho y prefiero evitarlo", "Mantengo trato profesional sin mostrar emociones", "Lo trato con cortesía impecable mientras preparo mi ventaja"]], ["Cuando cometes un error estratégico importante:", ["Lo confieso de inmediato a todos aunque pierda autoridad", "Me frustro y trato de justificar las circunstancias", "Contengo el daño rápido antes de comunicar la versión final", "Redirijo la narrativa hacia la solución y protejo mi posicionamiento"]], ["¿Qué pesa más al tomar una decisión difícil que afecta a tu equipo?", ["Que nadie se sienta herido emocionalmente", "Mantener el consenso aunque se pierda eficiencia", "Lograr el objetivo equilibrando el costo humano", "El resultado final; la eficacia está por encima de la popularidad"]], ["Cuando alguien te hace un favor inesperado:", ["Lo acepto feliz sin pensar más allá", "Agradezco y busco devolverlo pronto por cortesía", "Me pregunto qué espera obtener en el futuro", "Calculo el costo oculto de la deuda antes de aceptarlo"]], ["En una negociación donde tienes información que la otra parte desconoce:", ["La comparto por sentido de equidad", "Doy pistas para que el trato sea balanceado", "Me la reservo y dejo que valoren según sus propios datos", "Dosifico la información estratégicamente para maximizar mi margen"]], ["¿Cómo planificas tus movimientos importantes?", ["Sobre la marcha, según lo que siento en el día", "Con metas generales a corto plazo", "Anticipando dos o tres escenarios posibles", "Mapeando incentivos, riesgos, aliados y salidas de emergencia"]], ["Para ti, la reputación personal es:", ["Un reflejo espontáneo de ser buena persona", "Algo que se construye trabajando duro en silencio", "Un activo clave que debe cuidarse deliberadamente", "Un arma estratégica que abre puertas antes de que llegues"]]]}, {"id": "darwinismo", "prefix": "DAR", "cluster": "poder", "badge": "Supervivencia y Élite", "icon": "🦁", "title": "Darwinismo Social", "subtitle": "Analiza tu mentalidad frente a la competencia extrema, meritocracia dura y adaptación en mercados despiadados.", "duration": "4 min", "dimLabels": ["Adaptabilidad Brutal", "Orientación al Mérito", "Instinto Competitivo"], "questions": [["Cuando cambia bruscamente una regla del mercado o tu industria:", ["Me quejo porque el sistema es injusto", "Espero a ver si vuelve a ser como antes", "Aprendo las nuevas reglas más rápido que el promedio", "Aprovecho el caos de los lentos para capturar su cuota"]], ["¿Cuál es tu visión real sobre el éxito económico y social?", ["Depende casi por completo de la suerte o el origen", "Es una mezcla de esfuerzo y circunstancias externas", "Quien desarrolla habilidades escasas siempre asciende", "El entorno premia al más adaptable, implacable y disciplinado"]], ["Si un colega con menor rendimiento exige el mismo reconocimiento que tú:", ["No digo nada para mantener buen ambiente", "Me molesta en silencio pero sigo igual", "Demuestro con métricas claras la diferencia de aporte", "Exijo diferenciación directa o busco un entorno que pague resultados"]], ["Cuando atraviesas una etapa de escasez o fracaso severo:", ["Siento que el mundo está en mi contra y me paralizo", "Busco consuelo emocional antes de actuar", "Recorto distracciones y entro en modo ejecución estricta", "Me vuelvo más peligroso y enfocado; la presión saca mi mejor versión"]], ["¿Qué haces con relaciones o hábitos que frenan tu crecimiento?", ["Los mantengo por apego o nostalgia", "Sé que me restan, pero me cuesta cortarlos", "Establezco límites claros y reduzco el contacto", "Los elimino sin remordimiento; el lastre hunde cualquier ascenso"]], ["¿Cómo ves la comodidad y la estabilidad absoluta?", ["Es mi objetivo principal en la vida", "Es deseable una vez logrado lo básico", "Es agradable por pausas breves, pero puede adormecerte", "Es una trampa que atrofia el instinto y te vuelve reemplazable"]], ["Frente a alguien claramente superior a ti en una habilidad valiosa:", ["Siento envidia o me intimido", "Lo admiro de lejos pensando que tiene talento innato", "Lo estudio a fondo para replicar sus métodos", "Lo disecciono, aprendo su ventaja y diseño cómo superarlo"]], ["¿Cuál crees que es el mayor error de la mayoría de personas?", ["No tener suficiente apoyo del entorno", "No encontrar su pasión verdadera", "Postergar decisiones difíciles por miedo", "Esperar justicia o rescate en un mundo gobernado por resultados"]], ["Cuando un proyecto no da señales de viabilidad tras suficiente prueba:", ["Sigo insistiendo por apego emocional al esfuerzo invertido", "Espero un milagro antes de cerrar", "Analizo la pérdida y pivoto hacia algo más rentable", "Corto la hemorragia de inmediato y reasigno recursos al ganador"]], ["¿Qué papel tiene la disciplina cuando no tienes motivación?", ["Si no tengo ganas, casi siempre lo dejo para después", "Hago lo mínimo indispensable para cumplir", "Me obligo a avanzar aunque rinda un poco menos", "La motivación es irrelevante; ejecuto el sistema sin negociar conmigo"]], ["En una jerarquía laboral o empresarial, ¿qué determina realmente quién sube?", ["La antigüedad y seguir las instrucciones al pie de la letra", "Caerle bien a todo el equipo", "Resolver problemas que otros evitan", "Generar valor irremplazable y controlar palancas decisivas"]], ["Si pudieras elegir entre un salario seguro promedio o ingresos variables sin techo por resultados:", ["Salario seguro sin dudarlo", "Seguro con un pequeño bono ocasional", "Variable si tengo respaldo parcial", "Sin techo por resultados; confío en mi capacidad de producir"]], ["¿Cómo reaccionas al ver que alguien más joven o nuevo te supera?", ["Me siento desplazado e injustamente tratado", "Busco defectos en su trabajo para consolarme", "Reconozco qué está haciendo mejor y actualizo mi enfoque", "Lo tomo como alerta inmediata para elevar mi estándar al doble"]], ["Respecto a la victimización frente a los problemas personales:", ["Es comprensible explicar por qué otros causaron nuestra situación", "A veces hace falta desahogarse bastante", "Sirve poco; tarde o temprano hay que hacerse cargo", "Es veneno mental; la responsabilidad total es la única vía al poder"]], ["¿Cuál metáfora describe mejor tu filosofía de progreso?", ["Cada quien florece a su propio ritmo sin competir", "Todos deberíamos avanzar juntos al mismo paso", "Es una maratón donde la resistencia define el podio", "Es un ecosistema selectivo: evolucionas rápido o te desplazan"]]]}, {"id": "manipulacion", "prefix": "MAN", "cluster": "defensa", "badge": "Blindaje Mental", "icon": "🎭", "title": "Manipulación Emocional", "subtitle": "Diagnostica tu resistencia al chantaje afectivo, culpa inducida, gaslighting y presión psicológica intensa.", "duration": "4 min", "dimLabels": ["Inmunidad a la Culpa", "Detección de Gaslighting", "Firmeza de Límites"], "questions": [["Cuando alguien te dice 'después de todo lo que hice por ti, me pagas así', tú:", ["Me siento profundamente culpable y cedo de inmediato", "Dudo de mí y trato de compensarlo aunque no tenga razón", "Reconozco el chantaje y separo el favor pasado del límite actual", "Lo desactivo con frialdad: un favor real no compra mi obediencia"]], ["Si una persona distorsiona hechos que recuerdas con claridad y te llama 'exagerado':", ["Empiezo a dudar de mi memoria y pido disculpas", "Me confundo y prefiero cerrar el tema", "Me mantengo firme en los hechos verificables sin alterarme", "Identifico el gaslighting al instante y corto la manipulación de raíz"]], ["Cuando alguien aplica la 'ley del hielo' (silencio punitivo) tras un desacuerdo:", ["Me desespero, escribo varias veces y ruego por arreglarlo", "Me genera mucha ansiedad aunque intente esperar", "Respeto su espacio sin perseguirlo hasta que hable con madurez", "Disfruto la calma; el silencio infantil nunca modifica mis decisiones"]], ["Si te elogian de forma exagerada justo antes de pedirte algo riesgoso:", ["Me halaga tanto que acepto casi sin revisar detalles", "Me siento comprometido y me cuesta decir que no", "Agradezco el halago pero evalúo la petición por separado", "Se enciende mi radar al instante; el exceso de adulación siempre trae agenda"]], ["Al poner un 'no' rotundo a un familiar, pareja o socio insistente:", ["Siento angustia y termino cediendo casi siempre", "Doy largas excusas para suavizar mi negativa", "Digo 'no' con respeto y sin sobre-explicar", "Fijo mi límite en una frase clara y sostengo la incomodidad sin parpadear"]], ["Cuando alguien llora o se victimiza justo cuando le señalas un error grave:", ["Me olvido de su error y termino consolándolo y pidiendo perdón", "Bajo mucho el tono y dejo el problema sin resolver", "Valido su emoción sin retirar el tema central de la mesa", "Mantengo la conversación anclada en los hechos hasta que asuma responsabilidad"]], ["¿Cómo manejas la urgencia artificial ('si no decides ya, pierdes todo')?", ["Decido apresuradamente por miedo a perder o decepcionar", "Me estreso bastante y suelo ceder bajo presión", "Pido pausa obligatoria antes de comprometerme", "Si me presionan por tiempo sin razón lógica, mi respuesta automática es no"]], ["Si notas que alguien alterna afecto intenso con frialdad repentina para desestabilizarte:", ["Me engancho aún más intentando recuperar su versión cariñosa", "Me confunde y espero pacientemente a que cambie", "Observo el patrón intermitente y tomo distancia emocional", "Rompo el ciclo de inmediato; no negocio mi paz con refuerzo intermitente"]], ["Cuando intentan triangular comparándote con otra persona ('él sí lo haría por mí'):", ["Intento demostrar que soy mejor cediendo a lo que piden", "Me duele y me pongo a discutir sobre esa otra persona", "Ignoro la comparación y reitero mi postura", "Respondo con calma: 'entonces acude a esa persona' y cierro la trampa"]], ["¿Qué haces cuando sientes que una conversación está diseñada para hacerte perder los estribos?", ["Caigo en la provocación y termino quedando como el agresor", "Me altero y luego me siento culpable por cómo respondí", "Bajo el ritmo de mi voz y respondo de forma breve y neutra", "Aplico técnica de 'piedra gris': cero combustible emocional para el provocador"]], ["Frente a una promesa rota repetida con disculpas muy emotivas:", ["Creo en el arrepentimiento y doy otra oportunidad igual", "Dudo, pero el discurso emotivo me convence", "Pido cambios verificables antes de restaurar confianza", "Ignoro las palabras y juzgo exclusivamente por patrones de conducta"]], ["Cuando alguien amenaza veladamente con retirarte su apoyo si no obedeces:", ["Hago lo que pide para no perder ese respaldo", "Negocio a medias cediendo parte de mis límites", "Preparo alternativas independientes mientras mantengo mi criterio", "Acepto perder su apoyo antes que vender mi autonomía"]], ["¿Qué tan rápido detectas incoherencias entre tono amable y micro-agresiones?", ["Casi nunca; suelo darme cuenta días después", "Siento incomodidad vaga pero no sé nombrarla", "Las noto rápido y ajusto mi nivel de confianza", "Las detecto en tiempo real y expongo la intención con una pregunta precisa"]], ["Cuando intentan hacerte sentir egoísta por priorizar tu bienestar o tus metas:", ["Me siento mala persona y vuelvo a postergarme", "Dudo mucho y busco aprobación externa", "Entiendo que cuidar mis límites no es egoísmo", "Acepto la etiqueta sin problema si el precio de 'ser bueno' es ser usado"]], ["¿Cuál es tu regla central frente a la presión psicológica?", ["Evitar el conflicto a toda costa", "Tratar de entender siempre las heridas del otro", "Proteger mi criterio sin caer en agresividad", "Quien necesita manipularme para obtener un sí, acaba de ganar un no definitivo"]]]}, {"id": "triada", "prefix": "TRI", "cluster": "profundidad", "badge": "Psicología Oscura", "icon": "🖤", "title": "Tríada Oscura", "subtitle": "Evalúa el equilibrio oculto entre Narcisismo estratégico, Maquiavelismo frío y Psicopatía subclínica bajo estrés.", "duration": "4 min", "dimLabels": ["Narcisismo de Estatus", "Frialdad Instrumental", "Desapego Emocional"], "questions": [["En el fondo, ¿cómo evalúas tu nivel de capacidad frente a la mayoría de personas que conoces?", ["Me siento igual o por debajo de la mayoría", "Tengo buenas cualidades como cualquier otra persona", "Sé que opero por encima del promedio en varios frentes", "Siento con claridad que pertenezco a una categoría superior a la media"]], ["Cuando entras a un entorno prestigioso o exclusivo, tú sientes que:", ["No encajo del todo y prefiero pasar desapercibido", "Me esfuerzo por adaptarme a las normas del lugar", "Estoy cómodo y me relaciono de igual a igual", "Es mi hábitat natural; disfruto ser el centro de admiración o respeto"]], ["Si un desconocido sufre un revés por una decisión claramente irresponsable:", ["Me duele profundamente como si me pasara a mí", "Siento compasión sincera y trato de ayudar", "Lo observo con distancia: cada acción tiene su consecuencia", "No me genera emoción alguna; el error es problema exclusivo suyo"]], ["Cuando necesitas que alguien haga algo difícil por ti:", ["Pido el favor con timidez y me incomoda molestar", "Explico mi necesidad esperando buena voluntad", "Enmarco la solicitud destacando el prestigio o ventaja que obtendrá", "Uso encanto calculado o presión sutil hasta asegurar su colaboración"]], ["¿Cómo reaccionas ante el peligro, la adrenalina o una crisis de alto riesgo?", ["Me paralizo o entro en pánico rápidamente", "Me estreso bastante y busco salir cuanto antes", "Mantengo la cabeza fría mientras resuelvo el problema", "Mi pulso apenas sube; disfruto la claridad mental que trae el riesgo extremo"]], ["Cuando alguien te falta al respeto en público, aunque sea de forma leve:", ["Lo dejo pasar y trato de olvidarlo pronto", "Me duele por dentro pero evito responder", "Marco un límite serio para que no vuelva a repetirse", "No lo olvido jamás; aseguro que pague un costo proporcional en el momento exacto"]], ["¿Qué tan importante es para ti dejar una huella de poder, estatus o reconocimiento?", ["Nada importante; prefiero una vida sencilla y anónima", "Es agradable, pero no dirige mis decisiones", "Bastante importante; trabajo activamente para destacar", "Es esencial; no vine a ser un extra en la historia de otros"]], ["Si tienes que despedir, rechazar o cortar a alguien que ya no rinde:", ["Lo postergo semanas porque me parte el corazón", "Me cuesta mucho y sufro ansiedad días antes", "Lo hago de forma directa y profesional", "Lo ejecuto sin culpa ni remordimiento; los números mandan"]], ["Cuando recibes admiración o halagos públicos:", ["Me incomoda y cambio de tema de inmediato", "Agradezco con modestia", "Me da energía y confirma que voy por el camino correcto", "Lo espero como algo natural; sé que destaco sobre el resto"]], ["¿Qué tan fácil te resulta desconectar tus emociones para tomar una decisión puramente conveniente?", ["Casi imposible; mis sentimientos siempre mandan", "Me cuesta mucho separar el corazón de la lógica", "Puedo hacerlo cuando el escenario lo exige", "Es mi modo por defecto: apago la emoción como un interruptor"]], ["Frente a normas sociales que consideras diseñadas para personas promedio:", ["Las respeto todas rigurosamente sin cuestionar", "Las cumplo por tranquilidad y buena convivencia", "Las sigo en público pero busco atajos inteligentes", "Las veo como reglas para quienes no saben diseñar las suyas"]], ["¿Cómo manejas el aburrimiento en rutinas repetitivas y predecibles?", ["Me da paz; amo las rutinas estables", "Lo tolero bastante bien sin problema", "Me inquieta y busco proyectos desafiantes rápido", "Me asfixia; necesito intensidad, conquista o estímulos de alto voltaje"]], ["Si descubres que alguien está mintiendo en una reunión importante:", ["Me incomodo y prefiero no involucrarme", "Le doy el beneficio de la duda", "Tomo nota mental para no depender de esa persona", "Lo dejo seguir hablando para acumular ventaja y exponerlo cuando me convenga"]], ["Cuando piensas en tus propios errores pasados que perjudicaron a terceros:", ["Cargo culpa durante años y me cuesta perdonarme", "Me arrepiento sinceramente y trato de reparar", "Aprendo la lección práctica y sigo adelante", "No pierdo tiempo en culpa; solo analizo cómo ejecutarlo mejor la próxima vez"]], ["¿Qué rasgo oculto reconoces con más honestidad en tu personalidad?", ["Exceso de sensibilidad ante el dolor ajeno", "Necesidad de llevarme bien con todo el mundo", "Ambición fría combinada con alto autocontrol", "Magnetismo intenso, ego fuerte y cero miedo al conflicto"]]]}, {"id": "sesgo", "prefix": "SES", "cluster": "defensa", "badge": "Lucidez Cognitiva", "icon": "🔍", "title": "Sesgo de Confirmación", "subtitle": "Mide tu nivel real de pensamiento crítico, resistencia a cámaras de eco y capacidad de detectar tus propios autoengaños.", "duration": "4 min", "dimLabels": ["Apertura a Evidencia", "Inmunidad a Cámaras de Eco", "Corrección de Criterio"], "questions": [["Cuando lees un titular en redes que confirma exactamente lo que ya piensas sobre un tema polémico:", ["Lo comparto de inmediato sin abrir la nota completa", "Lo doy por cierto porque coincide con mi experiencia", "Reviso rápidamente la fuente antes de formarme opinión", "Sospecho justamente porque me gusta demasiado y busco la fuente primaria"]], ["Si un dato estadístico sólido contradice una creencia que defiendes hace años:", ["Busco cualquier excusa para desacreditar el estudio", "Lo ignoro porque sé que las estadísticas siempre se manipulan", "Me incomoda, pero reviso la metodología del dato", "Celebro haber detectado un fallo en mi modelo mental y actualizo mi postura"]], ["¿Cómo eliges las cuentas, noticias o personas que sigues para informarte?", ["Solo sigo a quienes piensan exactamente igual que yo", "Casi todos coinciden conmigo y silencio a los que me molestan", "Sigo fuentes variadas aunque prefiero las afines", "Sigo deliberadamente a críticos inteligentes de mis propias ideas"]], ["Al evaluar una inversión o negocio que te entusiasma muchísimo:", ["Solo busco testimonios de éxito para animarme a entrar", "Escucho a quien me apoya y evito a los 'negativos'", "Hago una lista equilibrada de pros y contras", "Diseño un análisis 'pre-mortem' buscando activamente pruebas de por qué podría fallar"]], ["Cuando recuerdas una discusión pasada en la que tuviste conflicto con alguien:", ["Recuerdo con detalle cada fallo del otro y casi ninguno mío", "Siento que tuve el 90% de la razón", "Reconozco que ambos cometimos errores parciales", "Reviso qué evidencia ignoré yo en ese momento por proteger mi ego"]], ["Si una persona que te cae muy mal propone una idea objetivamente buena:", ["La rechazo automáticamente por venir de quien viene", "Le busco defectos pequeños para no darle la razón", "Acepto la idea con cierta incomodidad", "Separo por completo al mensajero del mensaje y respaldo la idea si funciona"]], ["¿Con qué frecuencia cambias de opinión sobre un tema importante tras nueva evidencia?", ["Casi nunca; me enorgullece mantener siempre las mismas ideas", "Muy rara vez, solo si algo extremo ocurre", "Algunas veces al año cuando veo pruebas claras", "Con frecuencia; mi lealtad es hacia la verdad verificable, no hacia mi postura pasada"]], ["Cuando alguien en quien confías mucho te cuenta un rumor impactante:", ["Lo creo al instante y se lo cuento a otros", "Lo tomo como muy probable por quién me lo dijo", "Mantengo reserva hasta escuchar la otra versión", "Pido evidencia concreta antes de integrarlo a mi juicio"]], ["En una decisión de pareja o contratación, cuando alguien te da una 'primera impresión increíble':", ["Ignoro señales de alerta posteriores porque ya sé que es excelente", "Justifico sus primeros fallos pensando que tuvo un mal día", "Observo con calma si sus actos confirman esa impresión", "Desconfío del efecto halo y evalúo con criterios objetivos y verificables"]], ["Si haces una predicción financiera o personal y te equivocas por completo:", ["Culpo a factores externos impredecibles ('nadie podía saberlo')", "Digo que casi acierto y que el principio seguía siendo correcto", "Acepto el fallo y anoto qué variable pasé por alto", "Audito exactamente qué sesgo me cegó para recalibrar mi sistema de decisión"]], ["¿Cómo reaccionas cuando alguien te hace preguntas incisivas que exponen huecos en tu argumento?", ["Me enojo y siento que me están atacando personalmente", "Cambio de tema o subo el tono para no perder", "Me detengo a pensar aunque me cueste admitirlo en vivo", "Agradezco la fricción intelectual y reconozco el hueco al instante"]], ["Cuando buscas información en Google sobre una duda importante:", ["Escribo la pregunta de forma que me salgan resultados que me den la razón", "Hago clic solo en los títulos que confirman mi intuición", "Leo dos o tres artículos de distintos enfoques", "Busco activamente argumentos en contra de mi hipótesis inicial"]], ["Respecto a tu propio criterio, ¿qué tan vulnerable te consideras a los sesgos cognitivos?", ["Yo soy totalmente objetivo; los sesgos le pasan a la gente influenciable", "A veces me distraigo, pero casi siempre veo las cosas como son", "Sé que tengo puntos ciegos y trato de cuidarme", "Asumo que mi cerebro siempre intenta autoengañarme y uso reglas externas para verificar"]], ["Cuando inviertes mucho tiempo o dinero en un proyecto que empieza a mostrar malas métricas:", ["Sigo metiendo más recursos porque no puedo aceptar haber perdido lo anterior", "Espero a ver si la suerte cambia mágicamente", "Fijo una fecha límite de evaluación objetiva", "Ignoro el costo hundido y decido hoy como si empezara desde cero"]], ["¿Cuál frase define mejor la verdadera inteligencia aplicada a decisiones?", ["Defender tus convicciones sin ceder jamás", "Confiar ciegamente en tu instinto siempre", "Escuchar a otros antes de concluir", "Cuestionar con la misma dureza tus propias certezas que las ajenas"]]]}, {"id": "astrologia", "prefix": "AST", "cluster": "profundidad", "badge": "Polaridad Oculta", "icon": "✦", "title": "Compatibilidad Astrológica Oculta", "subtitle": "Explora tu polaridad energética, magnetismo vincular y los arquetipos ocultos que atraes en pareja y alianzas.", "duration": "4 min", "dimLabels": ["Magnetismo Vincular", "Intensidad Kármica", "Afinidad Elemental"], "questions": [["En tus vínculos más intensos, ¿qué patrón suele atraerte primero?", ["Calma, estabilidad y previsibilidad absoluta", "Empatía profunda y conexión emocional suave", "Mente brillante, misterio y conversaciones estimulantes", "Tensión magnética, carácter fuerte y desafío constante"]], ["Cuando sientes una conexión inmediata con alguien desconocido:", ["La tomo con mucha reserva y prefiero ir lento", "Disfruto el momento sin sobreanalizarlo", "Busco descifrar qué lenguaje mental compartimos", "Siento un pulso casi eléctrico difícil de ignorar"]], ["¿Qué elemento refleja mejor tu temperamento en momentos decisivos?", ["Tierra: firme, estructurado y paciente", "Agua: intuitivo, profundo y perceptivo", "Aire: veloz, analítico y desapegado", "Fuego: volcánico, directo y transformador"]], ["En las relaciones de pareja o socios cercanos, tu mayor temor oculto es:", ["El caos, la inestabilidad o los cambios bruscos", "No ser comprendido a nivel emocional profundo", "Sentirme atrapado, controlado o aburrido", "La traición, la tibieza o perder respeto mutuo"]], ["¿Cómo percibes las señales sutiles o 'corazonadas' sobre una persona?", ["Solo confío en datos concretos y hechos probados", "A veces tengo intuiciones, pero no siempre les hago caso", "Mi primera lectura energética suele acertar casi siempre", "Leo intenciones ocultas antes de que la otra persona hable"]], ["¿Qué tipo de personalidad suele chocar más fuerte contigo?", ["Personas caóticas e impredecibles", "Personas excesivamente frías o insensibles", "Personas rígidas que no aceptan ideas nuevas", "Personas débiles, indecisas o que intentan dominarme sin mérito"]], ["En el terreno afectivo, cuando te entregas de verdad:", ["Soy constante, protector y busco construir a largo plazo", "Soy devoto, sensible y percibo cada cambio de ánimo", "Soy leal mientras exista admiración intelectual y espacio", "Soy intenso, posesivo de la lealtad y todo o nada"]], ["¿Qué papel juega el misterio en tu atracción hacia alguien?", ["Prefiero total claridad desde el primer día", "Un poco de misterio es agradable, pero prefiero confianza", "Me fascina descifrar mentes complejas y reservadas", "Sin profundidad oculta ni tensión mental, pierdo interés rápido"]], ["Cuando un vínculo importante se rompe definitivamente:", ["Me cuesta soltar las rutinas y tardo en recomponerme", "Vivo un duelo profundo pero aprendo de la herida", "Racionalizo el cierre y transformo la experiencia", "Corto de raíz, muto internamente y renazco irreconocible"]], ["¿Qué admiras más en un aliado o pareja ideal?", ["Lealtad inquebrantable y estabilidad real", "Ternura genuina y conexión del alma", "Agudeza mental, humor inteligente y libertad", "Ambición, fuerza de carácter y complicidad impenetrable"]], ["En reuniones sociales, ¿qué energía suelen percibir los demás en ti?", ["Serenidad confiable y pies en la tierra", "Calidez acogedora y escucha profunda", "Carisma ágil, curiosidad y frescura", "Presencia magnética, enigmática e imposible de ignorar"]], ["¿Cuál suele ser el punto de fricción que más repites en tus vínculos?", ["Resistencia a cambiar cuando algo ya me funciona", "Dar demasiado y esperar que adivinen lo que siento", "Desconectarme mentalmente cuando hay exceso de drama", "Luchas de poder silenciosas y exigencia extrema"]], ["Cuando miras el cielo nocturno o atraviesas ciclos de cambio profundo:", ["Pienso en metas concretas para los próximos meses", "Siento nostalgia y reflexión sobre mis vínculos", "Conecto ideas grandes sobre el destino y los patrones", "Siento certeza interna de que estoy entrando a una fase superior"]], ["En la intimidad emocional, ¿qué te hace bajar la guardia realmente?", ["Demostraciones constantes de coherencia en el tiempo", "Sentir refugio emocional sin juicios", "Conversaciones sin filtros a las 2 de la mañana", "Ver fortaleza real combinada con lealtad absoluta hacia mí"]], ["Si tu energía vincular fuera un sello arquetípico, sería:", ["El Guardián: solidez y refugio inamovible", "El Oráculo: intuición y profundidad emocional", "El Alquimista: mente aguda y transformación", "El Eclipse: magnetismo intenso y destino compartido"]]]}, {"id": "ims", "prefix": "IMS", "cluster": "poder", "badge": "Influencia & Persuasión", "icon": "🕸️", "title": "Índice de Manipulación Social", "subtitle": "Mide tu nivel real de persuasión, ingeniería social, lectura de masas y capacidad de moldear percepciones.", "duration": "4 min", "dimLabels": ["Ingeniería de Percepción", "Persuasión Verbal", "Lectura de Masas"], "questions": [["Cuando necesitas convencer a un grupo escéptico de una idea:", ["Explico los datos de forma neutral y espero que decidan", "Intento apelar al sentido común con amabilidad", "Estructuro argumentos adaptados a los miedos y deseos del grupo", "Primero gano a los dos líderes informales y el resto sigue por inercia"]], ["¿Qué tan consciente eres del efecto de tu tono de voz, pausas y lenguaje corporal?", ["No pienso en eso; hablo de forma totalmente espontánea", "Lo cuido un poco solo en entrevistas o eventos formales", "Ajusto mi postura y ritmo según la persona frente a mí", "Calibro pausas, contacto visual y encuadre para dirigir la emoción"]], ["Si quieres obtener información valiosa en una conversación casual:", ["Pregunto directamente aunque pueda parecer invasivo", "Espero a que la otra persona quiera contarlo", "Hago preguntas abiertas y muestro interés genuino", "Lanzo una afirmación levemente inexacta para que me corrijan revelando todo"]], ["Cuando alguien se resiste a una propuesta tuya:", ["Me retiro rápido para no insistir", "Repito los mismos argumentos con más énfasis", "Pregunto cuál es su verdadera objeción oculta", "Valido su objeción, reencuadro el riesgo de no actuar y presento dos salidas"]], ["¿Qué tanto influyes en la opinión que otros forman sobre una tercera persona o marca?", ["Casi nada; prefiero no opinar", "Doy mi punto de vista solo si me preguntan", "Mis comentarios bien elegidos suelen cambiar percepciones", "Sé plantar una duda o elogio sutil que redefine cómo todos la ven"]], ["Al presentar un producto, servicio o propuesta de valor:", ["Enumero características técnicas y el precio", "Explico por qué es de buena calidad", "Conecto la oferta con el estatus o alivio inmediato del cliente", "Creo contraste, urgencia percibida y hago que el 'sí' parezca su decisión obvia"]], ["¿Con qué facilidad logras que alguien hable de sí mismo y baje la guardia en minutos?", ["Me cuesta romper el hielo con desconocidos", "Depende mucho de si la otra persona es extrovertida", "Suelo generar confianza rápida escuchando con atención", "Uso espejeo sutil y validación precisa; en 5 minutos me cuentan sus secretos"]], ["Cuando detectas qué estatus o validación busca alguien:", ["No le doy importancia a eso", "Evito tocar esos temas para no parecer falso", "Lo tengo en cuenta para mantener buena relación", "Lo convierto en la palanca principal para alinear sus acciones con mi objetivo"]], ["En discusiones grupales donde hay posturas divididas:", ["Prefiero escuchar en silencio", "Defiendo un bando abiertamente", "Propongo un punto medio razonable", "Sintetizo las posturas añadiendo mi propuesta como el 'consenso natural'"]], ["¿Cómo utilizas la escasez o exclusividad en tus acuerdos?", ["Nunca; siempre estoy disponible para todos", "Solo cuando realmente tengo agenda llena", "Marco límites de tiempo y cupos para elevar el valor percibido", "Administro mi disponibilidad con precisión quirúrgica para multiplicar deseo"]], ["Cuando cometes un pequeño fallo social o de negocio frente a otros:", ["Me pongo nervioso y pido disculpas repetidas", "Intento ocultarlo esperando que nadie lo note", "Lo reconozco con naturalidad y sigo adelante", "Lo convierto en humor controlado o señal de autenticidad que aumenta confianza"]], ["¿Qué tan bien predices cómo reaccionará alguien ante una noticia antes de dársela?", ["A menudo me sorprenden sus reacciones", "A veces acierto con personas muy cercanas", "Suelo anticipar bastante bien su respuesta emocional", "Preparo el contexto previo para moldear exactamente cómo recibirán la noticia"]], ["Al escribir un mensaje decisivo por WhatsApp o correo:", ["Escribo rápido lo primero que se me ocurre", "Reviso ortografía y trato de ser amable", "Cuido la estructura para dejar claro qué espero", "Diseño cada frase, orden y cierre para provocar la respuesta exacta que busco"]], ["¿Qué piensas sobre la frase 'la percepción importa más que la realidad en el corto plazo'?", ["Me parece falsa; los hechos siempre hablan solos", "Solo aplica en política o publicidad", "Tiene mucho de verdad en negocios y liderazgo", "Es una ley operativa: quien controla el marco narrativo controla el resultado"]], ["¿Cuál es tu verdadera fortaleza al interactuar con personas difíciles?", ["Paciencia para soportar la situación", "Empatía para entender su postura", "Firmeza para mantener mi posición", "Capacidad de redirigir su ego hasta que colaboren con mi plan"]]]}, {"id": "sombra", "prefix": "SOM", "cluster": "profundidad", "badge": "Psicología Profunda", "icon": "🌘", "title": "Tu Arquetipo de Sombra", "subtitle": "Saca a la luz los patrones inconscientes, impulsos reprimidos y mecanismos ocultos que sabotean tu máximo éxito.", "duration": "4 min", "dimLabels": ["Autosabotaje Oculto", "Tensión de Control", "Impulso Reprimido"], "questions": [["Cuando estás a punto de cerrar un logro grande que llevas tiempo buscando:", ["Avanzo con fluidez hasta completarlo sin fricción", "Siento nervios normales pero mantengo el foco", "Aparece una duda repentina o distracción que retrasa el cierre", "Siento un impulso extraño de perfeccionarlo todo o boicotearlo al final"]], ["¿Qué emoción te resulta más difícil admitir que sientes hacia personas exitosas?", ["Ninguna; celebro el éxito ajeno con genuina calma", "A veces una leve comparación pasajera", "Incomodidad por sentir que debería estar mucho más lejos", "Una rabia silenciosa o crítica feroz que oculto tras indiferencia"]], ["Cuando alguien te decepciona profundamente, tu reacción interna oculta es:", ["Tristeza breve y aceptación rápida", "Me alejo un tiempo pero puedo perdonar fácil", "Guardo distancia fría y reviso cada detalle de lo ocurrido", "Acumulo resentimiento silencioso y fantaseo con demostrar mi superioridad"]], ["¿Cómo manejas el perfeccionismo en tus proyectos clave?", ["Prefiero avanzar hecho que perfecto", "Reviso lo importante sin estancarme", "Retraso lanzamientos por miedo a críticas o errores mínimos", "Me paralizo exigiendo perfección imposible para no exponerme al juicio"]], ["Cuando nadie te observa y estás completamente solo con tus pensamientos:", ["Siento paz y claridad mental", "Repaso pendientes cotidianos sin mayor tensión", "Mi mente me exige más y minimiza lo que ya logré", "Una voz interna dura me critica con estándares implacables"]], ["¿Cuál es tu reacción secreta cuando pierdes el control de una situación?", ["Me adapto rápido y suelto lo que no depende de mí", "Me inquieta un poco pero logro calmarme", "Siento ansiedad intensa e intento forzar soluciones", "Me invade furia fría o bloqueo total hasta recuperar el mando"]], ["En tus metas más ambiciosas, ¿qué suele detenerte realmente en el fondo?", ["Solo falta de tiempo o recursos técnicos", "Dudas ocasionales sobre el mejor método", "Miedo oculto a fracasar en público y perder estatus", "Miedo inconsciente a lo que exigirá sostener ese nivel de éxito"]], ["Cuando recibes un cumplido sincero sobre tu talento o resultados:", ["Lo recibo con gratitud y naturalidad", "Agradezco aunque me da algo de pudor", "Lo minimizo pensando que 'no fue para tanto'", "Desconfío de la intención o siento que aún soy un fraude"]], ["¿Qué papel juega la procrastinación en tareas que sabes que cambiarían tu vida?", ["Casi nunca postergo lo verdaderamente importante", "Postergo solo cuando estoy agotado físicamente", "Lleno mi día de tareas menores para evitar el paso decisivo", "Dejo lo más grande para el último límite buscando adrenalina de crisis"]], ["Si observas lo que más te irrita en otras personas:", ["Me molesta un momento y lo olvido rápido", "Suele ser simplemente falta de educación básica", "A veces noto que me irrita lo que yo mismo me prohíbo hacer", "Detesto con intensidad la debilidad o arrogancia que temo ver en mí"]], ["Cuando alcanzas una meta importante, ¿cuánto te dura la satisfacción?", ["La disfruto plenamente durante semanas", "Me alegro unos días y luego sigo", "Apenas unas horas; enseguida veo lo que falta", "Casi cero; siento vacío inmediato y subo la vara con dureza"]], ["¿Cómo manejas pedir ayuda cuando estás realmente desbordado?", ["Pido apoyo con naturalidad sin sentirme menos", "Me cuesta un poco pero lo hago si hace falta", "Prefiero resolverlo solo aunque me desgaste el doble", "Jamás muestro vulnerabilidad; siento que pedir ayuda es rendirse"]], ["Frente a oportunidades de crecimiento que te sacan de tu identidad actual:", ["Las tomo con entusiasmo y flexibilidad", "Las evalúo con calma antes de decidir", "Siento vértigo porque implican dejar atrás versiones cómodas de mí", "Me aferro a viejos problemas conocidos porque al menos sé controlarlos"]], ["¿Qué impulso reprimido reconoces más en ti bajo estrés extremo?", ["Simplemente ganas de descansar un día", "Necesidad de aislarme temporalmente", "Deseo de mandar todo al diablo y desaparecer", "Obsesión por controlar cada variable o destruir lo que no funciona"]], ["Si pudieras integrar tu 'lado oscuro' en lugar de ocultarlo, ¿qué desbloquearías?", ["Mayor calma y orden diario", "Mejor comunicación con mi entorno", "Seguridad para cobrar y exigir lo que valgo sin culpa", "Una fuerza imparable sin autosabotaje ni miedo al poder propio"]]]}];
+
+    const ALL_TESTS_META = [
+      {
+        id: "ci",
+        prefix: "CI",
+        cluster: "cognitivo",
+        badge: "Evaluación Principal • Cronometrada",
+        icon: "🧠",
+        title: "Test Oficial de Coeficiente Intelectual (CI)",
+        subtitle: "40 preguntas verificadas en 4 dimensiones (Numérica, Lógica, Verbal y Espacial) con reloj sincronizado de 25 minutos.",
+        duration: "25 min",
+        qCount: 40
+      },
+      ...PSYCH_TESTS.map(t => ({
+        id: t.id,
+        prefix: t.prefix,
+        cluster: t.cluster,
+        badge: t.badge,
+        icon: t.icon,
+        title: t.title,
+        subtitle: t.subtitle,
+        duration: t.duration,
+        qCount: t.questions.length
+      }))
+    ];
+
+    /* =========================================================================
+       MOTOR DE CÓDIGOS ÚNICOS INTRANSFERIBLES POR EXPEDIENTE + FIRMA DE URL
+       ========================================================================= */
+    function fnvHash32(str, seed) {
+      let h = (seed >>> 0) || 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function encodeAlphaNum(num, len) {
+      const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // Sin 0/O/1/I para evitar errores al escribir
+      let out = "";
+      let n = num >>> 0;
+      for (let i = 0; i < len; i++) {
+        out += alphabet[n % alphabet.length];
+        n = Math.floor(n / alphabet.length) ^ ((i + 7) * 13);
+      }
+      return out;
+    }
+
+    function computeUniqueCode(expId, type) {
+      // type: "IND" o "VIP"
+      const cleanExp = String(expId || "").trim().toUpperCase();
+      const baseStr = `${CONFIG.secretSalt}|${type}|${cleanExp}`;
+      const h1 = fnvHash32(baseStr, 0x811c9dc5);
+      const h2 = fnvHash32(cleanExp + "|" + CONFIG.secretSalt + "|" + type, 0x9e3779b1);
+      const part1 = encodeAlphaNum(h1, 4);
+      const part2 = encodeAlphaNum(h2, 4);
+      return `${type}-${part1}-${part2}`;
+    }
+
+    function computeShareSignature(compactObj) {
+      const sigSource = `${CONFIG.secretSalt}|SHARE|${compactObj.e}|${compactObj.t}|${compactObj.p}|${compactObj.n}`;
+      return encodeAlphaNum(fnvHash32(sigSource, 0x517cc1b7), 6);
+    }
+
+    function encodeUrlSafeBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeUrlSafeBase64(b64) {
+      const norm = b64.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = norm.length % 4 ? "=".repeat(4 - (norm.length % 4)) : "";
+      const bin = atob(norm + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function buildPermanentResultUrl(res) {
+      const compact = {
+        v: 2,
+        n: (res.ownerName || state.user.nombre || "Evaluado").slice(0, 60),
+        t: res.testId,
+        e: res.expId,
+        p: res.testId === "ci" ? res.iqScore : res.pct,
+        c: res.testId === "ci" ? res.correct : res.rawSum,
+        u: res.usedSec || 0,
+        d: res.dims.map(x => x.val),
+        dt: res.date || ""
+      };
+      compact.s = computeShareSignature(compact);
+      const encoded = encodeUrlSafeBase64(JSON.stringify(compact));
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?r=${encoded}`;
+    }
+
+    function tryLoadSharedResultFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get("r");
+        if (!raw) return null;
+        const parsed = JSON.parse(decodeUrlSafeBase64(raw));
+        if (!parsed || !parsed.e || !parsed.t || !parsed.s) return null;
+        const expectedSig = computeShareSignature(parsed);
+        if (parsed.s !== expectedSig) return null;
+
+        // Reconstruct full rich result object
+        if (parsed.t === "ci") {
+          const iqScore = Number(parsed.p) || 100;
+          const correct = Number(parsed.c) || 20;
+          const ciMeta = getCiNarrative(iqScore);
+          const dimLabels = ["Razonamiento Numérico", "Deducción Lógica", "Agudeza Verbal", "Visión Espacial y Lateral"];
+          return {
+            testId: "ci",
+            title: "Test Oficial de Coeficiente Intelectual (CI)",
+            ownerName: parsed.n,
+            expId: parsed.e,
+            unlocked: true,
+            fromPermanentLink: true,
+            iqScore,
+            correct,
+            total: 40,
+            pct: Math.round((correct / 40) * 100),
+            usedSec: Number(parsed.u) || 0,
+            percentile: ciMeta.percentile,
+            tier: ciMeta.tier,
+            teaser: ciMeta.teaser,
+            analysis: ciMeta.analysis,
+            strengths: ciMeta.strengths,
+            blindspot: ciMeta.blindspot,
+            dims: dimLabels.map((lbl, idx) => ({ label: lbl, val: (parsed.d && parsed.d[idx]) || 0 })),
+            scoreSummary: `CI ${iqScore} (${correct}/40)`,
+            date: parsed.dt || "Verificado"
+          };
+        } else {
+          const testObj = PSYCH_TESTS.find(x => x.id === parsed.t);
+          if (!testObj) return null;
+          const pct = Number(parsed.p) || 50;
+          const rawSum = Number(parsed.c) || 35;
+          const profile = buildPsychInterpretation(testObj, pct);
+          return {
+            testId: testObj.id,
+            title: testObj.title,
+            ownerName: parsed.n,
+            expId: parsed.e,
+            unlocked: true,
+            fromPermanentLink: true,
+            rawSum,
+            maxSum: 60,
+            pct,
+            tier: profile.tier,
+            teaser: profile.teaser,
+            analysis: profile.analysis,
+            strengths: profile.strengths,
+            blindspot: profile.blindspot,
+            dims: testObj.dimLabels.map((lbl, idx) => ({ label: lbl, val: (parsed.d && parsed.d[idx]) || 0 })),
+            scoreSummary: `${pct}% (${rawSum}/60) - ${profile.tier}`,
+            date: parsed.dt || "Verificado"
+          };
+        }
+      } catch (e) {
+        return null;
+      }
+    }
+
+    /* =========================================================================
+       ESTADO, AUTO-GUARDADO Y DETECCIÓN DE DISPOSITIVO
+       ========================================================================= */
+    const STORAGE_KEY = "instituto_cognitivo_v4_state";
+    const DRAFT_KEY = "instituto_cognitivo_v4_draft";
+
+    let state = loadState();
+    let pendingTestId = null;
+    let sharedUrlResult = null;
+    let qMapOpen = true;
+
+    let activeQuiz = {
+      testId: null,
+      index: 0,
+      answers: [],
+      timerInterval: null,
+      endTimestamp: null,
+      milestonesFired: {}
+    };
+
+    let urgencyInterval = null;
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/Mobi|Android|iPhone|iPad/i.test(ua)) return "Móvil";
+      return "Escritorio";
+    }
+
+    function generateExpId(prefix) {
+      const rnd = Math.floor(10000 + Math.random() * 89999);
+      return `EXP-${prefix}-${rnd}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            user: parsed.user || { nombre: "", contacto: "" },
+            userExpId: parsed.userExpId || generateExpId("USR"),
+            vipUnlocked: !!parsed.vipUnlocked,
+            results: parsed.results || {}
+          };
+        }
+      } catch (e) {}
+      return {
+        user: { nombre: "", contacto: "" },
+        userExpId: generateExpId("USR"),
+        vipUnlocked: false,
+        results: {}
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderAndHomeUI();
+    }
+
+    function saveQuizDraft() {
+      if (!activeQuiz.testId) return;
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          testId: activeQuiz.testId,
+          index: activeQuiz.index,
+          answers: activeQuiz.answers,
+          endTimestamp: activeQuiz.endTimestamp,
+          milestonesFired: activeQuiz.milestonesFired,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function loadQuizDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearQuizDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    }
+
+    function isTestUnlocked(testId) {
+      if (state.vipUnlocked) return true;
+      return !!(state.results[testId] && state.results[testId].unlocked);
+    }
+
+    /* =========================================================================
+       ENVÍO COMPLETO A GOOGLE SHEETS (Incluye Expediente + Dispositivo)
+       ========================================================================= */
+    function sendToGoogleSheets({ testName, expId, puntaje, codigo, estadoPago }) {
+      const device = getDeviceLabel();
+      const payload = {
+        nombre: state.user.nombre || "Anónimo",
+        contacto: state.user.contacto || "Sin contacto",
+        test: `${testName} [${expId}]`,
+        puntaje: `${puntaje} | ${device}`,
+        codigo: codigo || expId,
+        estadoPago: estadoPago || `Pendiente - Bloqueado (${expId})`,
+        expediente: expId,
+        dispositivo: device
+      };
+      try {
+        fetch(CONFIG.appsScriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (err) {
+        console.warn("Envío a Sheets omitido:", err);
+      }
+    }
+
+    /* =========================================================================
+       UTILIDAD COPIAR + FEEDBACK
+       ========================================================================= */
+    function showMiniFeedback(text) {
+      const el = document.getElementById("miniFeedback");
+      el.textContent = text;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyToClipboard(text, feedbackLabel) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showMiniFeedback(feedbackLabel || "✓ Copiado al portapapeles");
+        }).catch(() => fallbackCopy(text, feedbackLabel));
+      } else {
+        fallbackCopy(text, feedbackLabel);
+      }
+    }
+
+    function fallbackCopy(text, feedbackLabel) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showMiniFeedback(feedbackLabel || "✓ Copiado al portapapeles");
+    }
+
+    /* =========================================================================
+       NAVEGACIÓN Y HOME
+       ========================================================================= */
+    function showView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopQuizTimer();
+      stopUrgencyTimer();
+      sharedUrlResult = null;
+      if (window.location.search.includes("r=")) {
+        try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
+      }
+      showView("viewHome");
+      updateHeaderAndHomeUI();
+      checkDraftBanner();
+    }
+
+    function scrollToComplementarios() {
+      const el = document.getElementById("secComplementarios");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function checkDraftBanner() {
+      const draft = loadQuizDraft();
+      const banner = document.getElementById("resumeBanner");
+      if (draft && draft.testId) {
+        const meta = ALL_TESTS_META.find(m => m.id === draft.testId);
+        const answered = (draft.answers || []).filter(a => a !== null).length;
+        const total = (draft.answers || []).length;
+        let extra = "";
+        if (draft.testId === "ci" && draft.endTimestamp) {
+          const left = Math.max(0, Math.round((draft.endTimestamp - Date.now()) / 1000));
+          const m = Math.floor(left / 60);
+          const s = String(left % 60).padStart(2, "0");
+          extra = left > 0 ? ` • Tiempo restante real: ${m}:${s}` : " • El reloj finalizó, listo para calcular";
+        }
+        document.getElementById("resumeBannerDesc").textContent =
+          `${meta ? meta.title : "Evaluación"} — ${answered}/${total} preguntas guardadas${extra}.`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    function resumeSavedDraft() {
+      const draft = loadQuizDraft();
+      if (!draft || !draft.testId) return;
+      launchQuiz(draft.testId, draft);
+    }
+
+    function discardSavedDraft() {
+      clearQuizDraft();
+      checkDraftBanner();
+    }
+
+    function updateHeaderAndHomeUI() {
+      const completedCount = Object.keys(state.results).length;
+      document.getElementById("navCompletedCount").textContent = completedCount;
+
+      const userNameSpan = document.getElementById("navUserName");
+      const userBadge = document.getElementById("btnUserBadge");
+      if (state.user.nombre) {
+        userNameSpan.textContent = state.user.nombre.split(" ")[0];
+        if (state.vipUnlocked) {
+          userBadge.classList.add("vip-active");
+          userNameSpan.textContent += " • VIP";
+        } else {
+          userBadge.classList.remove("vip-active");
+        }
+      } else {
+        userNameSpan.textContent = "Ingresar datos";
+      }
+
+      const avatar = document.getElementById("homeAvatar");
+      const title = document.getElementById("homeUserTitle");
+      const sub = document.getElementById("homeUserSub");
+      if (state.user.nombre) {
+        avatar.textContent = state.user.nombre.trim().charAt(0).toUpperCase();
+        title.textContent = state.user.nombre + (state.vipUnlocked ? " • Pase Maestro VIP Activo" : "");
+        sub.textContent = `Expediente Base: ${state.userExpId} • Contacto: ${state.user.contacto}`;
+      } else {
+        avatar.textContent = "?";
+        title.textContent = "Expediente Sin Identificar";
+        sub.textContent = "Completa tus evaluaciones gratis y guarda tu expediente automáticamente.";
+      }
+
+      document.getElementById("homeProgressLabel").textContent = `${completedCount} de 10 completados`;
+      document.getElementById("homeProgressBar").style.width = `${(completedCount / 10) * 100}%`;
+
+      renderHomeCards();
+    }
+
+    function renderHomeCards() {
+      const ciRes = state.results["ci"];
+      const ciUnlocked = isTestUnlocked("ci");
+      let ciStatusHtml = `<span class="status-tag status-open">🔓 Abierto Gratis</span>`;
+      let ciBtnHtml = `<button class="btn btn-primary-gold" onclick="startTest('ci')">Iniciar Evaluación de CI (40 Preguntas)</button>`;
+
+      if (ciRes && ciUnlocked) {
+        ciStatusHtml = `<span class="status-tag status-done">✓ Desbloqueado • CI ${ciRes.iqScore}</span>`;
+        ciBtnHtml = `
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-emerald" style="animation:none; padding:12px 20px;" onclick="openResultView('ci')">Ver Informe + Link Permanente</button>
+            <button class="btn btn-ghost" onclick="startTest('ci')">Repetir Test</button>
+          </div>`;
+      } else if (ciRes) {
+        ciStatusHtml = `<span class="status-tag status-locked-res">🔒 Listo • ${ciRes.expId}</span>`;
+        ciBtnHtml = `
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-primary-gold" onclick="openResultView('ci')">🔓 Desbloquear Mi Resultado de CI</button>
+            <button class="btn btn-ghost" onclick="startTest('ci')">Volver a Realizar</button>
+          </div>`;
+      }
+
+      document.getElementById("ciHeroCardSlot").innerHTML = `
+        <div class="test-card ${ciUnlocked && ciRes ? 'unlocked-card' : ''}" style="border-color: var(--border-strong); padding: 26px;">
+          <div class="test-card-top">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div class="test-icon" style="width:52px; height:52px; font-size:26px;">🧠</div>
+              <div>
+                <div class="test-badge-sub">Evaluación Principal • Gancho Cognitivo</div>
+                <h3 style="font-size:21px; margin-bottom:2px;">Test Oficial de Coeficiente Intelectual (CI)</h3>
+              </div>
+            </div>
+            ${ciStatusHtml}
+          </div>
+          <p style="font-size:14px; color:var(--text-soft);">
+            Evalúa tu razonamiento <strong>Numérico, Lógico, Verbal y Espacial</strong> con 40 reactivos verificados, reloj real de <strong>25 minutos</strong> (no se altera si bloqueas el celular), navegación libre y alertas en los minutos 5, 10, 15, 20 y 24.
+          </p>
+          <div class="test-meta" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div style="display:flex; gap:16px; flex-wrap:wrap;">
+              <span>📋 <strong>40</strong> preguntas</span>
+              <span>⏱️ <strong>25:00</strong> min</span>
+              <span>🎯 Escala <strong>85 – 148 CI</strong></span>
+            </div>
+            ${ciBtnHtml}
+          </div>
+        </div>
+      `;
+
+      const grid = document.getElementById("psychTestsGrid");
+      grid.innerHTML = PSYCH_TESTS.map(t => {
+        const res = state.results[t.id];
+        const unlocked = isTestUnlocked(t.id);
+        let badge = `<span class="status-tag status-open">🔓 Abierto</span>`;
+        let actionBtn = `<button class="btn btn-outline btn-block" onclick="startTest('${t.id}')">Realizar Test (15 Preguntas)</button>`;
+
+        if (res && unlocked) {
+          badge = `<span class="status-tag status-done">✓ Desbloqueado • ${res.pct}%</span>`;
+          actionBtn = `
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-emerald" style="flex:1; animation:none; padding:11px 14px; font-size:13px;" onclick="openResultView('${t.id}')">Ver Informe</button>
+              <button class="btn btn-ghost" style="padding:11px 12px;" onclick="startTest('${t.id}')">↻</button>
+            </div>`;
+        } else if (res) {
+          badge = `<span class="status-tag status-locked-res">🔒 ${res.expId}</span>`;
+          actionBtn = `
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary-gold" style="flex:1; padding:11px 14px; font-size:13px;" onclick="openResultView('${t.id}')">Desbloquear Resultado</button>
+              <button class="btn btn-ghost" style="padding:11px 12px;" onclick="startTest('${t.id}')">↻</button>
+            </div>`;
+        }
+
+        return `
+          <div class="test-card ${unlocked && res ? 'unlocked-card' : ''}">
+            <div>
+              <div class="test-card-top" style="margin-bottom:12px;">
+                <div class="test-icon">${t.icon}</div>
+                ${badge}
+              </div>
+              <div class="test-badge-sub">${t.badge}</div>
+              <h3>${t.title}</h3>
+              <p>${t.subtitle}</p>
+            </div>
+            <div>
+              <div class="test-meta" style="margin-bottom:14px;">
+                <span>📋 15 preguntas</span>
+                <span>⏱️ ~${t.duration}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       MODAL USUARIO
+       ========================================================================= */
+    function openUserModal() {
+      document.getElementById("inputNombre").value = state.user.nombre || "";
+      document.getElementById("inputContacto").value = state.user.contacto || "";
+      document.getElementById("userModal").classList.add("open");
+    }
+
+    function closeUserModal() {
+      document.getElementById("userModal").classList.remove("open");
+      pendingTestId = null;
+    }
+
+    function saveUserAndContinue(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("inputNombre").value.trim();
+      const contacto = document.getElementById("inputContacto").value.trim();
+      if (!nombre || !contacto) return;
+      state.user = { nombre, contacto };
+      saveState();
+      const toLaunch = pendingTestId;
+      closeUserModal();
+      if (toLaunch) launchQuiz(toLaunch);
+    }
+
+    /* =========================================================================
+       MOTOR DEL QUIZ (AUTO-GUARDADO + RELOJ POR TIMESTAMP + NAVEGACIÓN LIBRE)
+       ========================================================================= */
+    function startTest(testId) {
+      if (!state.user.nombre || !state.user.contacto) {
+        pendingTestId = testId;
+        openUserModal();
+        return;
+      }
+      const existingDraft = loadQuizDraft();
+      if (existingDraft && existingDraft.testId === testId) {
+        launchQuiz(testId, existingDraft);
+      } else {
+        launchQuiz(testId, null);
+      }
+    }
+
+    function launchQuiz(testId, draft) {
+      stopUrgencyTimer();
+      stopQuizTimer();
+      hideSocialToastImmediately();
+
+      const totalQ = testId === "ci" ? CI_QUESTIONS.length : 15;
+      if (draft && draft.testId === testId && Array.isArray(draft.answers) && draft.answers.length === totalQ) {
+        activeQuiz = {
+          testId,
+          index: draft.index || 0,
+          answers: draft.answers,
+          timerInterval: null,
+          endTimestamp: draft.endTimestamp || (testId === "ci" ? Date.now() + CONFIG.ciDurationSeconds * 1000 : null),
+          milestonesFired: draft.milestonesFired || {}
+        };
+      } else {
+        activeQuiz = {
+          testId,
+          index: 0,
+          answers: new Array(totalQ).fill(null),
+          timerInterval: null,
+          endTimestamp: testId === "ci" ? Date.now() + CONFIG.ciDurationSeconds * 1000 : null,
+          milestonesFired: {}
+        };
+      }
+
+      saveQuizDraft();
+
+      const meta = ALL_TESTS_META.find(m => m.id === testId);
+      document.getElementById("quizHeaderTitle").textContent = meta.title;
+      hideMilestone();
+
+      const timerBox = document.getElementById("quizTimerBox");
+      if (testId === "ci") {
+        timerBox.style.display = "inline-flex";
+        timerBox.classList.remove("danger");
+        syncCiClock();
+        activeQuiz.timerInterval = setInterval(syncCiClock, 500);
+      } else {
+        timerBox.style.display = "none";
+      }
+
+      showView("viewQuiz");
+      renderCurrentQuestion();
+    }
+
+    function syncCiClock() {
+      if (!activeQuiz.testId || activeQuiz.testId !== "ci" || !activeQuiz.endTimestamp) return;
+      const secondsLeft = Math.max(0, Math.round((activeQuiz.endTimestamp - Date.now()) / 1000));
+      const elapsed = CONFIG.ciDurationSeconds - secondsLeft;
+
+      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const secs = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("quizTimerText").textContent = `${mins}:${secs}`;
+
+      const timerBox = document.getElementById("quizTimerBox");
+      if (secondsLeft <= 300) {
+        timerBox.classList.add("danger");
+      } else {
+        timerBox.classList.remove("danger");
+      }
+
+      // Hitos acumulativos (>=) a prueba de pantalla bloqueada en celular
+      const milestones = [
+        { sec: 5 * 60,  msg: "⏱️ <strong>Minuto 5:</strong> Buen ritmo inicial. Si una pregunta te frena, puedes saltarla y volver desde el Mapa de Preguntas." },
+        { sec: 10 * 60, msg: "⚡ <strong>Minuto 10:</strong> Llevas 10 minutos. Las preguntas centrales miden precisión bajo fatiga; confía en tu lógica." },
+        { sec: 15 * 60, msg: "🎯 <strong>Minuto 15:</strong> Quedan 10 minutos reales. Acelera el paso para completar hasta la pregunta 40." },
+        { sec: 20 * 60, msg: "🚨 <strong>Minuto 20 (Últimos 5 minutos):</strong> Recta final crítica. Revisa en el Mapa de Preguntas cuáles te faltan antes del cierre automático." },
+        { sec: 24 * 60, msg: "🔥 <strong>¡ÚLTIMO MINUTO (60 segundos)!</strong> Asegura tus respuestas pendientes antes de llegar a 00:00." }
+      ];
+
+      let latestToShow = null;
+      for (const m of milestones) {
+        if (elapsed >= m.sec && !activeQuiz.milestonesFired[m.sec]) {
+          activeQuiz.milestonesFired[m.sec] = true;
+          latestToShow = m.msg;
+          saveQuizDraft();
+        }
+      }
+      if (latestToShow) showMilestone(latestToShow);
+
+      if (secondsLeft <= 0) {
+        stopQuizTimer();
+        finishQuiz(true);
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && activeQuiz.testId === "ci") {
+        syncCiClock();
+      }
+    });
+
+    function stopQuizTimer() {
+      if (activeQuiz.timerInterval) {
+        clearInterval(activeQuiz.timerInterval);
+        activeQuiz.timerInterval = null;
+      }
+    }
+
+    function showMilestone(htmlMsg) {
+      const b = document.getElementById("milestoneBanner");
+      document.getElementById("milestoneText").innerHTML = htmlMsg;
+      b.classList.add("show");
+    }
+
+    function hideMilestone() {
+      document.getElementById("milestoneBanner").classList.remove("show");
+    }
+
+    function toggleQuestionMap() {
+      qMapOpen = !qMapOpen;
+      document.getElementById("qMapGrid").style.display = qMapOpen ? "flex" : "none";
+      document.getElementById("qMapToggleText").textContent = qMapOpen ? "Ocultar ▲" : "Mostrar ▼";
+    }
+
+    function renderQuestionMap() {
+      const grid = document.getElementById("qMapGrid");
+      grid.style.display = qMapOpen ? "flex" : "none";
+      grid.innerHTML = activeQuiz.answers.map((ans, idx) => {
+        const cls = ["q-dot"];
+        if (ans !== null) cls.push("answered");
+        if (idx === activeQuiz.index) cls.push("current");
+        return `<button class="${cls.join(" ")}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function jumpToQuestion(idx) {
+      activeQuiz.index = idx;
+      saveQuizDraft();
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const { testId, index, answers } = activeQuiz;
+      const total = answers.length;
+      const answeredCount = answers.filter(a => a !== null).length;
+
+      document.getElementById("quizHeaderSub").textContent = `Pregunta ${index + 1} de ${total}`;
+      document.getElementById("quizProgressFill").style.width = `${(answeredCount / total) * 100}%`;
+      document.getElementById("qAnsweredCount").textContent = `${answeredCount} / ${total} respondidas`;
+
+      renderQuestionMap();
+
+      let cat = "", qText = "", opts = [];
+      if (testId === "ci") {
+        const q = CI_QUESTIONS[index];
+        cat = `Área ${q.cat} • Reactivo ${index + 1}/40`;
+        qText = q.q;
+        opts = q.opts;
+      } else {
+        const testObj = PSYCH_TESTS.find(t => t.id === testId);
+        const q = testObj.questions[index];
+        cat = `${testObj.badge} • Pregunta ${index + 1}/15`;
+        qText = q[0];
+        opts = q[1];
+      }
+
+      document.getElementById("qCatPill").textContent = cat;
+      document.getElementById("qText").textContent = qText;
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("qOptions").innerHTML = opts.map((optText, i) => `
+        <button class="opt-btn ${answers[index] === i ? 'selected' : ''}" onclick="selectOption(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${optText}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("btnPrevQ").disabled = index === 0;
+      document.getElementById("btnPrevQ").style.opacity = index === 0 ? "0.4" : "1";
+
+      // Navegación libre: permitir saltar sin alerta bloqueante
+      const skipBtn = document.getElementById("btnSkipQ");
+      skipBtn.style.display = (index < total - 1 && answers[index] === null) ? "inline-flex" : "none";
+
+      const nextBtn = document.getElementById("btnNextQ");
+      if (index === total - 1) {
+        nextBtn.textContent = "Finalizar y Generar Expediente ✓";
+      } else {
+        nextBtn.textContent = "Siguiente →";
+      }
+    }
+
+    function selectOption(optIdx) {
+      activeQuiz.answers[activeQuiz.index] = optIdx;
+      saveQuizDraft();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeQuiz.index > 0) {
+        activeQuiz.index--;
+        saveQuizDraft();
+        renderCurrentQuestion();
+      }
+    }
+
+    function skipQuestion() {
+      if (activeQuiz.index < activeQuiz.answers.length - 1) {
+        activeQuiz.index++;
+        saveQuizDraft();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const { index, answers, testId } = activeQuiz;
+      if (index < answers.length - 1) {
+        if (testId !== "ci" && answers[index] === null) {
+          showMiniFeedback("Selecciona una opción o usa 'Saltar por ahora'");
+          return;
+        }
+        activeQuiz.index++;
+        saveQuizDraft();
+        renderCurrentQuestion();
+      } else {
+        const missing = answers.reduce((arr, val, i) => (val === null ? arr.concat(i + 1) : arr), []);
+        if (missing.length > 0) {
+          const ok = confirm(`Te faltan ${missing.length} pregunta(s) sin responder (ej. #${missing.slice(0, 5).join(", ")}). ¿Deseas finalizar de todos modos?`);
+          if (!ok) {
+            jumpToQuestion(missing[0] - 1);
+            return;
+          }
+        }
+        finishQuiz(false);
+      }
+    }
+
+    function confirmExitQuiz() {
+      saveQuizDraft();
+      showMiniFeedback("✓ Progreso guardado automáticamente");
+      goHome();
+    }
+
+    /* =========================================================================
+       INTERPRETACIÓN Y CÁLCULO DE RESULTADOS
+       ========================================================================= */
+    function getCiNarrative(iqScore) {
+      if (iqScore >= 130) {
+        return {
+          percentile: "Top 2% (Percentil 98+)",
+          tier: "Inteligencia Superior / Mente de Élite",
+          teaser: "Se detectó un rendimiento cognitivo excepcional fuera de la curva estándar (franja superior crítica).",
+          analysis: "Tu velocidad para detectar patrones ocultos, resolver lógica formal y proyectar relaciones espaciales te ubica dentro de una minoría cognitiva de alto calibre estratégico.",
+          strengths: "Abstracción rápida, detección de falacias, cálculo mental ágil y visión sistémica bajo estrés.",
+          blindspot: "Riesgo de impaciencia ante entornos lentos o sobreanálisis cuando se requiere ejecución simple."
+        };
+      } else if (iqScore >= 115) {
+        return {
+          percentile: "Top 15% (Percentil 85+)",
+          tier: "Alta Capacidad Analítica",
+          teaser: "Tus resultados te posicionan claramente por encima del promedio poblacional en deducción y resolución bajo presión.",
+          analysis: "Posees una mente afilada capaz de conectar variables complejas con rapidez. Tienes ventaja natural en negociación, estrategia y resolución de problemas técnicos.",
+          strengths: "Pensamiento estructurado, comprensión rápida de sistemas nuevos y sólido rendimiento bajo reloj.",
+          blindspot: "Algunos reactivos de pensamiento lateral o trampa intuitiva pueden hacerte caer si confías en exceso en la primera impresión."
+        };
+      } else if (iqScore >= 98) {
+        return {
+          percentile: "Percentil 50 – 79",
+          tier: "Capacidad Promedio Sólida",
+          teaser: "Tu patrón de respuesta muestra picos de agudeza analítica en áreas específicas que te diferencian de la media.",
+          analysis: "Demuestras una estructura mental funcional con buen dominio de reglas prácticas. Con entrenamiento en pensamiento lateral y velocidad lógica puedes escalar a la franja superior.",
+          strengths: "Resolución práctica de problemas cotidianos, estabilidad cognitiva y buena comprensión verbal.",
+          blindspot: "Bajo presión de reloj tiendes a sobre-verificar o dudar en secuencias abstractas complejas."
+        };
+      } else {
+        return {
+          percentile: "Percentil 35 – 48",
+          tier: "Potencial Cognitivo en Desarrollo",
+          teaser: "El sistema detectó fatiga temporal o pérdida de precisión en bloques clave que alteraron tu puntaje final.",
+          analysis: "Tu resultado actual refleja más el impacto del tiempo o falta de hábito en pruebas formales que un límite fijo. Entrenando lógica deductiva tu puntuación puede saltar 15+ puntos.",
+          strengths: "Enfoque práctico directo y capacidad de mejora acelerada mediante entrenamiento estructurado.",
+          blindspot: "Gestión del tiempo bajo presión y detección de trampas verbales/matemáticas."
+        };
+      }
+    }
+
+    function buildPsychInterpretation(testObj, pct) {
+      const id = testObj.id;
+      if (pct >= 76) {
+        const map = {
+          alfa: {
+            tier: "Alfa Dominante / Arquitecto de Jerarquía",
+            teaser: "Se detectó un patrón de dominancia natural y baja permeabilidad a la presión social propio de perfiles de liderazgo alto.",
+            analysis: "No pides permiso para ocupar tu lugar. Ante el caos, tu sistema nervioso se enfría mientras otros se bloquean. Tu desafío no es ganar respeto, sino elegir batallas que multipliquen tu poder real.",
+            strengths: "Temple bajo fuego, capacidad de decisión unilateral y autoridad magnética sin necesidad de gritar.",
+            blindspot: "Puedes subestimar alianzas sutiles o desgastarte cargando demasiada responsabilidad solo."
+          },
+          maquiavelismo: {
+            tier: "Estratega Frío de Alto Nivel",
+            teaser: "Tu perfil revela una lectura de incentivos ocultos y disciplina de información muy superior al promedio.",
+            analysis: "Lees personas por sus incentivos, no por sus discursos. Sabes dosificar información, construir alianzas tácticas y esperar el momento exacto antes de mover ficha.",
+            strengths: "Anticipación de escenarios, autocontrol diplomático y pensamiento de segundo y tercer orden.",
+            blindspot: "El exceso de cálculo puede aislarte emocionalmente o hacerte desconfiar incluso de aliados genuinos."
+          },
+          darwinismo: {
+            tier: "Mentalidad de Élite Competitiva",
+            teaser: "Tu nivel de adaptabilidad y orientación implacable a resultados se sitúa en el extremo superior de la escala.",
+            analysis: "Entiendes que el entorno premia la ejecución y la adaptación rápida, no las excusas. Cortas lastres con frialdad y usas la adversidad como combustible de ascenso.",
+            strengths: "Disciplina sin excusas, corte rápido de pérdidas y hambre constante de evolución.",
+            blindspot: "Riesgo de agotamiento crónico o desconexión con personas que avanzan a un ritmo más humano."
+          },
+          manipulacion: {
+            tier: "Fortaleza Psicológica Blindada",
+            teaser: "Tu índice de inmunidad frente a culpa inducida, gaslighting y chantaje emocional alcanza un nivel sobresaliente.",
+            analysis: "Detectas agendas ocultas en tiempo real y sostienes tus límites sin ceder a la incomodidad ajena. Es extremadamente difícil doblar tu criterio mediante presión afectiva.",
+            strengths: "Límites innegociables, lectura inmediata de incongruencias y soberanía emocional.",
+            blindspot: "Cuidado con levantar murallas tan altas que bloqueen vínculos sanos y transparentes."
+          },
+          triada: {
+            tier: "Perfil Tríada Oscura de Alta Intensidad",
+            teaser: "Se registró una combinación inusual de frialdad ejecutiva, ambición de estatus y desapego bajo presión extrema.",
+            analysis: "Operas con un interruptor emocional que pocos poseen. En mercados despiadados y negociaciones duras esa frialdad te vuelve formidable, pero exige disciplina ética consciente para no destruir alianzas valiosas.",
+            strengths: "Inmunidad al pánico, magnetismo ambicioso y ejecución quirúrgica en crisis.",
+            blindspot: "Riesgo de subestimar el costo relacional a largo plazo o de buscar adrenalina innecesaria."
+          },
+          sesgo: {
+            tier: "Mente Científica / Alta Lucidez Cognitiva",
+            teaser: "Tu resistencia al autoengaño y a las cámaras de eco te coloca en una minoría con pensamiento crítico real.",
+            analysis: "Cuestionas tus propias certezas con el mismo rigor con el que auditas a otros. Esa disciplina te protege de estafas, malas inversiones y decisiones dictadas por el ego.",
+            strengths: "Actualización rápida ante nueva evidencia, inmunidad al efecto halo y criterio independiente.",
+            blindspot: "Puedes tardar más en decidir si buscas perfección informativa en escenarios de baja certeza."
+          },
+          astrologia: {
+            tier: "Polaridad Eclipse • Magnetismo Kármico Intenso",
+            teaser: "Tu firma vincular proyecta una intensidad magnética poco común que genera atracción profunda o choque directo.",
+            analysis: "No funcionas en vínculos tibios. Atraes personalidades fuertes que actúan como espejo de tu ambición y profundidad. Necesitas complicidad mental y lealtad total para bajar la guardia.",
+            strengths: "Presencia inolvidable, intuición aguda para leer energías y entrega transformadora.",
+            blindspot: "Tendencia a engancharte en dinámicas de poder intensas si no eliges socios a tu altura emocional."
+          },
+          ims: {
+            tier: "Operador Maestro de Influencia Social",
+            teaser: "Tu puntuación revela un dominio notable del encuadre narrativo, la persuasión verbal y la psicología de decisión.",
+            analysis: "Sabes que las decisiones humanas son emocionales y luego se justifican con lógica. Manejas el ritmo, la escasez y el lenguaje de estatus con precisión quirúrgica.",
+            strengths: "Cierre persuasivo, lectura instantánea de egos y control elegante del marco conversacional.",
+            blindspot: "Usar tácticas cuando bastaría la transparencia puede restarte autenticidad a largo plazo."
+          },
+          sombra: {
+            tier: "Sombra de Alta Tensión — El Perfeccionista Implosivo",
+            teaser: "Se detectó un patrón inconsciente de alta intensidad que puede frenar tus saltos más grandes justo antes del cierre.",
+            analysis: "Tu mayor rival no está afuera: es una mezcla de autoexigencia implacable, necesidad de control total y miedo oculto a sostener un nuevo nivel de exposición. Integrar esa energía libera un salto enorme.",
+            strengths: "Cuando transformas tu sombra en foco consciente, posees una fuerza de ejecución imparable.",
+            blindspot: "Autosabotaje en la recta final, dificultad para delegar y vacío inmediato tras lograr metas."
+          }
+        };
+        return map[id];
+      } else if (pct >= 45) {
+        return {
+          tier: "Perfil Táctico en Expansión",
+          teaser: `Tu resultado en ${testObj.title} revela un potencial sólido con áreas clave listas para activarse estratégicamente.`,
+          analysis: `Tienes fundamentos claros en ${testObj.badge.toLowerCase()}, pero todavía alternas entre control consciente y reacciones automáticas cuando sube la presión. Ajustando 2 o 3 hábitos decisivos darás un salto visible.`,
+          strengths: "Equilibrio entre criterio propio y flexibilidad social; alta capacidad de aprendizaje rápido.",
+          blindspot: "En momentos de alta carga emocional puedes ceder terreno o dudar más segundos de los necesarios."
+        };
+      } else {
+        return {
+          tier: "Zona de Vulnerabilidad Detectada",
+          teaser: `El análisis detectó brechas importantes en ${testObj.title} que hoy te hacen perder palanca frente a perfiles más preparados.`,
+          analysis: `Actualmente priorizas la comodidad o la intuición sin filtro, lo que te expone a ceder terreno en negociaciones, vínculos y metas ambiciosas. Identificar este punto ciego es exactamente el primer paso para blindarte.`,
+          strengths: "Trato transparente y enorme margen de crecimiento inmediato al incorporar estructura táctica.",
+          blindspot: "Tendencia a postergar decisiones incómodas o validar primeras impresiones sin verificar."
+        };
+      }
+    }
+
+    function finishQuiz(autoTimeout) {
+      stopQuizTimer();
+      const { testId, answers, endTimestamp } = activeQuiz;
+      clearQuizDraft();
+
+      const meta = ALL_TESTS_META.find(m => m.id === testId);
+      const expId = generateExpId(meta.prefix);
+      const existingUnlocked = state.vipUnlocked; // Si ya es VIP, nace desbloqueado
+
+      let resultObj = null;
+
+      if (testId === "ci") {
+        let correct = 0;
+        const catStats = { "Numérica": 0, "Lógica": 0, "Verbal": 0, "Espacial": 0 };
+        CI_QUESTIONS.forEach((q, idx) => {
+          if (answers[idx] === q.ans) {
+            correct++;
+            catStats[q.cat]++;
+          }
+        });
+        const secondsLeft = endTimestamp ? Math.max(0, Math.round((endTimestamp - Date.now()) / 1000)) : 0;
+        const usedSec = Math.min(CONFIG.ciDurationSeconds, CONFIG.ciDurationSeconds - secondsLeft);
+        let iqScore = Math.round(84 + (correct / 40) * 60);
+        if (correct >= 32 && usedSec < 18 * 60) iqScore += 2;
+        if (iqScore > 148) iqScore = 148;
+
+        const ciMeta = getCiNarrative(iqScore);
+        resultObj = {
+          testId: "ci",
+          title: "Test Oficial de Coeficiente Intelectual (CI)",
+          ownerName: state.user.nombre,
+          expId,
+          unlocked: existingUnlocked,
+          iqScore,
+          correct,
+          total: 40,
+          pct: Math.round((correct / 40) * 100),
+          usedSec,
+          autoTimeout: !!autoTimeout,
+          percentile: ciMeta.percentile,
+          tier: ciMeta.tier,
+          teaser: ciMeta.teaser,
+          analysis: ciMeta.analysis,
+          strengths: ciMeta.strengths,
+          blindspot: ciMeta.blindspot,
+          dims: [
+            { label: "Razonamiento Numérico", val: catStats["Numérica"] * 10 },
+            { label: "Deducción Lógica", val: catStats["Lógica"] * 10 },
+            { label: "Agudeza Verbal", val: catStats["Verbal"] * 10 },
+            { label: "Visión Espacial y Lateral", val: catStats["Espacial"] * 10 }
+          ],
+          scoreSummary: `CI ${iqScore} (${correct}/40)`,
+          date: new Date().toLocaleString("es-PE")
+        };
+      } else {
+        const testObj = PSYCH_TESTS.find(t => t.id === testId);
+        const scores = answers.map(a => (a === null ? 1 : a + 1));
+        const rawSum = scores.reduce((acc, v) => acc + v, 0);
+        const pct = Math.round(((rawSum - 15) / 45) * 100);
+
+        const d1 = Math.round(((scores.slice(0, 5).reduce((a,b)=>a+b,0) - 5) / 15) * 100);
+        const d2 = Math.round(((scores.slice(5, 10).reduce((a,b)=>a+b,0) - 5) / 15) * 100);
+        const d3 = Math.round(((scores.slice(10, 15).reduce((a,b)=>a+b,0) - 5) / 15) * 100);
+
+        const profile = buildPsychInterpretation(testObj, pct);
+        resultObj = {
+          testId,
+          title: testObj.title,
+          ownerName: state.user.nombre,
+          expId,
+          unlocked: existingUnlocked,
+          rawSum,
+          maxSum: 60,
+          pct,
+          tier: profile.tier,
+          teaser: profile.teaser,
+          analysis: profile.analysis,
+          strengths: profile.strengths,
+          blindspot: profile.blindspot,
+          dims: [
+            { label: testObj.dimLabels[0], val: d1 },
+            { label: testObj.dimLabels[1], val: d2 },
+            { label: testObj.dimLabels[2], val: d3 }
+          ],
+          scoreSummary: `${pct}% (${rawSum}/60) - ${profile.tier}`,
+          date: new Date().toLocaleString("es-PE")
+        };
+      }
+
+      activeQuiz.testId = null;
+      state.results[testId] = resultObj;
+      saveState();
+
+      sendToGoogleSheets({
+        testName: resultObj.title,
+        expId: resultObj.expId,
+        puntaje: resultObj.scoreSummary,
+        codigo: existingUnlocked ? "VIP-ACTIVO" : resultObj.expId,
+        estadoPago: existingUnlocked ? "Desbloqueado (Pase VIP Activo)" : `Pendiente - Bloqueado (${resultObj.expId})`
+      });
+
+      runIllusionOfLabor(expId, () => openResultView(testId));
+    }
+
+    function runIllusionOfLabor(expId, callback) {
+      const overlay = document.getElementById("laborOverlay");
+      const sub = document.getElementById("laborSubtitle");
+      const steps = ["lStep1", "lStep2", "lStep3", "lStep4"].map(id => document.getElementById(id));
+      const labels = [
+        "Verificando consistencia de respuestas...",
+        "Calibrando curva psicométrica y percentiles...",
+        "Detectando patrones ocultos y sesgos cognitivos...",
+        `Sellando Expediente Único ${expId}...`
+      ];
+
+      steps.forEach((el, i) => {
+        el.className = "labor-step";
+        el.textContent = "⏳ " + labels[i];
+      });
+      sub.textContent = `Expediente ${expId} en proceso...`;
+      overlay.classList.add("active");
+
+      [0, 620, 1250, 1880].forEach((ms, idx) => {
+        setTimeout(() => {
+          if (idx > 0) {
+            steps[idx - 1].className = "labor-step done";
+            steps[idx - 1].textContent = "✓ " + labels[idx - 1].replace("...", " — Completado");
+          }
+          steps[idx].className = "labor-step current";
+          steps[idx].textContent = "⚡ " + labels[idx];
+        }, ms);
+      });
+
+      setTimeout(() => {
+        steps[3].className = "labor-step done";
+        steps[3].textContent = `✓ Expediente ${expId} sellado con clave única`;
+        setTimeout(() => {
+          overlay.classList.remove("active");
+          callback();
+        }, 280);
+      }, 2450);
+    }
+
+    /* =========================================================================
+       PANTALLA DE RESULTADOS (PAYWALL + YAPE/PLIN O INFORME DESBLOQUEADO + LINK)
+       ========================================================================= */
+    function openResultView(testId) {
+      sharedUrlResult = null;
+      stopUrgencyTimer();
+      showView("viewResult");
+      renderResultScreen(state.results[testId]);
+    }
+
+    function buildWhatsAppLink(res, isVip) {
+      const tipo = isVip
+        ? `mi CÓDIGO ÚNICO MAESTRO VIP (desbloqueo de las 10 evaluaciones + Diagnóstico Cruzado)`
+        : `mi CÓDIGO ÚNICO INDIVIDUAL para "${res.title}"`;
+      const text =
+        `Hola ${CONFIG.advisorName}, acabo de completar "${res.title}".\n` +
+        `• Nombre: ${state.user.nombre}\n` +
+        `• ID de Expediente: ${res.expId}\n` +
+        `Deseo realizar mi aporte voluntario (Yape/Plin) para solicitar ${tipo}.`;
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderResultScreen(res) {
+      const container = document.getElementById("resultContainer");
+      if (!res) { goHome(); return; }
+
+      const unlocked = res.fromPermanentLink ? true : isTestUnlocked(res.testId);
+
+      if (!unlocked) {
+        const waIndiv = buildWhatsAppLink(res, false);
+        const waVip = buildWhatsAppLink(res, true);
+
+        container.innerHTML = `
+          <div style="margin-bottom:14px;">
+            <button class="btn btn-ghost" onclick="goHome()">← Volver al Panel de Evaluaciones</button>
+          </div>
+
+          <div class="dossier-card">
+            <div class="dossier-header">
+              <div>
+                <div class="test-badge-sub">Expediente Único Generado</div>
+                <h2 style="font-size:22px; color:#fff;">${res.title}</h2>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                  Evaluado: <strong style="color:#fff;">${state.user.nombre}</strong> • ${res.date}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="exp-id">${res.expId}</span>
+                <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="copyToClipboard('${res.expId}', '✓ Expediente ${res.expId} copiado')">📋</button>
+              </div>
+            </div>
+
+            <div class="urgency-strip">
+              <span>⚠️ <strong>Reserva Temporal Activa:</strong> Tu expediente confidencial permanecerá en sesión prioritaria por:</span>
+              <strong id="urgencyTimerText" style="font-size:16px; color:#FDA4AF;">15:00</strong>
+            </div>
+
+            <div class="pre-diag-box">
+              <h4>✓ Pre-Diagnóstico Parcial Liberado</h4>
+              <p>${res.teaser}</p>
+              <p style="margin-top:8px; font-size:12.5px; color:#A7F3D0;">
+                Al desbloquear recibirás también tu <strong>Enlace Permanente</strong> (no se borra jamás) y tu <strong>Tarjeta Visual Descargable</strong>.
+              </p>
+            </div>
+
+            <div class="locked-vault">
+              <div class="blurred-fake-report">
+                <div class="score-hero">
+                  <div class="score-circle"><strong>134</strong><span>Puntuación</span></div>
+                  <div>
+                    <h3 style="color:#fff; font-size:22px;">Perfil Clasificado Confidencial</h3>
+                    <p style="color:#cbd5e1; margin-top:6px;">Análisis detallado de tus fortalezas estratégicas, puntos ciegos críticos y nivel real frente al promedio poblacional.</p>
+                  </div>
+                </div>
+                <div class="dim-bars">
+                  <div><div class="dim-bar-head"><span>Dimensión I</span><strong>88%</strong></div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:88%"></div></div></div>
+                  <div><div class="dim-bar-head"><span>Dimensión II</span><strong>76%</strong></div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:76%"></div></div></div>
+                  <div><div class="dim-bar-head"><span>Dimensión III</span><strong>92%</strong></div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:92%"></div></div></div>
+                </div>
+              </div>
+
+              <div class="vault-overlay">
+                <div class="lock-emblem">🔒</div>
+                <h3 style="color:var(--gold-bright); font-size:20px; margin-bottom:8px;">
+                  Tu Informe Completo Está Listo y Sellado
+                </h3>
+                <p style="font-size:13.5px; color:var(--text-soft); max-width:520px; margin-bottom:18px;">
+                  Cada expediente requiere un <strong>código único intransferible</strong> generado exclusivamente para <strong>${res.expId}</strong>. Realiza tu aporte voluntario y solicítalo directo con <strong>${CONFIG.advisorName}</strong>.
+                </p>
+                <a class="btn btn-emerald" href="${waVip}" target="_blank" rel="noopener">
+                  💬 Solicitar Mi Código Único por WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- BLOQUE YAPE / PLIN SIN FRICCIÓN -->
+            <div class="yape-box">
+              <div>
+                <div style="font-size:11.5px; font-weight:800; color:var(--yape-light); text-transform:uppercase; letter-spacing:0.07em;">
+                  💜 Aporte Voluntario Rápido — Yape / Plin
+                </div>
+                <div style="font-size:15px; font-weight:700; color:#fff; margin-top:3px;">
+                  ${CONFIG.yapePlinDisplay} <span style="font-weight:400; color:var(--text-soft); font-size:13px;">• Titular: ${CONFIG.advisorName}</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                  Envía tu captura + tu expediente <strong>${res.expId}</strong> por WhatsApp para recibir tu código al instante.
+                </div>
+              </div>
+              <button class="btn btn-yape" onclick="copyToClipboard('${CONFIG.yapePlinRaw}', '✓ Número Yape/Plin (${CONFIG.yapePlinDisplay}) copiado')">
+                📋 Copiar Yape / Plin
+              </button>
+            </div>
+
+            <!-- OFERTA EN 2 NIVELES -->
+            <div class="offer-grid">
+              <div class="offer-card">
+                <div>
+                  <div class="test-badge-sub">Opción 1 • Apertura Puntual</div>
+                  <h3 style="font-size:17px; color:#fff; margin-bottom:4px;">Código Único Individual</h3>
+                  <div class="price-anchor">${CONFIG.suggestedIndivOffer}</div>
+                  <ul class="offer-list">
+                    <li>Informe completo exclusivo para <strong>${res.expId}</strong></li>
+                    <li>Desglose visual por dimensiones</li>
+                    <li>Enlace permanente + Tarjeta descargable</li>
+                  </ul>
+                </div>
+                <a class="btn btn-outline btn-block" href="${waIndiv}" target="_blank" rel="noopener">
+                  Solicitar Código Individual (WhatsApp)
+                </a>
+              </div>
+
+              <div class="offer-card recommended">
+                <span class="rec-ribbon">★ Más Elegido</span>
+                <div>
+                  <div class="test-badge-sub" style="color:var(--gold-bright);">Opción 2 • Acceso Total</div>
+                  <h3 style="font-size:17px; color:var(--gold-bright); margin-bottom:4px;">Código Único Maestro VIP (10 Tests)</h3>
+                  <div class="price-anchor" style="color:var(--gold-bright);">${CONFIG.suggestedVipOffer}</div>
+                  <ul class="offer-list">
+                    <li>Test Oficial de CI (40 preguntas) desbloqueado</li>
+                    <li>Las 9 Pruebas Psicológicas (135 preguntas)</li>
+                    <li>Diagnóstico Cruzado: Arquetipo Maestro Unificado</li>
+                    <li>Enlaces permanentes y tarjetas descargables en todos</li>
+                  </ul>
+                </div>
+                <a class="btn btn-emerald btn-block" href="${waVip}" target="_blank" rel="noopener">
+                  👑 Activar Código Maestro VIP por WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- CAJA DE VALIDACIÓN DE CÓDIGO ÚNICO -->
+            <div class="unlock-box">
+              <div style="font-weight:700; color:var(--gold-bright); font-size:15px;">
+                🔑 Ingresa tu Código Único para ${res.expId}
+              </div>
+              <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                Pega el código único (<code>IND-...</code> o <code>VIP-...</code>) que te entregó ${CONFIG.advisorName}.
+              </p>
+              <div class="unlock-row">
+                <input class="input-field" id="unlockCodeInput" type="text" placeholder="EJ: IND-7K9P-3M2Q O VIP-9R4T-8X1W" />
+                <button class="btn btn-primary-gold" style="padding:13px 24px;" onclick="validateUnlockCode('${res.testId}')">
+                  Desbloquear Informe
+                </button>
+              </div>
+              <div class="code-msg" id="unlockCodeMsg"></div>
+            </div>
+          </div>
+        `;
+        startUrgencyTimer(15 * 60);
+      } else {
+        // ==================== INFORME COMPLETO DESBLOQUEADO ====================
+        const isCi = res.testId === "ci";
+        const scoreBig = isCi ? res.iqScore : `${res.pct}%`;
+        const scoreUnit = isCi ? "CI Estimado" : "Índice Global";
+        const permUrl = buildPermanentResultUrl(res);
+        const ownerName = res.ownerName || state.user.nombre || "Evaluado";
+        const waSelfLink = `https://wa.me/?text=${encodeURIComponent(`Mi informe verificado de ${res.title} (${res.scoreSummary}): ${permUrl}`)}`;
+
+        container.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <button class="btn btn-ghost" onclick="goHome()">← Volver a Evaluaciones</button>
+            <button class="btn btn-outline" onclick="openIntegralView()">📊 Ver Perfil Integral (10 Tests)</button>
+          </div>
+
+          ${res.fromPermanentLink ? `
+            <div class="pre-diag-box" style="margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <h4>🔗 Informe Abierto desde Enlace Permanente Verificado</h4>
+                <p style="font-size:13px;">Este resultado está verificado criptográficamente y nunca caduca en ningún navegador.</p>
+              </div>
+              <button class="btn btn-outline" style="padding:8px 14px; font-size:12.5px;" onclick="goHome()">Hacer Más Tests</button>
+            </div>
+          ` : ""}
+
+          <div class="dossier-card" style="border-color: rgba(16, 185, 129, 0.55);">
+            <div class="dossier-header">
+              <div>
+                <span class="status-tag status-done" style="display:inline-block; margin-bottom:8px;">✓ Expediente Oficial Desbloqueado</span>
+                <h2 style="font-size:23px; color:#fff;">${res.title}</h2>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                  Titular: <strong style="color:#fff;">${ownerName}</strong> • ${res.date}
+                </div>
+              </div>
+              <span class="exp-id">${res.expId}</span>
+            </div>
+
+            <div class="score-hero">
+              <div class="score-circle">
+                <strong>${scoreBig}</strong>
+                <span>${scoreUnit}</span>
+              </div>
+              <div>
+                <div class="test-badge-sub" style="color:#6EE7B7;">
+                  ${isCi ? res.percentile : `Puntaje bruto: ${res.rawSum} / ${res.maxSum}`}
+                </div>
+                <h3 style="font-size:21px; color:var(--gold-bright); margin-bottom:8px;">${res.tier}</h3>
+                <p style="font-size:14px; color:var(--text-soft);">${res.analysis}</p>
+                ${isCi ? `<div style="margin-top:10px; font-size:12.5px; color:var(--text-muted);">
+                  Aciertos verificados: <strong style="color:#fff;">${res.correct} de 40</strong> • Tiempo empleado: <strong style="color:#fff;">${Math.floor(res.usedSec/60)}m ${res.usedSec%60}s</strong>
+                </div>` : ""}
+              </div>
+            </div>
+
+            <h3 style="font-size:16px; color:#fff; margin-bottom:12px;">Desglose por Dimensiones Evaluadas</h3>
+            <div class="dim-bars">
+              ${res.dims.map(d => `
+                <div>
+                  <div class="dim-bar-head">
+                    <span>${d.label}</span>
+                    <strong style="color:var(--gold-bright);">${d.val}%</strong>
+                  </div>
+                  <div class="dim-bar-track">
+                    <div class="dim-bar-fill" style="width:${Math.max(5, d.val)}%"></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="insight-grid">
+              <div class="insight-box">
+                <h4>⚡ Fortaleza Principal</h4>
+                <p>${res.strengths}</p>
+              </div>
+              <div class="insight-box">
+                <h4>🎯 Punto Ciego & Acción Clave</h4>
+                <p>${res.blindspot}</p>
+              </div>
+            </div>
+
+            <!-- ENLACE PERMANENTE + TARJETA DESCARGABLE -->
+            <div class="share-tools-box">
+              <h4>🔗 Guarda tus Resultados para Siempre y Comparte tu Tarjeta</h4>
+              <p style="font-size:12.5px; color:var(--text-soft);">
+                Tu enlace permanente conserva este informe intacto incluso si borras el historial o cambias de celular.
+              </p>
+              <div class="share-actions">
+                <button class="btn btn-primary-gold" style="padding:11px 18px; font-size:13px;" id="btnCopyPermLink">
+                  🔗 Copiar Enlace Permanente
+                </button>
+                <button class="btn btn-emerald" style="animation:none; padding:11px 18px; font-size:13px;" id="btnDownloadCard">
+                  📸 Descargar Tarjeta Visual (PNG)
+                </button>
+                <a class="btn btn-outline" style="padding:11px 16px; font-size:13px;" href="${waSelfLink}" target="_blank" rel="noopener">
+                  📲 Guardar en mi WhatsApp
+                </a>
+                <button class="btn btn-ghost" style="padding:11px 16px; font-size:13px;" onclick="window.print()">
+                  🖨️ Imprimir / PDF
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;">
+              <span style="font-size:12.5px; color:var(--text-muted);">Completa más evaluaciones para activar tu Diagnóstico Cruzado Maestro.</span>
+              <button class="btn btn-primary-gold" style="padding:11px 20px; font-size:13.5px;" onclick="goHome()">Siguiente Evaluación →</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("btnCopyPermLink").onclick = () => {
+          copyToClipboard(permUrl, "✓ Enlace permanente copiado (guárdalo en tu WhatsApp)");
+        };
+        document.getElementById("btnDownloadCard").onclick = () => {
+          downloadShareCardPng(res);
+        };
+      }
+    }
+
+    function startUrgencyTimer(seconds) {
+      let left = seconds;
+      urgencyInterval = setInterval(() => {
+        left--;
+        const el = document.getElementById("urgencyTimerText");
+        if (!el) { stopUrgencyTimer(); return; }
+        const m = String(Math.floor(Math.max(0, left) / 60)).padStart(2, "0");
+        const s = String(Math.max(0, left) % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+        if (left <= 0) stopUrgencyTimer();
+      }, 1000);
+    }
+
+    function stopUrgencyTimer() {
+      if (urgencyInterval) {
+        clearInterval(urgencyInterval);
+        urgencyInterval = null;
+      }
+    }
+
+    /* =========================================================================
+       VALIDACIÓN ESTRICTA DE CÓDIGO ÚNICO POR EXPEDIENTE
+       ========================================================================= */
+    function validateUnlockCode(testId) {
+      const input = document.getElementById("unlockCodeInput");
+      const msg = document.getElementById("unlockCodeMsg");
+      const entered = (input.value || "").trim().toUpperCase();
+      const res = state.results[testId];
+
+      if (!entered || !res) {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "Ingresa el código único correspondiente a tu expediente.";
+        return;
+      }
+
+      const expectedIndiv = computeUniqueCode(res.expId, "IND");
+      // Un código VIP puede haber sido generado para ESTE expediente o para el expediente base del usuario
+      const validVipCandidates = [
+        computeUniqueCode(res.expId, "VIP"),
+        computeUniqueCode(state.userExpId, "VIP"),
+        ...Object.values(state.results).map(r => computeUniqueCode(r.expId, "VIP"))
+      ];
+
+      if (validVipCandidates.includes(entered)) {
+        state.vipUnlocked = true;
+        Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
+        saveState();
+
+        sendToGoogleSheets({
+          testName: res.title + " [PASE MAESTRO VIP]",
+          expId: res.expId,
+          puntaje: res.scoreSummary,
+          codigo: entered,
+          estadoPago: "Desbloqueado (Código Único VIP)"
+        });
+
+        msg.style.color = "#6EE7B7";
+        msg.textContent = "✓ ¡Código Único VIP verificado! Desbloqueando las 10 evaluaciones...";
+        setTimeout(() => renderResultScreen(state.results[testId]), 650);
+      } else if (entered === expectedIndiv) {
+        state.results[testId].unlocked = true;
+        saveState();
+
+        sendToGoogleSheets({
+          testName: res.title,
+          expId: res.expId,
+          puntaje: res.scoreSummary,
+          codigo: entered,
+          estadoPago: "Desbloqueado (Código Único Individual)"
+        });
+
+        msg.style.color = "#6EE7B7";
+        msg.textContent = "✓ ¡Código único verificado! Generando tu informe y enlace permanente...";
+        setTimeout(() => renderResultScreen(state.results[testId]), 600);
+      } else {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = `✕ Código inválido para el expediente ${res.expId}. Cada código es único e intransferible.`;
+      }
+    }
+
+    /* =========================================================================
+       TARJETA VISUAL DESCARGABLE EN PNG (1080x1350 - EFECTO VIRAL)
+       ========================================================================= */
+    function downloadShareCardPng(res) {
+      const canvas = document.getElementById("shareCardCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = 1080, H = 1350;
+
+      // Background obsidian gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#080D1B");
+      bg.addColorStop(0.5, "#0D1528");
+      bg.addColorStop(1, "#05070D");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle golden glow top-right
+      const glow = ctx.createRadialGradient(850, 220, 30, 850, 220, 520);
+      glow.addColorStop(0, "rgba(245, 197, 66, 0.22)");
+      glow.addColorStop(1, "rgba(245, 197, 66, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer gold frame
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.65)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.22)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(58, 58, W - 116, H - 116);
+
+      // Top Header
+      ctx.fillStyle = "#F5C542";
+      ctx.font = "bold 28px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("INSTITUTO COGNITIVO & PERFIL DE PODER", W / 2, 130);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "600 22px Inter, Arial, sans-serif";
+      ctx.fillText(`EXPEDIENTE VERIFICADO • ${res.expId}`, W / 2, 172);
+
+      // Test Title
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 40px Georgia, serif";
+      wrapCanvasText(ctx, res.title.toUpperCase(), W / 2, 255, 880, 50);
+
+      // Score Circle
+      const cx = W / 2, cy = 490, cr = 135;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+      const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, cr);
+      cg.addColorStop(0, "rgba(245, 197, 66, 0.25)");
+      cg.addColorStop(1, "rgba(6, 10, 20, 0.95)");
+      ctx.fillStyle = cg;
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#F5C542";
+      ctx.stroke();
+
+      const isCi = res.testId === "ci";
+      ctx.fillStyle = "#F5C542";
+      ctx.font = "bold 82px Georgia, serif";
+      ctx.fillText(isCi ? String(res.iqScore) : `${res.pct}%`, cx, cy + 16);
+
+      ctx.fillStyle = "#CBD5E1";
+      ctx.font = "700 22px Inter, Arial, sans-serif";
+      ctx.fillText(isCi ? "COEFICIENTE INTELECTUAL" : "ÍNDICE GLOBAL", cx, cy + 56);
+
+      // Owner & Tier
+      const ownerName = (res.ownerName || state.user.nombre || "Evaluado").toUpperCase();
+      ctx.fillStyle = "#6EE7B7";
+      ctx.font = "700 26px Inter, Arial, sans-serif";
+      ctx.fillText(isCi ? res.percentile : `TITULAR: ${ownerName}`, W / 2, 685);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 36px Georgia, serif";
+      wrapCanvasText(ctx, res.tier, W / 2, 745, 880, 44);
+
+      if (isCi) {
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "600 24px Inter, Arial, sans-serif";
+        ctx.fillText(`Titular: ${ownerName} • ${res.correct}/40 aciertos`, W / 2, 815);
+      }
+
+      // Dimension Bars
+      let barY = 890;
+      const barX = 120, barW = 840;
+      ctx.textAlign = "left";
+      res.dims.forEach(d => {
+        ctx.fillStyle = "#E2E8F0";
+        ctx.font = "600 24px Inter, Arial, sans-serif";
+        ctx.fillText(d.label, barX, barY);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#F5C542";
+        ctx.font = "700 24px Inter, Arial, sans-serif";
+        ctx.fillText(`${d.val}%`, barX + barW, barY);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "rgba(255,255,255,0.10)";
+        ctx.fillRect(barX, barY + 14, barW, 18);
+
+        const fg = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+        fg.addColorStop(0, "#D4AF37");
+        fg.addColorStop(1, "#10B981");
+        ctx.fillStyle = fg;
+        ctx.fillRect(barX, barY + 14, Math.max(24, (barW * d.val) / 100), 18);
+
+        barY += 74;
+      });
+
+      // Footer CTA (Viral Traffic Loop)
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(212, 175, 55, 0.14)";
+      ctx.fillRect(100, 1205, 880, 74);
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(100, 1205, 880, 74);
+
+      const siteUrl = (window.location.origin && window.location.origin !== "null")
+        ? window.location.origin.replace(/^https?:\/\//, "")
+        : "Instituto Cognitivo • Test Oficial de CI";
+      ctx.fillStyle = "#F5C542";
+      ctx.font = "700 24px Inter, Arial, sans-serif";
+      ctx.fillText(`¿Superas este puntaje? Mídete en: ${siteUrl}`, W / 2, 1251);
+
+      // Export PNG
+      const link = document.createElement("a");
+      link.download = `Resultado-${res.expId}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showMiniFeedback("✓ Tarjeta visual descargada en PNG");
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let currY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[n] + " ";
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+    }
+
+    /* =========================================================================
+       PERFIL INTEGRAL + DIAGNÓSTICO CRUZADO (ARQUETIPO MAESTRO UNIFICADO)
+       ========================================================================= */
+    function buildCrossDiagnosis() {
+      const unlockedList = ALL_TESTS_META
+        .map(m => ({ meta: m, res: state.results[m.id] }))
+        .filter(item => item.res && isTestUnlocked(item.meta.id));
+
+      if (unlockedList.length < 2) {
+        return null;
+      }
+
+      const avgByCluster = (cluster) => {
+        const arr = unlockedList.filter(x => x.meta.cluster === cluster);
+        if (!arr.length) return null;
+        const vals = arr.map(x => x.meta.id === "ci" ? Math.min(100, Math.round(((x.res.iqScore - 80) / 65) * 100)) : x.res.pct);
+        return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+      };
+
+      const cog = avgByCluster("cognitivo");
+      const pod = avgByCluster("poder");
+      const def = avgByCluster("defensa");
+      const pro = avgByCluster("profundidad");
+
+      let archetype = "Estratega en Ascenso";
+      let summary = "Estás integrando inteligencia práctica con lectura social. A medida que desbloquees más dimensiones, tu mapa de dominio ganará precisión quirúrgica.";
+      let advantage = "Versatilidad táctica para adaptarte a distintos escenarios competitivos.";
+      let risk = "Brechas aún sin mapear entre tu capacidad racional y tus impulsos bajo estrés.";
+
+      if ((cog !== null && cog >= 70) && (pod !== null && pod >= 70)) {
+        archetype = "El Arquitecto Soberano (Alta Mente + Alto Poder)";
+        summary = "Combinas capacidad analítica superior con dominancia táctica. No solo ves el tablero tres jugadas antes, sino que tienes el temple para ejecutar sin pedir aprobación.";
+        advantage = "Capacidad rara de diseñar sistemas complejos y liderarlos bajo alta presión.";
+        risk = "Aislamiento estratégico o impaciencia extrema ante equipos lentos o emocionales.";
+      } else if ((pod !== null && pod >= 70) && (pro !== null && pro >= 70)) {
+        archetype = "El Operador de Sombra (Poder + Intensidad Oscura)";
+        summary = "Proyectas magnetismo fuerte, ambición fría y lectura aguda del comportamiento humano. Tu potencia aumenta bajo tensión, pero tu sombra interna exige disciplina consciente para no autosabotearte.";
+        advantage = "Persuasión magnética, resistencia al conflicto y control del marco narrativo.";
+        risk = "Desgaste en vínculos cercanos o exceso de control cuando algo se sale de tu plan.";
+      } else if ((def !== null && def >= 70) && (cog !== null && cog >= 60)) {
+        archetype = "El Analista Blindado (Lucidez + Inmunidad Mental)";
+        summary = "Eres extremadamente difícil de engañar, tanto por manipuladores externos como por tus propios sesgos cognitivos. Decides sobre hechos verificables y sostienes límites firmes.";
+        advantage = "Claridad quirúrgica en negocios, contratos y detección temprana de trampas emocionales.";
+        risk = "Escepticismo excesivo que puede hacerte desaprovechar oportunidades rápidas de alto riesgo.";
+      } else if (pod !== null && pod >= 65) {
+        archetype = "El Comandante Pragmático";
+        summary = "Te mueves con foco claro en resultados, jerarquía y persuasión. Potenciar tu blindaje contra sesgos y tu trabajo de sombra multiplicará tu techo de liderazgo.";
+        advantage = "Velocidad de ejecución y capacidad de marcar agenda en grupos competitivos.";
+        risk = "Confiar demasiado en la intuición inicial sin auditar posibles puntos ciegos.";
+      }
+
+      return {
+        count: unlockedList.length,
+        archetype,
+        summary,
+        advantage,
+        risk,
+        pillars: [
+          { label: "Potencia Cognitiva (CI)", val: cog },
+          { label: "Dominio & Estrategia (Alfa / Maq / Darw / IMS)", val: pod },
+          { label: "Blindaje & Lucidez (Manipulación / Sesgos)", val: def },
+          { label: "Profundidad & Sombra (Tríada / Astro / Sombra)", val: pro }
+        ]
+      };
+    }
+
+    function openIntegralView() {
+      stopUrgencyTimer();
+      stopQuizTimer();
+      showView("viewIntegral");
+
+      const completed = Object.keys(state.results).length;
+      const unlockedCount = ALL_TESTS_META.filter(m => state.results[m.id] && isTestUnlocked(m.id)).length;
+      const cross = buildCrossDiagnosis();
+
+      const waVipText =
+        `Hola ${CONFIG.advisorName}, soy ${state.user.nombre || "un evaluado"} (${state.user.contacto || "sin contacto"}).\n` +
+        `• Expediente Base: ${state.userExpId}\n` +
+        `Llevo ${completed}/10 pruebas realizadas y deseo activar mi Código Único Maestro VIP.`;
+      const waVipUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waVipText)}`;
+
+      document.getElementById("integralContainer").innerHTML = `
+        <div style="margin-bottom:14px;">
+          <button class="btn btn-ghost" onclick="goHome()">← Volver al Inicio</button>
+        </div>
+
+        <div class="dossier-card">
+          <div class="dossier-header">
+            <div>
+              <div class="test-badge-sub">Panel Consolidado • 10 Evaluaciones</div>
+              <h2 style="font-size:23px; color:#fff;">Perfil Integral de Inteligencia & Poder</h2>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                ${state.user.nombre ? `Titular: <strong style="color:#fff;">${state.user.nombre}</strong> • ` : ""}
+                Expediente Base: <strong style="color:var(--gold-bright);">${state.userExpId}</strong> • ${completed}/10 realizadas • ${unlockedCount} desbloqueadas
+              </div>
+            </div>
+            ${state.vipUnlocked ? '<span class="status-tag status-done">👑 VIP ACTIVO</span>' : '<span class="status-tag status-locked-res">Modo Estándar</span>'}
+          </div>
+
+          ${cross ? `
+            <div class="cross-card">
+              <div class="test-badge-sub" style="color:var(--gold-bright);">✦ Diagnóstico Cruzado (${cross.count} pruebas integradas)</div>
+              <h3 style="font-size:22px; color:#fff; margin-bottom:8px;">${cross.archetype}</h3>
+              <p style="font-size:14px; color:var(--text-soft); margin-bottom:16px;">${cross.summary}</p>
+              <div class="dim-bars">
+                ${cross.pillars.map(p => `
+                  <div>
+                    <div class="dim-bar-head">
+                      <span>${p.label}</span>
+                      <strong style="color:${p.val === null ? 'var(--text-muted)' : 'var(--gold-bright)'};">${p.val === null ? 'Pendiente' : p.val + '%'}</strong>
+                    </div>
+                    <div class="dim-bar-track">
+                      <div class="dim-bar-fill" style="width:${p.val === null ? 0 : Math.max(6, p.val)}%"></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="insight-grid">
+                <div class="insight-box">
+                  <h4>⚡ Ventaja Estratégica Combinada</h4>
+                  <p>${cross.advantage}</p>
+                </div>
+                <div class="insight-box">
+                  <h4>⚠️ Riesgo Cruzado Principal</h4>
+                  <p>${cross.risk}</p>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="pre-diag-box" style="margin-bottom:18px;">
+              <h4>✦ Diagnóstico Cruzado — Arquetipo Maestro Unificado</h4>
+              <p>Desbloquea al menos <strong>2 evaluaciones</strong> (o activa tu Pase Maestro VIP) para cruzar tu CI, poder estratégico, blindaje cognitivo y sombra en un solo Arquetipo Maestro.</p>
+            </div>
+          `}
+
+          <div class="integral-grid">
+            ${ALL_TESTS_META.map(m => {
+              const r = state.results[m.id];
+              const unl = r && isTestUnlocked(m.id);
+              let bodyHtml = `<div style="font-size:12px; color:var(--text-muted); margin:8px 0;">Pendiente de realizar</div>
+                              <button class="btn btn-outline btn-block" style="padding:8px; font-size:12px;" onclick="startTest('${m.id}')">Realizar ahora</button>`;
+              if (r && unl) {
+                const headline = m.id === "ci" ? `CI ${r.iqScore} (${r.percentile})` : `${r.pct}% — ${r.tier}`;
+                bodyHtml = `<div style="font-size:12.5px; color:#6EE7B7; font-weight:700; margin:8px 0;">${headline}</div>
+                            <button class="btn btn-emerald btn-block" style="animation:none; padding:8px; font-size:12px;" onclick="openResultView('${m.id}')">Abrir Informe</button>`;
+              } else if (r) {
+                bodyHtml = `<div style="font-size:12px; color:var(--gold-bright); margin:8px 0;">🔒 Listo (${r.expId})</div>
+                            <button class="btn btn-primary-gold btn-block" style="padding:8px; font-size:12px;" onclick="openResultView('${m.id}')">Desbloquear</button>`;
+              }
+              return `
+                <div class="integral-item ${unl ? 'is-unlocked' : ''}">
+                  <div>
+                    <div style="font-size:20px; margin-bottom:4px;">${m.icon}</div>
+                    <div style="font-weight:700; font-size:13.5px; color:#fff;">${m.title}</div>
+                  </div>
+                  <div>${bodyHtml}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${!state.vipUnlocked ? `
+            <div class="unlock-box" style="margin-top:18px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+                <div>
+                  <strong style="color:var(--gold-bright); font-size:15px;">👑 Activa tu Código Único Maestro VIP (10 Tests)</strong>
+                  <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">Envía tu Expediente Base (<strong>${state.userExpId}</strong>) por WhatsApp para recibir tu clave VIP única.</p>
+                </div>
+                <a class="btn btn-emerald" href="${waVipUrl}" target="_blank" rel="noopener">Solicitar VIP por WhatsApp</a>
+              </div>
+              <div class="unlock-row">
+                <input class="input-field" id="vipDirectInput" type="text" placeholder="INGRESA TU CÓDIGO VIP-XXXX-XXXX" />
+                <button class="btn btn-primary-gold" style="padding:12px 22px;" onclick="activateMasterFromIntegral()">Activar VIP</button>
+              </div>
+              <div class="code-msg" id="vipDirectMsg"></div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function activateMasterFromIntegral() {
+      const val = (document.getElementById("vipDirectInput").value || "").trim().toUpperCase();
+      const msg = document.getElementById("vipDirectMsg");
+      const validVipCandidates = [
+        computeUniqueCode(state.userExpId, "VIP"),
+        ...Object.values(state.results).map(r => computeUniqueCode(r.expId, "VIP"))
+      ];
+
+      if (validVipCandidates.includes(val)) {
+        state.vipUnlocked = true;
+        Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
+        saveState();
+        sendToGoogleSheets({
+          testName: "ACTIVACIÓN PASE MAESTRO VIP",
+          expId: state.userExpId,
+          puntaje: `${Object.keys(state.results).length}/10 completados`,
+          codigo: val,
+          estadoPago: "Desbloqueado (Código Único VIP)"
+        });
+        msg.style.color = "#6EE7B7";
+        msg.textContent = "✓ ¡Pase Maestro VIP único activado! Actualizando tu expediente...";
+        setTimeout(() => openIntegralView(), 650);
+      } else {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = `✕ Código VIP inválido para tu expediente (${state.userExpId}). Solicítalo con ${CONFIG.advisorName}.`;
+      }
+    }
+
+    /* =========================================================================
+       GENERADOR PRIVADO DE CÓDIGOS PARA ISAAC ESCOBEDO
+       (5 toques en el logo "CI" o URL terminada en #admin-isaac)
+       ========================================================================= */
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+    let adminAuthenticated = false;
+    let lastAdminGenerated = { indivCode: "", vipCode: "", expId: "", client: "" };
+
+    function handleBrandTap() {
+      brandTapCount++;
+      clearTimeout(brandTapTimer);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        openAdminModal();
+        return;
+      }
+      brandTapTimer = setTimeout(() => {
+        if (brandTapCount > 0 && brandTapCount < 5) goHome();
+        brandTapCount = 0;
+      }, 420);
+    }
+
+    function openAdminModal() {
+      hideSocialToastImmediately();
+      document.getElementById("adminModal").classList.add("open");
+      if (adminAuthenticated) {
+        document.getElementById("adminPinGate").style.display = "none";
+        document.getElementById("adminGeneratorBody").style.display = "block";
+      } else {
+        document.getElementById("adminPinGate").style.display = "block";
+        document.getElementById("adminGeneratorBody").style.display = "none";
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinMsg").textContent = "";
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function unlockAdminPanel() {
+      const pin = (document.getElementById("adminPinInput").value || "").trim();
+      const msg = document.getElementById("adminPinMsg");
+      if (pin === CONFIG.adminPin) {
+        adminAuthenticated = true;
+        document.getElementById("adminPinGate").style.display = "none";
+        document.getElementById("adminGeneratorBody").style.display = "block";
+        document.getElementById("admExpInput").focus();
+      } else {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "✕ PIN incorrecto.";
+      }
+    }
+
+    function generateAdminCodes() {
+      const expId = (document.getElementById("admExpInput").value || "").trim().toUpperCase();
+      const client = (document.getElementById("admClientName").value || "").trim();
+      const wrap = document.getElementById("admOutputWrap");
+      if (expId.length < 5) {
+        wrap.style.display = "none";
+        return;
+      }
+      const indivCode = computeUniqueCode(expId, "IND");
+      const vipCode = computeUniqueCode(expId, "VIP");
+      lastAdminGenerated = { indivCode, vipCode, expId, client };
+
+      document.getElementById("admIndivCode").textContent = indivCode;
+      document.getElementById("admVipCode").textContent = vipCode;
+      wrap.style.display = "block";
+    }
+
+    function copyAdminText(mode) {
+      const { indivCode, vipCode, expId, client } = lastAdminGenerated;
+      const saludo = client ? `Hola ${client},` : "Hola,";
+      if (mode === "indivCode") {
+        copyToClipboard(indivCode, `✓ Código Individual ${indivCode} copiado`);
+      } else if (mode === "vipCode") {
+        copyToClipboard(vipCode, `✓ Código VIP ${vipCode} copiado`);
+      } else if (mode === "indivMsg") {
+        const msg =
+          `${saludo} muchas gracias por tu aporte. 🙌\n` +
+          `Aquí tienes tu *Código Único de Desbloqueo* para el expediente *${expId}*:\n\n` +
+          `🔑 *${indivCode}*\n\n` +
+          `Ingrésalo en la pantalla de tu resultado para ver tu informe completo y copiar tu enlace permanente.`;
+        copyToClipboard(msg, "✓ Mensaje Individual para WhatsApp copiado");
+      } else if (mode === "vipMsg") {
+        const msg =
+          `${saludo} muchas gracias por tu aporte VIP. 👑\n` +
+          `Aquí tienes tu *Código Único Maestro VIP* vinculado a *${expId}* (desbloquea las 10 evaluaciones + Diagnóstico Cruzado):\n\n` +
+          `🔑 *${vipCode}*\n\n` +
+          `Ingrésalo en tu pantalla de resultados o en "Perfil Integral" y guarda tu enlace permanente.`;
+        copyToClipboard(msg, "✓ Mensaje VIP para WhatsApp copiado");
+      }
+    }
+
+    /* =========================================================================
+       PRUEBA SOCIAL DISCRETA ("Acción verificada") — PAUSADA EN TESTS Y ADMIN
+       ========================================================================= */
+    const SOCIAL_EVENTS = [
+      { msg: "Carlos M. (Lima) desbloqueó su resultado del Test Oficial de CI", time: "Hace 1 minuto" },
+      { msg: "Valeria R. (Arequipa) activó su Código Único Maestro VIP (10 Tests)", time: "Hace 2 minutos" },
+      { msg: "Diego F. (Bogotá) desbloqueó su informe de Tríada Oscura", time: "Hace 3 minutos" },
+      { msg: "Andrea S. (CDMX) desbloqueó su resultado del Test Oficial de CI", time: "Hace 2 minutos" },
+      { msg: "Mateo L. (Cusco) desbloqueó su Arquetipo de Sombra", time: "Hace 4 minutos" },
+      { msg: "Sofía P. (Santiago) activó el Código Maestro VIP", time: "Hace 1 minuto" },
+      { msg: "Jorge V. (Trujillo) desbloqueó su Test de Sesgo de Confirmación", time: "Hace 3 minutos" },
+      { msg: "Camila T. (Medellín) desbloqueó su Índice de Manipulación Social", time: "Hace 5 minutos" },
+      { msg: "Sebastián G. (Arequipa) completó y desbloqueó su Test Oficial de CI", time: "Hace 2 minutos" }
+    ];
+
+    let toastHideTimeout = null;
+
+    function hideSocialToastImmediately() {
+      const toast = document.getElementById("socialToast");
+      if (toast) toast.classList.remove("show");
+      if (toastHideTimeout) clearTimeout(toastHideTimeout);
+    }
+
+    function scheduleNextSocialToast() {
+      const delay = 25000 + Math.floor(Math.random() * 10000);
+      setTimeout(() => {
+        const isQuizVisible = document.getElementById("viewQuiz").classList.contains("active");
+        const isLaborVisible = document.getElementById("laborOverlay").classList.contains("active");
+        const isAdminOpen = document.getElementById("adminModal").classList.contains("open");
+        if (!isQuizVisible && !isLaborVisible && !isAdminOpen) {
+          showRandomSocialToast();
+        }
+        scheduleNextSocialToast();
+      }, delay);
+    }
+
+    function showRandomSocialToast() {
+      const item = SOCIAL_EVENTS[Math.floor(Math.random() * SOCIAL_EVENTS.length)];
+      document.getElementById("toastMsg").textContent = item.msg;
+      document.getElementById("toastTime").textContent = item.time;
+      const toast = document.getElementById("socialToast");
+      toast.classList.add("show");
+      if (toastHideTimeout) clearTimeout(toastHideTimeout);
+      toastHideTimeout = setTimeout(() => toast.classList.remove("show"), 5500);
+    }
+
+    /* =========================================================================
+       INICIALIZACIÓN
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      updateHeaderAndHomeUI();
+      checkDraftBanner();
+
+      // 1. Verificar si el usuario entró mediante un Enlace Permanente (?r=...)
+      const shared = tryLoadSharedResultFromUrl();
+      if (shared) {
+        sharedUrlResult = shared;
+        showView("viewResult");
+        renderResultScreen(shared);
+      }
+
+      // 2. Verificar acceso directo al generador privado (#admin-isaac)
+      if (window.location.hash === "#admin-isaac") {
+        openAdminModal();
+      }
+
+      // 3. Programar notificaciones discretas de prueba social
+      setTimeout(() => {
+        if (document.getElementById("viewHome").classList.contains("active") && !document.getElementById("adminModal").classList.contains("open")) {
+          showRandomSocialToast();
+        }
+        scheduleNextSocialToast();
+      }, 9000);
+    });
+  </script>
+</body>
+</html>
