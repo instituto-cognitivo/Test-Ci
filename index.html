@@ -1,4 +1,4 @@
-<!-- Build definitivo GitHub Pages v4 - UX/CRO Optimizado + FODA Personal + Plan de Mejora + Recomendaciones Inteligentes -->
+<!-- Build definitivo GitHub Pages v5 - Auto-Desbloqueo Yape 24/7 + FODA Personal + Plan de Mejora + Recomendaciones Inteligentes -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -991,6 +991,51 @@
     }
     .unlock-row .input-field { flex: 1; min-width: 185px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
     .code-msg { margin-top: 9px; font-size: 13px; min-height: 18px; }
+
+    /* AUTO YAPE VERIFY GRID */
+    .auto-yape-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    .auto-yape-grid label {
+      display: block;
+      font-size: 11.8px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .code3-input {
+      text-align: center;
+      font-size: 20px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.25em !important;
+      font-family: monospace !important;
+    }
+    .manual-fallback {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.025);
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: 13px;
+      padding: 11px 14px;
+    }
+    .manual-fallback summary {
+      cursor: pointer;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--text-soft);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .manual-fallback summary::after { content: "▼"; font-size: 11px; color: var(--gold-bright); }
+    .manual-fallback[open] summary::after { content: "▲"; }
+    @media (max-width: 560px) {
+      .auto-yape-grid { grid-template-columns: 1fr; }
+    }
 
     /* MICRO FAQ */
     .faq-list { display: grid; gap: 8px; margin-top: 16px; }
@@ -3158,16 +3203,23 @@
       showView("viewResult");
       renderResultScreen(state.results[testId]);
       if (focusCodeBox) {
-        setTimeout(() => jumpToUnlockStep(), 250);
+        setTimeout(() => jumpToUnlockStep(true), 250);
       }
     }
 
-    function jumpToUnlockStep() {
+    function jumpToUnlockStep(openManual) {
       const box = document.getElementById("step3UnlockBox");
       if (box) {
         box.scrollIntoView({ behavior: "smooth", block: "center" });
-        const inp = document.getElementById("unlockCodeInput");
-        if (inp) setTimeout(() => inp.focus(), 350);
+        if (openManual) {
+          const det = document.getElementById("manualFallbackDetails");
+          if (det) det.open = true;
+          const inp = document.getElementById("unlockCodeInput");
+          if (inp) setTimeout(() => inp.focus(), 350);
+        } else {
+          const c3 = document.getElementById("yapeCode3Input");
+          if (c3) setTimeout(() => c3.focus(), 350);
+        }
       }
     }
 
@@ -3181,7 +3233,7 @@
         `• Evaluación: ${res.title}\n` +
         `• Expediente: ${res.expId}\n` +
         `• Plan elegido: ${opcion}\n\n` +
-        `Envío mi Yape/Plin para activar mi código único ahora.`;
+        `Envío mi captura de Plin/Yape para activar mi código único ahora.`;
       return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
     }
 
@@ -3194,15 +3246,155 @@
 
       const waBtn = document.getElementById("step2WaBtn");
       const planLabel = document.getElementById("step2PlanLabel");
-      if (waBtn && planLabel) {
-        const isVip = plan === "vip";
+      const isVip = plan === "vip";
+      if (waBtn) {
         waBtn.href = buildWhatsAppLink(res, isVip);
         waBtn.textContent = isVip
-          ? "💬 Enviar Captura Yape (S/ 9.90 VIP) por WhatsApp"
-          : "💬 Enviar Captura Yape (S/ 4.99) por WhatsApp";
+          ? "💬 Enviar Captura Plin/Yape (S/ 9.90 VIP) por WhatsApp"
+          : "💬 Enviar Captura Plin/Yape (S/ 4.99) por WhatsApp";
+      }
+      if (planLabel) {
         planLabel.innerHTML = isVip
-          ? `Plan seleccionado: <strong style="color:var(--gold-bright);">Pase Maestro VIP — S/ 9.90</strong> (abre los 10 tests)`
-          : `Plan seleccionado: <strong style="color:#fff;">Informe Individual — S/ 4.99</strong> (abre solo este test)`;
+          ? `Monto a yapear: <strong style="color:var(--gold-bright);">S/ 9.90 — Pase Maestro VIP</strong> (desbloquea los 10 tests)`
+          : `Monto a yapear: <strong style="color:#fff;">S/ 4.99 — Informe Individual</strong> (desbloquea este test)`;
+      }
+    }
+
+    /* =========================================================================
+       VERIFICACIÓN AUTOMÁTICA DE YAPE CONTRA GOOGLE APPS SCRIPT (FETCH + JSONP)
+       ========================================================================= */
+    function callYapeVerifyApi(paramsObj) {
+      const qs = new URLSearchParams({ action: "verifyYape", ...paramsObj }).toString();
+      const url = `${CONFIG.appsScriptUrl}?${qs}`;
+
+      return fetch(url, { method: "GET", redirect: "follow" })
+        .then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .catch(() => {
+          // Respaldo automático JSONP para navegadores estrictos (TikTok/Instagram/Safari)
+          return new Promise((resolve, reject) => {
+            const cbName = "yapeCb_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
+            const script = document.createElement("script");
+            const timer = setTimeout(() => {
+              cleanup();
+              reject(new Error("timeout"));
+            }, 14000);
+
+            function cleanup() {
+              clearTimeout(timer);
+              try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+              if (script.parentNode) script.parentNode.removeChild(script);
+            }
+
+            window[cbName] = (data) => {
+              cleanup();
+              resolve(data);
+            };
+            script.onerror = () => {
+              cleanup();
+              reject(new Error("network"));
+            };
+            script.src = `${url}&callback=${cbName}`;
+            document.body.appendChild(script);
+          });
+        });
+    }
+
+    async function verifyYapeAuto(testId, isIntegralVip) {
+      const payerInp = document.getElementById(isIntegralVip ? "vipYapePayerInput" : "yapePayerInput");
+      const code3Inp = document.getElementById(isIntegralVip ? "vipYapeCode3Input" : "yapeCode3Input");
+      const btn = document.getElementById(isIntegralVip ? "btnVipVerifyYape" : "btnVerifyYape");
+      const msg = document.getElementById(isIntegralVip ? "vipYapeMsg" : "yapeVerifyMsg");
+
+      const payerName = (payerInp ? payerInp.value : "").trim();
+      const code3 = (code3Inp ? code3Inp.value : "").replace(/\D/g, "");
+
+      if (payerName.length < 2) {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "Escribe tu primer nombre tal como aparece en tu Yape.";
+        if (payerInp) payerInp.focus();
+        return;
+      }
+      if (code3.length !== 3) {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "Ingresa los 3 dígitos exactos del código de seguridad de tu constancia de Yape.";
+        if (code3Inp) code3Inp.focus();
+        return;
+      }
+
+      const expId = isIntegralVip ? state.userExpId : (state.results[testId] ? state.results[testId].expId : state.userExpId);
+      const originalBtnText = btn.textContent;
+      btn.disabled = true;
+      btn.style.opacity = "0.7";
+      btn.textContent = "⏳ Verificando tu Yape...";
+      msg.style.color = "#F5C542";
+      msg.textContent = "Consultando pagos reales recibidos en tiempo real...";
+
+      try {
+        const data = await callYapeVerifyApi({
+          expId,
+          code3,
+          payerName,
+          requireVip: isIntegralVip ? "1" : "0"
+        });
+
+        if (data && data.ok && data.code) {
+          const receivedCode = String(data.code).trim().toUpperCase();
+          const isVipCode = data.type === "VIP" || receivedCode.startsWith("VIP-");
+
+          if (isVipCode) {
+            state.vipUnlocked = true;
+            Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
+            saveState();
+
+            sendToGoogleSheets({
+              testName: (isIntegralVip ? "ACTIVACIÓN PASE MAESTRO VIP" : state.results[testId].title + " [PASE MAESTRO VIP]"),
+              expId,
+              puntaje: isIntegralVip ? `${Object.keys(state.results).length}/10 completados` : state.results[testId].scoreSummary,
+              codigo: receivedCode,
+              estadoPago: `Auto-Verificado Yape S/ ${Number(data.monto || 9.9).toFixed(2)} (Cód ${code3})`
+            });
+
+            msg.style.color = "#6EE7B7";
+            msg.textContent = `✅ ¡Yape de S/ ${Number(data.monto || 9.9).toFixed(2)} confirmado! Activando Pase Maestro VIP (10 Tests)...`;
+            setTimeout(() => {
+              if (isIntegralVip) openIntegralView();
+              else renderResultScreen(state.results[testId]);
+            }, 800);
+          } else if (!isIntegralVip && state.results[testId]) {
+            state.results[testId].unlocked = true;
+            saveState();
+
+            sendToGoogleSheets({
+              testName: state.results[testId].title,
+              expId,
+              puntaje: state.results[testId].scoreSummary,
+              codigo: receivedCode,
+              estadoPago: `Auto-Verificado Yape S/ ${Number(data.monto || 4.99).toFixed(2)} (Cód ${code3})`
+            });
+
+            msg.style.color = "#6EE7B7";
+            msg.textContent = `✅ ¡Yape de S/ ${Number(data.monto || 4.99).toFixed(2)} confirmado! Abriendo tu informe y FODA personal...`;
+            setTimeout(() => renderResultScreen(state.results[testId]), 800);
+          } else {
+            msg.style.color = "#FCD34D";
+            msg.textContent = "Tu Yape fue detectado, pero para activar el Pase VIP desde esta pantalla se requiere S/ 9.90.";
+          }
+        } else {
+          msg.style.color = "#FDA4AF";
+          msg.textContent = (data && data.message)
+            ? "⚠️ " + data.message
+            : "⚠️ Aún no detectamos ese Yape. Espera 10 segundos y vuelve a intentar, o escríbenos abajo por WhatsApp.";
+        }
+      } catch (err) {
+        msg.style.color = "#FCD34D";
+        msg.textContent = "⚠️ No pudimos conectar con el verificador automático en este momento. Usa la opción de WhatsApp abajo para activar al instante.";
+      } finally {
+        btn.disabled = false;
+        btn.style.opacity = "1";
+        btn.textContent = originalBtnText;
       }
     }
 
@@ -3221,7 +3413,7 @@
         container.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
             <button class="btn btn-ghost" onclick="goHome()">← Evaluaciones</button>
-            <button class="btn btn-outline" style="padding:8px 14px; font-size:12.5px;" onclick="jumpToUnlockStep()">
+            <button class="btn btn-outline" style="padding:8px 14px; font-size:12.5px;" onclick="jumpToUnlockStep(true)">
               🔑 Ya tengo mi código
             </button>
           </div>
@@ -3338,65 +3530,91 @@
               </div>
             </div>
 
-            <!-- PASO 2: YAPE / PLIN + WHATSAPP -->
+            <!-- PASO 2: YAPE / PLIN -->
             <div class="step-section">
               <div class="step-head">
                 <div class="step-num">2</div>
-                <h3>Realiza tu Yape / Plin y envía la captura por WhatsApp</h3>
+                <h3>Realiza tu Yape y revisa tu código de seguridad (3 dígitos)</h3>
               </div>
               <div style="font-size:13px; color:var(--text-soft); margin-bottom:12px;" id="step2PlanLabel">
-                Plan seleccionado: <strong style="color:var(--gold-bright);">Pase Maestro VIP — S/ 9.90</strong> (abre los 10 tests)
+                Monto a yapear: <strong style="color:var(--gold-bright);">S/ 9.90 — Pase Maestro VIP</strong> (desbloquea los 10 tests)
               </div>
-              <div class="yape-box">
+              <div class="yape-box" style="margin-bottom:0;">
                 <div>
                   <div style="font-size:11px; font-weight:800; color:var(--yape-light); text-transform:uppercase;">💜 Yape / Plin — Perú</div>
-                  <div style="font-size:16px; font-weight:800; color:#fff; margin-top:2px;">
+                  <div style="font-size:17px; font-weight:800; color:#fff; margin-top:2px;">
                     ${CONFIG.yapePlinDisplay} <span style="font-weight:400; font-size:12.5px; color:var(--text-soft);">• ${CONFIG.advisorName}</span>
+                  </div>
+                  <div style="font-size:11.8px; color:var(--text-muted); margin-top:3px;">
+                    Al terminar el Yape, anota los <strong>3 dígitos</strong> de seguridad de tu constancia para abrirlo al instante abajo.
                   </div>
                 </div>
                 <button class="btn btn-yape" onclick="copyToClipboard('${CONFIG.yapePlinRaw}', '✓ Número Yape/Plin (${CONFIG.yapePlinDisplay}) copiado')">
                   📋 Copiar Número
                 </button>
               </div>
-              <a class="btn btn-emerald pulse btn-block" id="step2WaBtn" href="${waVip}" target="_blank" rel="noopener">
-                💬 Enviar Captura Yape (S/ 9.90 VIP) por WhatsApp
-              </a>
-              <p style="font-size:11.8px; color:var(--text-muted); margin-top:9px; text-align:center;">
-                ⏱️ Atención rápida de 8:00 a.m. a 11:00 p.m. (si yapeas de madrugada, tu expediente queda guardado y recibes tu clave a primera hora).
-              </p>
             </div>
 
-            <!-- PASO 3: PEGAR CÓDIGO -->
+            <!-- PASO 3: VALIDACIÓN AUTOMÁTICA 24/7 + RESPALDO PLIN / CÓDIGO MANUAL -->
             <div class="step-section step-highlight" id="step3UnlockBox">
               <div class="step-head">
                 <div class="step-num">3</div>
-                <h3>Pega tu Código Único aquí para abrir tu informe</h3>
+                <h3>⚡ Desbloqueo Automático al Instante (24/7 con Yape)</h3>
               </div>
-              <p style="font-size:12.5px; color:var(--text-muted);">
-                Apenas ${CONFIG.advisorName} te responda en WhatsApp, pega tu clave (<code>IND-...</code> o <code>VIP-...</code>) vinculada a <strong>${res.expId}</strong>:
+              <p style="font-size:12.8px; color:var(--text-soft);">
+                Sin esperar respuesta manual: escribe el <strong>primer nombre de tu Yape</strong> y el <strong>código de seguridad de 3 dígitos</strong> que aparece en tu constancia:
               </p>
-              <div class="unlock-row">
-                <input class="input-field" id="unlockCodeInput" type="text" placeholder="EJ: IND-7K9P-3M2Q O VIP-9R4T-8X1W" onkeydown="if(event.key==='Enter') validateUnlockCode('${res.testId}')" />
-                <button class="btn btn-primary-gold" style="padding:12px 22px;" onclick="validateUnlockCode('${res.testId}')">
-                  🔓 Desbloquear Ahora
-                </button>
+
+              <div class="auto-yape-grid">
+                <div>
+                  <label for="yapePayerInput">Primer nombre en tu Yape *</label>
+                  <input class="input-field" id="yapePayerInput" type="text" placeholder="Ej: Carlos" value="${(state.user.nombre || '').split(' ')[0]}" />
+                </div>
+                <div>
+                  <label for="yapeCode3Input">Código de seguridad (3 dígitos) *</label>
+                  <input class="input-field code3-input" id="yapeCode3Input" type="text" inputmode="numeric" maxlength="3" placeholder="000" onkeydown="if(event.key==='Enter') verifyYapeAuto('${res.testId}', false)" />
+                </div>
               </div>
-              <div class="code-msg" id="unlockCodeMsg"></div>
+
+              <button class="btn btn-emerald pulse btn-block" id="btnVerifyYape" onclick="verifyYapeAuto('${res.testId}', false)">
+                ⚡ Verificar Mi Yape y Abrir Informe Ahora
+              </button>
+              <div class="code-msg" id="yapeVerifyMsg"></div>
+
+              <!-- RESPALDO PARA PLIN O CÓDIGO MANUAL -->
+              <details class="manual-fallback" id="manualFallbackDetails">
+                <summary>💬 ¿Pagaste con Plin, tuviste un inconveniente o ya tienes un código manual?</summary>
+                <div style="margin-top:12px;">
+                  <a class="btn btn-outline btn-block" id="step2WaBtn" href="${waVip}" target="_blank" rel="noopener" style="margin-bottom:14px;">
+                    💬 Enviar Captura Plin/Yape (S/ 9.90 VIP) por WhatsApp
+                  </a>
+                  <p style="font-size:12px; color:var(--text-muted);">
+                    Si ${CONFIG.advisorName} te entregó una clave manual (<code>IND-...</code> o <code>VIP-...</code>) para <strong>${res.expId}</strong>, pégala aquí:
+                  </p>
+                  <div class="unlock-row">
+                    <input class="input-field" id="unlockCodeInput" type="text" placeholder="EJ: IND-7K9P-3M2Q O VIP-9R4T-8X1W" onkeydown="if(event.key==='Enter') validateUnlockCode('${res.testId}')" />
+                    <button class="btn btn-primary-gold" style="padding:11px 18px;" onclick="validateUnlockCode('${res.testId}')">
+                      🔓 Activar Clave
+                    </button>
+                  </div>
+                  <div class="code-msg" id="unlockCodeMsg"></div>
+                </div>
+              </details>
             </div>
 
             <!-- MICRO FAQ -->
             <div class="faq-list">
               <details class="faq-item">
-                <summary>¿Cuánto demora en llegar mi código después de enviar el Yape?</summary>
-                <p>En horario de atención (8:00 a.m. a 11:00 p.m.) lo recibes en menos de 2 a 5 minutos directo a tu WhatsApp. Si realizas la prueba de madrugada, tu progreso queda guardado y recibes tu código a primera hora.</p>
+                <summary>¿Dónde veo el código de seguridad de 3 dígitos de mi Yape?</summary>
+                <p>Aparece en la parte inferior de tu constancia apenas realizas el Yape (dice <strong>"Código de seguridad"</strong> seguido de 3 números, ej. 482). Escríbelo en el Paso 3 junto a tu nombre y tu informe se abre en segundos, incluso de madrugada.</p>
+              </details>
+              <details class="faq-item">
+                <summary>¿Qué hago si pagué con Plin y no me sale el código de 3 dígitos?</summary>
+                <p>Abre la opción <strong>"¿Pagaste con Plin?"</strong> en el Paso 3 y envíanos tu captura por WhatsApp; validamos tu Plin y te entregamos tu código único de inmediato.</p>
               </details>
               <details class="faq-item">
                 <summary>¿Pierdo mi informe si cierro el navegador o cambio de celular?</summary>
-                <p>No. Apenas desbloqueas, obtienes un <strong>Enlace Permanente</strong> único para guardarlo en tu WhatsApp y abrir tu resultado, tu FODA y tu Plan de Mejora cuando quieras, desde cualquier dispositivo.</p>
-              </details>
-              <details class="faq-item">
-                <summary>¿Puedo pagar S/ 4.99 hoy y pasarme al Pase Maestro VIP después?</summary>
-                <p>Sí. Si eliges el informe individual y luego quieres abrir los otros 9 tests, solo completas la diferencia de S/ 4.91 por WhatsApp y activamos tu clave VIP al instante.</p>
+                <p>No. Apenas desbloqueas, obtienes un <strong>Enlace Permanente</strong> único para guardarlo en tu WhatsApp y abrir tu resultado, tu FODA y tu Plan de Mejora cuando quieras.</p>
               </details>
             </div>
           </div>
@@ -3944,18 +4162,36 @@
 
           ${!state.vipUnlocked ? `
             <div class="step-section step-highlight" style="margin-top:16px;">
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <strong style="color:var(--gold-bright); font-size:15.5px;">👑 Activa tu Pase Maestro VIP Automático (10 Tests) — S/ 9.90</strong>
+              <p style="font-size:12.5px; color:var(--text-soft); margin-top:4px;">
+                Yapea <strong>S/ 9.90</strong> al <strong>${CONFIG.yapePlinDisplay}</strong> (${CONFIG.advisorName}) y valida aquí al instante:
+              </p>
+              <div class="auto-yape-grid">
                 <div>
-                  <strong style="color:var(--gold-bright); font-size:15px;">👑 Activa tu Pase Maestro VIP (10 Tests) — S/ 9.90</strong>
-                  <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">Yape/Plin <strong>${CONFIG.yapePlinDisplay}</strong> + Expediente Base <strong>${state.userExpId}</strong>.</p>
+                  <label for="vipYapePayerInput">Primer nombre en tu Yape *</label>
+                  <input class="input-field" id="vipYapePayerInput" type="text" placeholder="Ej: Carlos" value="${(state.user.nombre || '').split(' ')[0]}" />
                 </div>
-                <a class="btn btn-emerald" href="${waVipUrl}" target="_blank" rel="noopener">👑 Activar VIP (S/ 9.90)</a>
+                <div>
+                  <label for="vipYapeCode3Input">Código de seguridad (3 dígitos) *</label>
+                  <input class="input-field code3-input" id="vipYapeCode3Input" type="text" inputmode="numeric" maxlength="3" placeholder="000" onkeydown="if(event.key==='Enter') verifyYapeAuto('vip', true)" />
+                </div>
               </div>
-              <div class="unlock-row">
-                <input class="input-field" id="vipDirectInput" type="text" placeholder="INGRESA TU CÓDIGO VIP-XXXX-XXXX" />
-                <button class="btn btn-primary-gold" style="padding:11px 20px;" onclick="activateMasterFromIntegral()">Activar VIP</button>
-              </div>
-              <div class="code-msg" id="vipDirectMsg"></div>
+              <button class="btn btn-emerald btn-block" id="btnVipVerifyYape" onclick="verifyYapeAuto('vip', true)">
+                ⚡ Verificar Yape S/ 9.90 y Activar VIP Ahora
+              </button>
+              <div class="code-msg" id="vipYapeMsg"></div>
+
+              <details class="manual-fallback">
+                <summary>💬 ¿Pagaste con Plin o tienes un código VIP manual?</summary>
+                <div style="margin-top:10px;">
+                  <a class="btn btn-outline btn-block" href="${waVipUrl}" target="_blank" rel="noopener" style="margin-bottom:10px;">💬 Enviar Captura por WhatsApp</a>
+                  <div class="unlock-row">
+                    <input class="input-field" id="vipDirectInput" type="text" placeholder="INGRESA TU CÓDIGO VIP-XXXX-XXXX" />
+                    <button class="btn btn-primary-gold" style="padding:11px 20px;" onclick="activateMasterFromIntegral()">Activar VIP</button>
+                  </div>
+                  <div class="code-msg" id="vipDirectMsg"></div>
+                </div>
+              </details>
             </div>
           ` : ""}
         </div>
