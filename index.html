@@ -1,9 +1,16 @@
-<!-- Build definitivo GitHub Pages v5 - Auto-Desbloqueo Yape 24/7 + FODA Personal + Plan de Mejora + Recomendaciones Inteligentes -->
+<!-- Build definitivo GitHub Pages v6.3 Blindado — Yape & Plin Automático con Monto Flexible + Instrucciones Paso a Paso + Panel Admin con Huella -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06080F" />
+  <meta name="description" content="Descubre tu CI Real y tu Perfil Psicológico de Poder en 10 evaluaciones oficiales gratuitas. Recibe tu puntaje, FODA personal 2x2 y plan de mejora paso a paso." />
+  <meta property="og:title" content="Instituto Cognitivo & Perfil de Poder — 10 Evaluaciones Oficiales" />
+  <meta property="og:description" content="Mide tu CI bajo presión (40 preguntas) y 9 perfiles psicológicos estratégicos. Inicia gratis sin registro y obtén tu FODA personal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PE" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Instituto Cognitivo & Perfil de Poder — 10 Evaluaciones Oficiales</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1435,6 +1442,191 @@
       .quiz-card { padding: 18px 14px; }
       .opt-btn { padding: 12px 12px; font-size: 13.5px; }
     }
+
+
+    /* ==================== V6 PAYMENT TABS, DETAILED STEPS & RECOVERY ==================== */
+    .plan-hint-pill {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12.2px;
+      color: #BAE6FD;
+      line-height: 1.45;
+    }
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 14px;
+    }
+    .pay-tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      color: var(--text-soft);
+      padding: 11px 8px;
+      border-radius: 13px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+    .pay-tab-btn span.tab-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+    .pay-tab-btn:hover { border-color: rgba(212, 175, 55, 0.5); color: #fff; }
+    .pay-tab-btn.active-yape {
+      background: linear-gradient(135deg, rgba(116, 34, 132, 0.42), rgba(88, 28, 135, 0.28));
+      border-color: #C084FC;
+      color: #F5D0FE;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.22);
+    }
+    .pay-tab-btn.active-plin {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(6, 95, 70, 0.26));
+      border-color: #34D399;
+      color: #A7F3D0;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+    }
+    .pay-tab-btn.active-otro {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.24), rgba(180, 83, 9, 0.20));
+      border-color: var(--gold-bright);
+      color: #FEF08A;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.2);
+    }
+    .pay-panel { display: none; animation: fadeIn 0.2s ease; }
+    .pay-panel.active { display: block; }
+
+    .pay-steps-box {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 15px;
+      padding: 15px 15px 13px;
+      margin-bottom: 14px;
+    }
+    .pay-steps-box.yape-guide { border-color: rgba(192, 132, 252, 0.42); background: linear-gradient(150deg, rgba(116, 34, 132, 0.20), rgba(15, 23, 42, 0.92)); }
+    .pay-steps-box.plin-guide { border-color: rgba(52, 211, 153, 0.42); background: linear-gradient(150deg, rgba(16, 185, 129, 0.15), rgba(15, 23, 42, 0.92)); }
+    .pay-steps-box.otro-guide { border-color: rgba(245, 197, 66, 0.42); background: linear-gradient(150deg, rgba(212, 175, 55, 0.14), rgba(15, 23, 42, 0.92)); }
+
+    .plin-interop-alert {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.3px;
+      color: #D1FAE5;
+      margin-bottom: 12px;
+    }
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 12.8px;
+      color: var(--text-soft);
+    }
+    .guide-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.45;
+    }
+    .guide-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(245, 197, 66, 0.2);
+      border: 1px solid rgba(245, 197, 66, 0.55);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pay-number-bar {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(6, 10, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pay-inputs-3 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr 0.9fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .pay-inputs-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .pay-inputs-3 label, .pay-inputs-2 label {
+      display: block;
+      font-size: 11.6px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .amount-input {
+      font-weight: 800 !important;
+      font-size: 16px !important;
+      color: var(--gold-bright) !important;
+    }
+    .human-reassurance {
+      margin-top: 13px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.08);
+      border: 1px solid rgba(37, 211, 102, 0.34);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.2px;
+      color: var(--text-soft);
+    }
+    .manual-code-box {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(212, 175, 55, 0.42);
+    }
+    .qr-preview-box {
+      margin-top: 10px;
+      text-align: center;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      display: none;
+    }
+    .qr-preview-box.open { display: block; }
+    .qr-preview-box img { max-width: 220px; width: 100%; border-radius: 8px; }
+    @media (max-width: 480px) {
+      .hide-xs { display: none; }
+    }
+    @media (max-width: 640px) {
+      .pay-inputs-3, .pay-inputs-2 { grid-template-columns: 1fr; }
+      .pay-tab-btn { font-size: 12px; padding: 10px 5px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1450,6 +1642,9 @@
         </div>
       </div>
       <div class="nav-actions">
+        <button class="nav-pill" title="Recuperar acceso con mi código" onclick="openRecoveryModal()">
+          🔑 <span class="hide-xs">Recuperar</span>
+        </button>
         <button class="nav-pill" id="btnPerfilIntegral" onclick="openIntegralView()">
           📊 Expediente (<span id="navCompletedCount">0</span>/10)
         </button>
@@ -1480,15 +1675,15 @@
       <!-- RETURNING BUYER QUICK-UNLOCK BANNER -->
       <div class="pending-code-banner" id="pendingCodeBanner">
         <div>
-          <strong style="color:#6EE7B7; font-size:13.5px;">🔑 ¿Ya tienes tu código de desbloqueo?</strong>
-          <div style="font-size:12px; color:var(--text-soft);" id="pendingCodeDesc">Tienes un expediente listo esperando tu clave única.</div>
+          <strong style="color:#6EE7B7; font-size:13.5px;">🔑 ¿Ya pagaste o tienes tu código de desbloqueo?</strong>
+          <div style="font-size:12px; color:var(--text-soft);" id="pendingCodeDesc">Tienes un expediente listo esperando tu validación o clave única.</div>
         </div>
         <button class="btn btn-emerald" style="padding:8px 15px; font-size:12.5px;" onclick="openLatestLockedResult()">
-          Ingresar Código Ahora →
+          Validar / Ingresar Código →
         </button>
       </div>
 
-      <!-- COMPACT HERO (ZERO CLUTTER, SHOWS ALL 10 TESTS RIGHT BELOW) -->
+      <!-- COMPACT HERO -->
       <div class="hero-compact">
         <div class="hero-inner">
           <div class="hero-copy">
@@ -1517,7 +1712,7 @@
         </div>
       </div>
 
-      <!-- COMPACT PROGRESS STRIP (ONLY VISIBLE ONCE USER HAS PROGRESS OR NAME) -->
+      <!-- COMPACT PROGRESS STRIP -->
       <div class="profile-strip" id="profileStrip">
         <div class="profile-left">
           <div class="avatar-ring" id="homeAvatar">?</div>
@@ -1538,7 +1733,7 @@
         <button class="btn btn-outline" style="padding:9px 14px; font-size:12.5px;" onclick="openIntegralView()">Ver Perfil Integral</button>
       </div>
 
-      <!-- UNIFIED CATALOG OF ALL 10 TESTS IMMEDIATELY VISIBLE -->
+      <!-- UNIFIED CATALOG OF ALL 10 TESTS -->
       <div class="catalog-head" id="secCatalog">
         <div>
           <h2>Catálogo de Evaluaciones (10 Pruebas Disponibles)</h2>
@@ -1577,7 +1772,7 @@
         </div>
       </div>
 
-      <!-- COLLAPSIBLE QUESTION MAP (CLOSED BY DEFAULT FOR ZERO MOBILE SATURATION) -->
+      <!-- COLLAPSIBLE QUESTION MAP -->
       <div class="q-map-wrap">
         <div class="q-map-head" onclick="toggleQuestionMap()">
           <span>🧭 <strong>Mapa de preguntas</strong> • <span id="qMapSummary">0/40 respondidas</span></span>
@@ -1606,7 +1801,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: RESULT (3-STEP PAYWALL OR DEEP UNLOCKED REPORT) ==================== -->
+    <!-- ==================== VIEW 3: RESULT ==================== -->
     <section id="viewResult" class="view">
       <div class="result-wrap" id="resultContainer"></div>
     </section>
@@ -1620,10 +1815,10 @@
 
   <footer class="footer">
     <p><strong>Instituto Cognitivo & Perfil de Poder</strong> • Evaluación Psicométrica, FODA Personal y Perfil Conductual</p>
-    <p style="margin-top:5px;">Activación de códigos únicos confidenciales con <strong>Isaac Escobedo</strong> vía WhatsApp Oficial.</p>
+    <p style="margin-top:5px;">Validación automática Yape/Plin 24/7 y soporte personalizado con <strong>Isaac Escobedo</strong> vía WhatsApp Oficial.</p>
   </footer>
 
-  <!-- POST-TEST SEALING MODAL (ONLY TRIGGERED AFTER COMPLETING A TEST, NEVER BEFORE!) -->
+  <!-- POST-TEST SEALING MODAL -->
   <div class="modal-backdrop" id="userModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -1631,7 +1826,7 @@
         <button onclick="closeUserModal()" style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-soft); margin-bottom:16px;" id="userModalSubtitle">
-        Tus respuestas ya están listas. Indica a qué nombre (o alias) sellamos tu Expediente Oficial y tu WhatsApp para generar tu pre-diagnóstico y tu enlace permanente.
+        Tus respuestas ya están listas. Indica a qué nombre (o alias) sellamos tu Expediente Oficial y tu WhatsApp para respaldar tu resultado si se cierra el navegador.
       </p>
       <form id="userForm" onsubmit="saveUserAndContinue(event)">
         <div class="form-group">
@@ -1639,11 +1834,11 @@
           <input class="input-field" id="inputNombre" type="text" placeholder="Ej. Carlos Mendoza" required />
         </div>
         <div class="form-group">
-          <label for="inputContacto">Tu WhatsApp o correo *</label>
+          <label for="inputContacto">Tu WhatsApp (para respaldar tu expediente) *</label>
           <input class="input-field" id="inputContacto" type="text" placeholder="Ej. 987 654 321" required />
         </div>
         <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px;">
-          🛡️ <strong>100% confidencial:</strong> tus respuestas individuales nunca se muestran públicamente.
+          🛡️ <strong>100% confidencial:</strong> tus respuestas nunca se muestran públicamente y tu WhatsApp sirve para ayudarte si se reinicia tu navegador.
         </div>
         <button type="submit" class="btn btn-primary-gold btn-block" id="userModalSubmitBtn">
           Generar Mi Expediente y Pre-Diagnóstico →
@@ -1652,66 +1847,120 @@
     </div>
   </div>
 
-  <!-- PRIVATE ADMIN CODE GENERATOR MODAL (ONLY FOR ISAAC ESCOBEDO) -->
+  <!-- RECOVERY MODAL (PARA TIKTOK / INSTAGRAM / CAMBIO DE CELULAR) -->
+  <div class="modal-backdrop" id="recoveryModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="color:var(--gold-bright); font-size:18px;">🔑 Recuperar Mi Acceso / Código</h3>
+        <button onclick="closeRecoveryModal()" style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:12.8px; color:var(--text-soft); margin-bottom:14px;">
+        ¿Cambiaste de navegador (ej. desde TikTok/Instagram a Chrome) o ya tienes tu código <code>IND-...</code> / <code>VIP-...</code>? Valídalo aquí contra el servidor:
+      </p>
+      <form onsubmit="submitRecoveryCode(event)">
+        <div class="form-group">
+          <label for="recExpInput">ID de tu Expediente *</label>
+          <input class="input-field" id="recExpInput" type="text" placeholder="EJ: EXP-CI-48291" style="text-transform:uppercase; font-weight:700;" required />
+        </div>
+        <div class="form-group">
+          <label for="recCodeInput">Tu Código Único (IND-... o VIP-...) *</label>
+          <input class="input-field" id="recCodeInput" type="text" placeholder="EJ: VIP-7K9P-3M2Q" style="text-transform:uppercase; font-weight:700;" required />
+        </div>
+        <button type="submit" class="btn btn-emerald btn-block" id="btnRecoverySubmit">
+          🔓 Validar y Recuperar Acceso
+        </button>
+        <div class="code-msg" id="recoveryMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRIVATE ADMIN CODE GENERATOR MODAL (SERVIDOR V6 + HUELLA CON SAMSUNG PASS / GOOGLE) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="color:var(--gold-bright); font-size:18px;">🔐 Generador Privado — Isaac Escobedo</h3>
+        <h3 style="color:var(--gold-bright); font-size:18px;">🔐 Panel Admin Blindado — Isaac</h3>
         <button onclick="closeAdminModal()" style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;">✕</button>
       </div>
 
       <div id="adminPinGate">
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-          Acceso restringido para emitir códigos únicos e intransferibles vinculados a cada ID de expediente.
+        <p style="font-size:12.8px; color:var(--text-muted); margin-bottom:14px;">
+          Acceso verificado directamente en Google Apps Script (<code>ADMIN_PASS</code>). Guarda tu clave en Samsung Pass o Google para entrar solo con tu huella.
         </p>
-        <div class="form-group">
-          <label for="adminPinInput">PIN de Administrador</label>
-          <input class="input-field" id="adminPinInput" type="password" placeholder="Ingresa tu PIN" onkeydown="if(event.key==='Enter') unlockAdminPanel()" />
-        </div>
-        <button class="btn btn-primary-gold btn-block" onclick="unlockAdminPanel()">Ingresar al Generador</button>
-        <div class="code-msg" id="adminPinMsg"></div>
+        <form id="adminLoginForm" autocomplete="on" onsubmit="submitAdminLogin(event)">
+          <div class="form-group">
+            <label for="adminUserField">Usuario Admin</label>
+            <input class="input-field" id="adminUserField" name="username" type="text" autocomplete="username" value="admin-isaac" readonly style="opacity:0.75;" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassInput">Contraseña Maestra (ADMIN_PASS)</label>
+            <input class="input-field" id="adminPassInput" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña maestra" required />
+          </div>
+          <button type="submit" class="btn btn-primary-gold btn-block" id="btnAdminLogin">🔐 Ingresar al Panel Admin</button>
+          <div class="code-msg" id="adminPinMsg"></div>
+        </form>
       </div>
 
       <div id="adminGeneratorBody" style="display:none;">
-        <p style="font-size:12.5px; color:var(--text-soft); margin-bottom:14px;">
-          Pega el <strong>ID de Expediente</strong> del cliente (ej. <code>EXP-CI-48291</code> o <code>EXP-USR-50214</code>) para generar sus códigos únicos y mensajes de cierre.
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="status-tag status-done">✓ Sesión verificada en servidor</span>
+          <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px;" onclick="logoutAdmin()">🔒 Cerrar sesión</button>
+        </div>
+
+        <p style="font-size:12.5px; color:var(--text-soft); margin-bottom:12px;">
+          Pega el <strong>ID de Expediente</strong> del cliente (ej. <code>EXP-CI-48291</code>) para generar un código real registrado en tu hoja <code>Codigos_Manuales</code> y copiar los mensajes de WhatsApp.
         </p>
+
         <div class="form-group">
           <label for="admExpInput">ID de Expediente del cliente *</label>
-          <input class="input-field" id="admExpInput" type="text" placeholder="EJ: EXP-CI-48291" style="text-transform:uppercase; font-weight:700;" oninput="generateAdminCodes()" />
+          <input class="input-field" id="admExpInput" type="text" placeholder="EJ: EXP-CI-48291" style="text-transform:uppercase; font-weight:700;" oninput="onAdminInputChange()" />
         </div>
         <div class="form-group">
           <label for="admClientName">Nombre del cliente (opcional)</label>
-          <input class="input-field" id="admClientName" type="text" placeholder="Ej. Carlos" oninput="generateAdminCodes()" />
+          <input class="input-field" id="admClientName" type="text" placeholder="Ej. Carlos" oninput="onAdminInputChange()" />
+        </div>
+        <div class="form-group">
+          <label for="admNoteInput">Nota / Medio de pago (opcional, se guarda en Sheets)</label>
+          <input class="input-field" id="admNoteInput" type="text" placeholder="Ej. Plin S/ 9.90 / BCP S/ 6.00" />
         </div>
 
-        <div id="admOutputWrap" style="display:none;">
+        <div id="admSalesWrap" style="display:none;">
           <div class="code-output-card" style="border-color: rgba(192, 132, 252, 0.55); background: rgba(116, 34, 132, 0.14);">
             <div style="font-size:11px; color:#E9D5FF; font-weight:700; text-transform:uppercase; margin-bottom:8px;">0. Mensajes Persuasivos de Venta y Upgrade</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary-gold" style="padding:8px 11px; font-size:11.8px;" onclick="copyAdminText('pitchMsg')">🔥 Oferta S/ 4.99 vs S/ 9.90</button>
+              <button class="btn btn-primary-gold" style="padding:8px 11px; font-size:11.8px;" onclick="copyAdminText('pitchMsg')">🔥 Oferta S/ 5.99 vs S/ 9.90</button>
               <button class="btn btn-yape" style="padding:8px 11px; font-size:11.8px;" onclick="copyAdminText('followupMsg')">⏳ Seguimiento (Visto)</button>
-              <button class="btn btn-outline" style="padding:8px 11px; font-size:11.8px;" onclick="copyAdminText('upgradeMsg')">🚀 Upgrade a VIP (+S/ 4.91)</button>
+              <button class="btn btn-outline" style="padding:8px 11px; font-size:11.8px;" onclick="copyAdminText('upgradeMsg')">🚀 Upgrade a VIP (+S/ 3.91)</button>
             </div>
           </div>
 
           <div class="code-output-card">
-            <div style="font-size:11px; color:var(--gold); font-weight:700; text-transform:uppercase;">1. Código Único Individual (Pago S/ 4.99)</div>
-            <div class="code-big" id="admIndivCode">—</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('indivCode')">📋 Copiar Código</button>
-              <button class="btn btn-emerald" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('indivMsg')">💬 Entregar Código (WhatsApp)</button>
+            <div style="font-size:11px; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:6px;">1. Emitir Código Individual en Servidor (S/ 5.99)</div>
+            <button class="btn btn-outline btn-block" id="btnGenIndiv" style="padding:9px 12px; font-size:12.5px;" onclick="requestServerAdminCode('INDIVIDUAL')">
+              ⚡ Generar Código Individual (IND-...)
+            </button>
+            <div id="admIndivResult" style="display:none; margin-top:10px;">
+              <div class="code-big" id="admIndivCode">—</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('indivCode')">📋 Copiar Código</button>
+                <button class="btn btn-emerald" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('indivMsg')">💬 Entregar Código (WhatsApp)</button>
+              </div>
             </div>
           </div>
 
           <div class="code-output-card" style="border-color: var(--emerald);">
-            <div style="font-size:11px; color:#6EE7B7; font-weight:700; text-transform:uppercase;">2. Código Único Maestro VIP — 10 Tests (Pago S/ 9.90)</div>
-            <div class="code-big" style="color:#6EE7B7;" id="admVipCode">—</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('vipCode')">📋 Copiar Código VIP</button>
-              <button class="btn btn-emerald" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('vipMsg')">💬 Entregar VIP (WhatsApp)</button>
+            <div style="font-size:11px; color:#6EE7B7; font-weight:700; text-transform:uppercase; margin-bottom:6px;">2. Emitir Código Maestro VIP en Servidor (S/ 9.90 — 10 Tests)</div>
+            <button class="btn btn-emerald btn-block" id="btnGenVip" style="padding:9px 12px; font-size:12.5px;" onclick="requestServerAdminCode('VIP')">
+              👑 Generar Código Maestro VIP (VIP-...)
+            </button>
+            <div id="admVipResult" style="display:none; margin-top:10px;">
+              <div class="code-big" style="color:#6EE7B7;" id="admVipCode">—</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('vipCode')">📋 Copiar Código VIP</button>
+                <button class="btn btn-emerald" style="padding:8px 12px; font-size:12px;" onclick="copyAdminText('vipMsg')">💬 Entregar VIP (WhatsApp)</button>
+              </div>
             </div>
           </div>
+          <div class="code-msg" id="admGenStatus"></div>
         </div>
       </div>
     </div>
@@ -1732,7 +1981,7 @@
     </div>
   </div>
 
-  <!-- SOCIAL PROOF TOAST (PERU ONLY, CALM CADENCE) -->
+  <!-- SOCIAL PROOF TOAST (PERU ONLY, PAUSED ON CHECKOUT & QUIZ) -->
   <div class="social-toast" id="socialToast">
     <div class="toast-check">✓</div>
     <div class="toast-body">
@@ -1750,7 +1999,7 @@
 
   <script>
     /* =========================================================================
-       CONFIGURACIÓN CENTRAL (Editable por Isaac Escobedo)
+       CONFIGURACIÓN CENTRAL (SIN SECRETOS — TODO SE VALIDA EN APPS SCRIPT V6)
        ========================================================================= */
     const CONFIG = {
       appsScriptUrl: "https://script.google.com/macros/s/AKfycbxfl28KXlwYcAZ89ZryMKxtjXTVIZzOt0kdX6U9E7MGnJpQr9pgJPFDRQeUGHf6uBL-QA/exec",
@@ -1758,17 +2007,24 @@
       yapePlinDisplay: "930 201 691",
       yapePlinRaw: "930201691",
       advisorName: "Isaac Escobedo",
-      priceIndiv: "S/ 4.99",
+      yapeTitular: "Isaac Escobedo",
+      priceIndivNum: 5.99,
+      priceVipNum: 9.90,
+      minIndivNum: 5.80,
+      minVipNum: 9.50,
+      priceIndiv: "S/ 5.99",
       priceVip: "S/ 9.90",
       ciDurationSeconds: 25 * 60,
-      secretSalt: "ISAAC-COGNITIVO-PODER-2026-V2",
-      adminPin: "2026"
+      qrImageUrl: "" // Opcional: si subes 'qr-yape.png' a tu repo GitHub, pon "qr-yape.png" aquí
     };
+
+    // Etiqueta pública solo para verificar integridad de enlaces compartidos (?r=...) — NO se usa para códigos de pago
+    const SHARE_LINK_TAG = "IC-LINK-INTEGRITY-V6";
 
     /* =========================================================================
        BANCO COMPLETO DE 175 PREGUNTAS (40 CI + 9x15 COMPLEMENTARIOS)
        ========================================================================= */
-    const CI_QUESTIONS = [{"cat": "Numérica", "q": "¿Qué número continúa la secuencia? 2, 6, 12, 20, 30, ___", "opts": ["38", "40", "42", "44"], "ans": 2}, {"cat": "Numérica", "q": "Encuentra el número que falta: 3, 9, 27, 81, ___", "opts": ["162", "243", "216", "270"], "ans": 1}, {"cat": "Numérica", "q": "¿Qué número sigue en la serie? 1, 1, 2, 3, 5, 8, 13, ___", "opts": ["18", "20", "21", "23"], "ans": 2}, {"cat": "Numérica", "q": "Completa la serie alterna: 100, 95, 85, 70, 50, ___", "opts": ["25", "30", "20", "35"], "ans": 0}, {"cat": "Numérica", "q": "Si 5 máquinas fabrican 5 piezas en 5 minutos, ¿cuántos minutos tardarán 100 máquinas en fabricar 100 piezas?", "opts": ["100 minutos", "20 minutos", "5 minutos", "1 minuto"], "ans": 2}, {"cat": "Numérica", "q": "Un bate y una pelota cuestan $1.10 en total. El bate cuesta $1.00 más que la pelota. ¿Cuánto cuesta la pelota?", "opts": ["$0.10", "$0.05", "$0.15", "$0.01"], "ans": 1}, {"cat": "Numérica", "q": "¿Qué número completa la secuencia? 4, 7, 13, 25, 49, ___", "opts": ["96", "97", "98", "99"], "ans": 1}, {"cat": "Numérica", "q": "Si en un estanque los lirios duplican su tamaño cada día y tardan 48 días en cubrir todo el estanque, ¿en qué día cubrieron la mitad?", "opts": ["Día 24", "Día 36", "Día 46", "Día 47"], "ans": 3}, {"cat": "Numérica", "q": "Encuentra el valor que falta: 2, 5, 11, 23, 47, ___", "opts": ["94", "95", "91", "89"], "ans": 1}, {"cat": "Numérica", "q": "¿Cuál es el 15% del 20% de 1,000?", "opts": ["30", "35", "300", "15"], "ans": 0}, {"cat": "Lógica", "q": "Todos los estrategas son analíticos. Algunos analíticos son impulsivos. Entonces se deduce con certeza que:", "opts": ["Algunos estrategas son impulsivos", "Ningún estratega es impulsivo", "No se puede asegurar si algún estratega es impulsivo", "Todos los impulsivos son estrategas"], "ans": 2}, {"cat": "Lógica", "q": "Si A es mayor que B, C es menor que B y D es mayor que A, ¿quién ocupa el segundo lugar de mayor a menor?", "opts": ["D", "A", "B", "C"], "ans": 1}, {"cat": "Lógica", "q": "En una carrera adelantas al que va en segundo lugar. ¿En qué posición quedas ahora?", "opts": ["Primero", "Segundo", "Tercero", "Empatado en primero"], "ans": 1}, {"cat": "Lógica", "q": "Si ayer hubiese sido mañana, hoy sería viernes. ¿Qué día es realmente hoy?", "opts": ["Miércoles", "Jueves", "Domingo", "Sábado"], "ans": 2}, {"cat": "Lógica", "q": "Ningún X es Y. Todos los Z son X. Por lo tanto:", "opts": ["Algunos Z son Y", "Ningún Z es Y", "Todos los Y son Z", "Algunos Y no son X, pero podrían ser Z"], "ans": 1}, {"cat": "Lógica", "q": "Tres cajas están mal etiquetadas: 'Oro', 'Plata' y 'Mezcla'. Solo puedes sacar UNA moneda de UNA caja para corregir todas las etiquetas. ¿De cuál caja debes sacarla?", "opts": ["De la etiquetada 'Oro'", "De la etiquetada 'Plata'", "De la etiquetada 'Mezcla'", "Es matemáticamente imposible con un solo intento"], "ans": 2}, {"cat": "Lógica", "q": "Si llueve, la calle se moja. La calle está mojada. ¿Qué podemos concluir lógicamente?", "opts": ["Seguro que llovió", "No llovió", "Pudo haber llovido o haberse mojado por otra causa", "Está a punto de llover"], "ans": 2}, {"cat": "Lógica", "q": "El hermano de mi tío no es mi tío. ¿Quién es?", "opts": ["Mi primo", "Mi abuelo", "Mi padre", "Mi cuñado"], "ans": 2}, {"cat": "Lógica", "q": "En una habitación hay 4 personas. Cada una saluda con la mano exactamente una vez a todas las demás. ¿Cuántos apretones de manos hubo en total?", "opts": ["4", "6", "8", "12"], "ans": 1}, {"cat": "Lógica", "q": "Si todos los códigos rojos son seguros y el archivo K no es seguro, entonces:", "opts": ["El archivo K es un código rojo", "El archivo K no es un código rojo", "Algunos archivos no seguros son códigos rojos", "No hay suficiente información"], "ans": 1}, {"cat": "Verbal", "q": "ARQUITECTO es a PLANO como COMPOSITOR es a:", "opts": ["Instrumento", "Partitura", "Concierto", "Sonido"], "ans": 1}, {"cat": "Verbal", "q": "¿Cuál palabra NO pertenece al grupo por su naturaleza lógica?", "opts": ["Perspicaz", "Astuto", "Sagaz", "Inocuo"], "ans": 3}, {"cat": "Verbal", "q": "EFÍMERO es a PERPETUO como LATENTE es a:", "opts": ["Oculto", "Manifiesto", "Profundo", "Silencioso"], "ans": 1}, {"cat": "Verbal", "q": "Selecciona el sinónimo más preciso de 'PRAGMÁTICO':", "opts": ["Idealista", "Práctico y orientado a resultados", "Dramático", "Indeciso"], "ans": 1}, {"cat": "Verbal", "q": "ANTÍDOTO es a VENENO como BÁLSAMO es a:", "opts": ["Herida", "Médico", "Planta", "Peligro"], "ans": 0}, {"cat": "Verbal", "q": "Si ordenas las letras 'A R G E T E S A T', obtienes un término relacionado con:", "opts": ["Un mineral precioso", "Un planificador táctico", "Una constelación", "Un instrumento óptico"], "ans": 1}, {"cat": "Verbal", "q": "¿Qué palabra completa mejor la analogía? CAUSA : EFECTO :: PREMISA : ___", "opts": ["Duda", "Conclusión", "Pregunta", "Silencio"], "ans": 1}, {"cat": "Verbal", "q": "¿Cuál es el antónimo directo de 'PROLIJO' en el sentido de extenso y detallado en exceso?", "opts": ["Conciso", "Ordenado", "Elegante", "Metódico"], "ans": 0}, {"cat": "Verbal", "q": "BRÚJULA es a ORIENTACIÓN como BALANZA es a:", "opts": ["Metal", "Equilibrio", "Comercio", "Altura"], "ans": 1}, {"cat": "Verbal", "q": "Identifica la relación correcta: 'El silencio estratégico suele comunicar más que la defensa apresurada'. ¿Qué implica la frase?", "opts": ["Nunca se debe hablar en una negociación", "Justificarse rápido suele percibirse como debilidad", "Quien calla siempre oculta una mentira", "Hablar mucho garantiza convencer a otros"], "ans": 1}, {"cat": "Espacial", "q": "Un cubo sólido de 3×3×3 se pinta por completo de rojo en su exterior y luego se corta en 27 cubitos de 1×1×1. ¿Cuántos cubitos NO tienen ninguna cara pintada?", "opts": ["0", "1", "6", "8"], "ans": 1}, {"cat": "Espacial", "q": "En el mismo cubo de 3×3×3 pintado por fuera, ¿cuántos cubitos pequeños tienen exactamente 3 caras pintadas?", "opts": ["4", "6", "8", "12"], "ans": 2}, {"cat": "Espacial", "q": "Si miras un reloj analógico en un espejo y marca las 3:15, ¿qué hora real es?", "opts": ["8:45", "9:45", "8:15", "9:15"], "ans": 0}, {"cat": "Espacial", "q": "Caminas 10 km al Norte, luego 10 km al Este, luego 10 km al Sur y finalmente 10 km al Oeste. ¿A qué distancia estás del punto de partida (en un plano)?", "opts": ["40 km", "20 km", "10 km", "0 km"], "ans": 3}, {"cat": "Espacial", "q": "Si doblas una hoja cuadrada a la mitad dos veces (formando un cuadrado de 1/4) y cortas exactamente la esquina que corresponde al centro original, al desdoblarla verás:", "opts": ["4 agujeros en las esquinas", "1 agujero en el centro", "2 agujeros en los bordes", "La hoja dividida en 4 partes"], "ans": 1}, {"cat": "Espacial", "q": "¿Cuántos grados recorre la manecilla de las horas de un reloj desde las 12:00 hasta las 3:30?", "opts": ["90°", "105°", "110°", "120°"], "ans": 1}, {"cat": "Espacial", "q": "Un caracol sube un pozo de 10 metros. Cada día sube 3 metros y cada noche resbala 2 metros. ¿En qué día alcanza la cima por primera vez?", "opts": ["Día 10", "Día 9", "Día 8", "Día 7"], "ans": 2}, {"cat": "Espacial", "q": "Si giras la letra mayúscula 'N' 90 grados en sentido horario, ¿a qué letra se parece más?", "opts": ["M", "Z", "W", "H"], "ans": 1}, {"cat": "Espacial", "q": "Tienes una balanza de dos platillos y 9 monedas idénticas, pero 1 es ligeramente más pesada. ¿Cuál es el mínimo número de pesadas garantizadas para encontrarla?", "opts": ["1 pesada", "2 pesadas", "3 pesadas", "4 pesadas"], "ans": 1}, {"cat": "Espacial", "q": "¿Cuál es la cantidad mínima de cortes rectos necesarios para dividir un pastel cilíndrico en 8 porciones iguales (permitiendo corte horizontal)?", "opts": ["3 cortes", "4 cortes", "6 cortes", "8 cortes"], "ans": 0}];
+    const CI_QUESTIONS = [{"cat": "Numérica", "q": "¿Qué número continúa la secuencia? 2, 6, 12, 20, 30, ___", "opts": ["38", "40", "42", "44"], "ans": 2}, {"cat": "Numérica", "q": "Encuentra el número que falta: 3, 9, 27, 81, ___", "opts": ["162", "243", "216", "270"], "ans": 1}, {"cat": "Numérica", "q": "¿Qué número sigue en la serie? 1, 1, 2, 3, 5, 8, 13, ___", "opts": ["18", "20", "21", "23"], "ans": 2}, {"cat": "Numérica", "q": "Completa la serie alterna: 100, 95, 85, 70, 50, ___", "opts": ["25", "30", "20", "35"], "ans": 0}, {"cat": "Numérica", "q": "Si 5 máquinas fabrican 5 piezas en 5 minutos, ¿cuántos minutos tardarán 100 máquinas en fabricar 100 piezas?", "opts": ["100 minutos", "20 minutos", "5 minutos", "1 minuto"], "ans": 2}, {"cat": "Numérica", "q": "Un bate y una pelota cuestan S/ 1.10 en total. El bate cuesta S/ 1.00 más que la pelota. ¿Cuánto cuesta la pelota?", "opts": ["S/ 0.10", "S/ 0.05", "S/ 0.15", "S/ 0.01"], "ans": 1}, {"cat": "Numérica", "q": "¿Qué número completa la secuencia? 4, 7, 13, 25, 49, ___", "opts": ["96", "97", "98", "99"], "ans": 1}, {"cat": "Numérica", "q": "Si en un estanque los lirios duplican su tamaño cada día y tardan 48 días en cubrir todo el estanque, ¿en qué día cubrieron la mitad?", "opts": ["Día 24", "Día 36", "Día 46", "Día 47"], "ans": 3}, {"cat": "Numérica", "q": "Encuentra el valor que falta: 2, 5, 11, 23, 47, ___", "opts": ["94", "95", "91", "89"], "ans": 1}, {"cat": "Numérica", "q": "¿Cuál es el 15% del 20% de 1,000?", "opts": ["30", "35", "300", "15"], "ans": 0}, {"cat": "Lógica", "q": "Todos los estrategas son analíticos. Algunos analíticos son impulsivos. Entonces se deduce con certeza que:", "opts": ["Algunos estrategas son impulsivos", "Ningún estratega es impulsivo", "No se puede asegurar si algún estratega es impulsivo", "Todos los impulsivos son estrategas"], "ans": 2}, {"cat": "Lógica", "q": "Si A es mayor que B, C es menor que B y D es mayor que A, ¿quién ocupa el segundo lugar de mayor a menor?", "opts": ["D", "A", "B", "C"], "ans": 1}, {"cat": "Lógica", "q": "En una carrera adelantas al que va en segundo lugar. ¿En qué posición quedas ahora?", "opts": ["Primero", "Segundo", "Tercero", "Empatado en primero"], "ans": 1}, {"cat": "Lógica", "q": "Si ayer hubiese sido mañana, hoy sería viernes. ¿Qué día es realmente hoy?", "opts": ["Miércoles", "Jueves", "Domingo", "Sábado"], "ans": 2}, {"cat": "Lógica", "q": "Ningún X es Y. Todos los Z son X. Por lo tanto:", "opts": ["Algunos Z son Y", "Ningún Z es Y", "Todos los Y son Z", "Algunos Y no son X, pero podrían ser Z"], "ans": 1}, {"cat": "Lógica", "q": "Tres cajas están mal etiquetadas: 'Oro', 'Plata' y 'Mezcla'. Solo puedes sacar UNA moneda de UNA caja para corregir todas las etiquetas. ¿De cuál caja debes sacarla?", "opts": ["De la etiquetada 'Oro'", "De la etiquetada 'Plata'", "De la etiquetada 'Mezcla'", "Es matemáticamente imposible con un solo intento"], "ans": 2}, {"cat": "Lógica", "q": "Si llueve, la calle se moja. La calle está mojada. ¿Qué podemos concluir lógicamente?", "opts": ["Seguro que llovió", "No llovió", "Pudo haber llovido o haberse mojado por otra causa", "Está a punto de llover"], "ans": 2}, {"cat": "Lógica", "q": "El hermano de mi tío no es mi tío. ¿Quién es?", "opts": ["Mi primo", "Mi abuelo", "Mi padre", "Mi cuñado"], "ans": 2}, {"cat": "Lógica", "q": "En una habitación hay 4 personas. Cada una saluda con la mano exactamente una vez a todas las demás. ¿Cuántos apretones de manos hubo en total?", "opts": ["4", "6", "8", "12"], "ans": 1}, {"cat": "Lógica", "q": "Si todos los códigos rojos son seguros y el archivo K no es seguro, entonces:", "opts": ["El archivo K es un código rojo", "El archivo K no es un código rojo", "Algunos archivos no seguros son códigos rojos", "No hay suficiente información"], "ans": 1}, {"cat": "Verbal", "q": "ARQUITECTO es a PLANO como COMPOSITOR es a:", "opts": ["Instrumento", "Partitura", "Concierto", "Sonido"], "ans": 1}, {"cat": "Verbal", "q": "¿Cuál palabra NO pertenece al grupo por su naturaleza lógica?", "opts": ["Perspicaz", "Astuto", "Sagaz", "Inocuo"], "ans": 3}, {"cat": "Verbal", "q": "EFÍMERO es a PERPETUO como LATENTE es a:", "opts": ["Oculto", "Manifiesto", "Profundo", "Silencioso"], "ans": 1}, {"cat": "Verbal", "q": "Selecciona el sinónimo más preciso de 'PRAGMÁTICO':", "opts": ["Idealista", "Práctico y orientado a resultados", "Dramático", "Indeciso"], "ans": 1}, {"cat": "Verbal", "q": "ANTÍDOTO es a VENENO como BÁLSAMO es a:", "opts": ["Herida", "Médico", "Planta", "Peligro"], "ans": 0}, {"cat": "Verbal", "q": "Si ordenas las letras 'A R G E T E S A T', obtienes un término relacionado con:", "opts": ["Un mineral precioso", "Un planificador táctico", "Una constelación", "Un instrumento óptico"], "ans": 1}, {"cat": "Verbal", "q": "¿Qué palabra completa mejor la analogía? CAUSA : EFECTO :: PREMISA : ___", "opts": ["Duda", "Conclusión", "Pregunta", "Silencio"], "ans": 1}, {"cat": "Verbal", "q": "¿Cuál es el antónimo directo de 'PROLIJO' en el sentido de extenso y detallado en exceso?", "opts": ["Conciso", "Ordenado", "Elegante", "Metódico"], "ans": 0}, {"cat": "Verbal", "q": "BRÚJULA es a ORIENTACIÓN como BALANZA es a:", "opts": ["Metal", "Equilibrio", "Comercio", "Altura"], "ans": 1}, {"cat": "Verbal", "q": "Identifica la relación correcta: 'El silencio estratégico suele comunicar más que la defensa apresurada'. ¿Qué implica la frase?", "opts": ["Nunca se debe hablar en una negociación", "Justificarse rápido suele percibirse como debilidad", "Quien calla siempre oculta una mentira", "Hablar mucho garantiza convencer a otros"], "ans": 1}, {"cat": "Espacial", "q": "Un cubo sólido de 3×3×3 se pinta por completo de rojo en su exterior y luego se corta en 27 cubitos de 1×1×1. ¿Cuántos cubitos NO tienen ninguna cara pintada?", "opts": ["0", "1", "6", "8"], "ans": 1}, {"cat": "Espacial", "q": "En el mismo cubo de 3×3×3 pintado por fuera, ¿cuántos cubitos pequeños tienen exactamente 3 caras pintadas?", "opts": ["4", "6", "8", "12"], "ans": 2}, {"cat": "Espacial", "q": "Si miras un reloj analógico en un espejo y marca las 3:15, ¿qué hora real es?", "opts": ["8:45", "9:45", "8:15", "9:15"], "ans": 0}, {"cat": "Espacial", "q": "Caminas 10 km al Norte, luego 10 km al Este, luego 10 km al Sur y finalmente 10 km al Oeste. ¿A qué distancia estás del punto de partida (en un plano)?", "opts": ["40 km", "20 km", "10 km", "0 km"], "ans": 3}, {"cat": "Espacial", "q": "Si doblas una hoja cuadrada a la mitad dos veces (formando un cuadrado de 1/4) y cortas exactamente la esquina que corresponde al centro original, al desdoblarla verás:", "opts": ["4 agujeros en las esquinas", "1 agujero en el centro", "2 agujeros en los bordes", "La hoja dividida en 4 partes"], "ans": 1}, {"cat": "Espacial", "q": "¿Cuántos grados recorre la manecilla de las horas de un reloj desde las 12:00 hasta las 3:30?", "opts": ["90°", "105°", "110°", "120°"], "ans": 1}, {"cat": "Espacial", "q": "Un caracol sube un pozo de 10 metros. Cada día sube 3 metros y cada noche resbala 2 metros. ¿En qué día alcanza la cima por primera vez?", "opts": ["Día 10", "Día 9", "Día 8", "Día 7"], "ans": 2}, {"cat": "Espacial", "q": "Si giras la letra mayúscula 'N' 90 grados en sentido horario, ¿a qué letra se parece más?", "opts": ["M", "Z", "W", "H"], "ans": 1}, {"cat": "Espacial", "q": "Tienes una balanza de dos platillos y 9 monedas idénticas, pero 1 es ligeramente más pesada. ¿Cuál es el mínimo número de pesadas garantizadas para encontrarla?", "opts": ["1 pesada", "2 pesadas", "3 pesadas", "4 pesadas"], "ans": 1}, {"cat": "Espacial", "q": "¿Cuál es la cantidad mínima de cortes rectos necesarios para dividir un pastel cilíndrico en 8 porciones iguales (permitiendo corte horizontal)?", "opts": ["3 cortes", "4 cortes", "6 cortes", "8 cortes"], "ans": 0}];
     const PSYCH_TESTS = [{"id": "alfa", "prefix": "ALF", "cluster": "poder", "badge": "Liderazgo y Dominancia", "icon": "👑", "title": "Test del Alfa", "subtitle": "Evalúa tu jerarquía natural, temple bajo presión y capacidad real de liderar entornos hostiles.", "duration": "4 min", "dimLabels": ["Presencia y Autoridad", "Resiliencia al Conflicto", "Autonomía Estratégica"], "questions": [["Al entrar a una sala donde nadie se conoce, ¿cuál es tu reacción automática?", ["Busco un lugar discreto y observo sin llamar atención", "Saludo a quien esté más cerca para romper el hielo", "Evalúo quién tiene influencia y me acerco con seguridad", "Marco presencia desde el inicio y dirijo la dinámica grupal"]], ["Cuando alguien cuestiona tu criterio frente a un grupo, tú:", ["Cedo rápido para evitar incomodidad", "Me justifico dando muchas explicaciones", "Escucho con calma y rebato con un dato preciso", "Mantengo silencio dos segundos y devuelvo el marco a mi favor"]], ["Ante una crisis inesperada donde todos entran en pánico:", ["Espero a que alguien con más experiencia decida", "Intento calmar a los demás aunque también dude", "Analizo opciones rápidas y propongo un plan concreto", "Asumo el mando sin pedir permiso y asigno tareas claras"]], ["¿Cómo manejas el rechazo en negocios o relaciones?", ["Me afecta días enteros y dudo de mi valor", "Me incomoda, pero trato de no demostrarlo", "Lo proceso como información útil y ajusto mi enfoque", "No lo tomo personal; paso al siguiente objetivo de inmediato"]], ["Si notas que una norma del grupo es ineficiente pero todos la obedecen:", ["La cumplo igual para no generar roces", "La comento en privado con alguien de confianza", "Propongo una mejora formal cuando haya oportunidad", "La rompo de forma calculada y demuestro mejores resultados"]], ["En una negociación importante, cuando la otra parte guarda silencio incómodo:", ["Hablo rápido y hago una concesión para llenar el vacío", "Reitero mi oferta con tono más suave", "Sostengo la mirada con tranquilidad hasta que hablen", "Uso el silencio para aumentar la presión y mejorar mi posición"]], ["¿Qué papel juega la aprobación ajena en tus decisiones clave?", ["Es decisiva; necesito sentir respaldo antes de actuar", "Me importa bastante lo que piense mi círculo cercano", "La escucho como referencia, pero decido por mi cuenta", "Irrelevante; priorizo resultados y principios propios"]], ["Cuando un aliado comete un error que perjudica tu proyecto:", ["Lo dejo pasar para no dañar la relación", "Me molesto internamente pero no lo confronto directo", "Le señalo el fallo en privado y exigimos corrección", "Establezco consecuencias claras y reasigno responsabilidades"]], ["¿Cómo reaccionas ante la competencia directa en tu campo?", ["Me genera ansiedad e intento evitar chocar", "Me enfoco en lo mío esperando que no me afecte", "Estudio sus movimientos para superar su estándar", "Me motiva; la competencia afila mi ventaja y acelera mi dominio"]], ["Al negociar tu tiempo o tarifa profesional:", ["Suelo cobrar menos o ceder por miedo a perder la oportunidad", "Acepto rebajas si insisten un poco", "Defiendo mi valor explicando el beneficio concreto", "Fijo condiciones firmes; quien no las cumple, no trabaja conmigo"]], ["Cuando recibes una crítica dura pero parcialmente cierta:", ["Me desanimo y pierdo impulso", "Me pongo a la defensiva al instante", "Filtro el tono, extraigo lo útil y corrijo", "Agradezco la información fría y la convierto en ventaja competitiva"]], ["En tu círculo social o laboral, ¿quién define realmente el rumbo de los planes?", ["Casi siempre me adapto a lo que decide la mayoría", "Opino, pero suelo ceder si otro insiste", "Influyo con frecuencia y co-lidero las decisiones", "Casi siempre termino marcando la agenda y los tiempos"]], ["¿Cómo manejas tus impulsos emocionales cuando te provocan?", ["Exploto o me bloqueo visiblemente", "Me cuesta disimular que me alteraron", "Contengo la reacción y respondo de forma medida", "Mantengo frialdad absoluta; nunca cedo mi control emocional"]], ["Frente a una meta ambiciosa con alto riesgo de fracaso:", ["Prefiero un camino seguro aunque pague menos", "Avanzo solo si tengo garantías casi totales", "Calculo el riesgo máximo aceptable y ejecuto", "Asumo la presión; el riesgo calculado es el precio de la cima"]], ["¿Cuál frase refleja mejor tu relación con el poder personal?", ["Prefiero la paz antes que asumir responsabilidades grandes", "El poder es útil, pero desgasta demasiado", "El poder es una herramienta para proteger mi libertad", "Si no ocupas tu espacio de poder, otro decidirá tu destino"]]]}, {"id": "maquiavelismo", "prefix": "MAQ", "cluster": "poder", "badge": "Estrategia Fría", "icon": "♟️", "title": "Maquiavelismo Táctico", "subtitle": "Mide tu capacidad de lectura política, cálculo a largo plazo y frialdad estratégica en escenarios competitivos.", "duration": "4 min", "dimLabels": ["Cálculo a Largo Plazo", "Lectura de Incentivos", "Control de Información"], "questions": [["Antes de confiar en alguien nuevo en un entorno competitivo, tú:", ["Confío de entrada hasta que me demuestren lo contrario", "Soy amable pero mantengo cautela básica", "Observo sus incentivos ocultos más que sus palabras", "Pongo pequeñas pruebas discretas para medir su lealtad real"]], ["Respecto a tus verdaderos planes y objetivos ambiciosos:", ["Los cuento con entusiasmo a casi todo el mundo", "Los comparto con amigos y colegas cercanos", "Solo revelo lo estrictamente necesario según a quién hablo", "Mantengo opacidad total hasta que el resultado sea irreversible"]], ["Si descubres una debilidad clave de un rival en un proyecto:", ["La ignoro porque no me gusta aprovechar fallos ajenos", "La anoto mentalmente pero prefiero no usarla", "La reservo como defensa por si intenta perjudicarme", "La incorporo a mi estrategia para neutralizarlo en el momento exacto"]], ["¿Qué opinas de decir siempre el 100% de lo que piensas?", ["Es obligatorio; la transparencia total siempre es mejor", "Es bueno, aunque a veces hay que suavizar el tono", "La honestidad selectiva evita enemigos innecesarios", "Quien muestra todas sus cartas pierde la partida antes de empezar"]], ["Cuando necesitas que alguien con más autoridad apruebe tu idea:", ["La presento tal cual y espero que reconozca su mérito", "Insisto en por qué es justa y beneficiosa para todos", "La adapto a sus intereses personales para que gane crédito", "Hago que sienta que la idea nació de su propia visión"]], ["¿Cómo manejas una alianza que dejó de ser útil pero no es abiertamente hostil?", ["La mantengo igual por costumbre o culpa", "Me alejo poco a poco sin explicar nada", "Reduzco mi inversión y diversifico contactos clave", "Extraigo el último beneficio mutuo y cierro en buenos términos sin quemar puentes"]], ["Al evaluar las promesas de un socio o jefe, te guías principalmente por:", ["Su buena intención y el tono en que lo dice", "Su reputación general entre otras personas", "Su historial previo de cumplimiento concreto", "Lo que le conviene hacer si nadie lo está vigilando"]], ["Si un conflicto entre terceros ocurre cerca de tu área de influencia:", ["Intento reconciliarlos de inmediato para que haya paz", "Me mantengo al margen y no presto atención", "Analizo quién saldrá fortalecido para alinear mi postura", "Capitalizo el vacío de poder posicionándome como la opción estable"]], ["¿Qué tan fácil te resulta sonreír y ser cordial con alguien que sabes que no te aprecia?", ["Imposible; se me nota todo en la cara", "Me incomoda mucho y prefiero evitarlo", "Mantengo trato profesional sin mostrar emociones", "Lo trato con cortesía impecable mientras preparo mi ventaja"]], ["Cuando cometes un error estratégico importante:", ["Lo confieso de inmediato a todos aunque pierda autoridad", "Me frustro y trato de justificar las circunstancias", "Contengo el daño rápido antes de comunicar la versión final", "Redirijo la narrativa hacia la solución y protejo mi posicionamiento"]], ["¿Qué pesa más al tomar una decisión difícil que afecta a tu equipo?", ["Que nadie se sienta herido emocionalmente", "Mantener el consenso aunque se pierda eficiencia", "Lograr el objetivo equilibrando el costo humano", "El resultado final; la eficacia está por encima de la popularidad"]], ["Cuando alguien te hace un favor inesperado:", ["Lo acepto feliz sin pensar más allá", "Agradezco y busco devolverlo pronto por cortesía", "Me pregunto qué espera obtener en el futuro", "Calculo el costo oculto de la deuda antes de aceptarlo"]], ["En una negociación donde tienes información que la otra parte desconoce:", ["La comparto por sentido de equidad", "Doy pistas para que el trato sea balanceado", "Me la reservo y dejo que valoren según sus propios datos", "Dosifico la información estratégicamente para maximizar mi margen"]], ["¿Cómo planificas tus movimientos importantes?", ["Sobre la marcha, según lo que siento en el día", "Con metas generales a corto plazo", "Anticipando dos o tres escenarios posibles", "Mapeando incentivos, riesgos, aliados y salidas de emergencia"]], ["Para ti, la reputación personal es:", ["Un reflejo espontáneo de ser buena persona", "Algo que se construye trabajando duro en silencio", "Un activo clave que debe cuidarse deliberadamente", "Un arma estratégica que abre puertas antes de que llegues"]]]}, {"id": "darwinismo", "prefix": "DAR", "cluster": "poder", "badge": "Supervivencia y Élite", "icon": "🦁", "title": "Darwinismo Social", "subtitle": "Analiza tu mentalidad frente a la competencia extrema, meritocracia dura y adaptación en mercados despiadados.", "duration": "4 min", "dimLabels": ["Adaptabilidad Brutal", "Orientación al Mérito", "Instinto Competitivo"], "questions": [["Cuando cambia bruscamente una regla del mercado o tu industria:", ["Me quejo porque el sistema es injusto", "Espero a ver si vuelve a ser como antes", "Aprendo las nuevas reglas más rápido que el promedio", "Aprovecho el caos de los lentos para capturar su cuota"]], ["¿Cuál es tu visión real sobre el éxito económico y social?", ["Depende casi por completo de la suerte o el origen", "Es una mezcla de esfuerzo y circunstancias externas", "Quien desarrolla habilidades escasas siempre asciende", "El entorno premia al más adaptable, implacable y disciplinado"]], ["Si un colega con menor rendimiento exige el mismo reconocimiento que tú:", ["No digo nada para mantener buen ambiente", "Me molesta en silencio pero sigo igual", "Demuestro con métricas claras la diferencia de aporte", "Exijo diferenciación directa o busco un entorno que pague resultados"]], ["Cuando atraviesas una etapa de escasez o fracaso severo:", ["Siento que el mundo está en mi contra y me paralizo", "Busco consuelo emocional antes de actuar", "Recorto distracciones y entro en modo ejecución estricta", "Me vuelvo más peligroso y enfocado; la presión saca mi mejor versión"]], ["¿Qué haces con relaciones o hábitos que frenan tu crecimiento?", ["Los mantengo por apego o nostalgia", "Sé que me restan, pero me cuesta cortarlos", "Establezco límites claros y reduzco el contacto", "Los elimino sin remordimiento; el lastre hunde cualquier ascenso"]], ["¿Cómo ves la comodidad y la estabilidad absoluta?", ["Es mi objetivo principal en la vida", "Es deseable una vez logrado lo básico", "Es agradable por pausas breves, pero puede adormecerte", "Es una trampa que atrofia el instinto y te vuelve reemplazable"]], ["Frente a alguien claramente superior a ti en una habilidad valiosa:", ["Siento envidia o me intimido", "Lo admiro de lejos pensando que tiene talento innato", "Lo estudio a fondo para replicar sus métodos", "Lo disecciono, aprendo su ventaja y diseño cómo superarlo"]], ["¿Cuál crees que es el mayor error de la mayoría de personas?", ["No tener suficiente apoyo del entorno", "No encontrar su pasión verdadera", "Postergar decisiones difíciles por miedo", "Esperar justicia o rescate en un mundo gobernado por resultados"]], ["Cuando un proyecto no da señales de viabilidad tras suficiente prueba:", ["Sigo insistiendo por apego emocional al esfuerzo invertido", "Espero un milagro antes de cerrar", "Analizo la pérdida y pivoto hacia algo más rentable", "Corto la hemorragia de inmediato y reasigno recursos al ganador"]], ["¿Qué papel tiene la disciplina cuando no tienes motivación?", ["Si no tengo ganas, casi siempre lo dejo para después", "Hago lo mínimo indispensable para cumplir", "Me obligo a avanzar aunque rinda un poco menos", "La motivación es irrelevante; ejecuto el sistema sin negociar conmigo"]], ["En una jerarquía laboral o empresarial, ¿qué determina realmente quién sube?", ["La antigüedad y seguir las instrucciones al pie de la letra", "Caerle bien a todo el equipo", "Resolver problemas que otros evitan", "Generar valor irremplazable y controlar palancas decisivas"]], ["Si pudieras elegir entre un salario seguro promedio o ingresos variables sin techo por resultados:", ["Salario seguro sin dudarlo", "Seguro con un pequeño bono ocasional", "Variable si tengo respaldo parcial", "Sin techo por resultados; confío en mi capacidad de producir"]], ["¿Cómo reaccionas al ver que alguien más joven o nuevo te supera?", ["Me siento desplazado e injustamente tratado", "Busco defectos en su trabajo para consolarme", "Reconozco qué está haciendo mejor y actualizo mi enfoque", "Lo tomo como alerta inmediata para elevar mi estándar al doble"]], ["Respecto a la victimización frente a los problemas personales:", ["Es comprensible explicar por qué otros causaron nuestra situación", "A veces hace falta desahogarse bastante", "Sirve poco; tarde o temprano hay que hacerse cargo", "Es veneno mental; la responsabilidad total es la única vía al poder"]], ["¿Cuál metáfora describe mejor tu filosofía de progreso?", ["Cada quien florece a su propio ritmo sin competir", "Todos deberíamos avanzar juntos al mismo paso", "Es una maratón donde la resistencia define el podio", "Es un ecosistema selectivo: evolucionas rápido o te desplazan"]]]}, {"id": "manipulacion", "prefix": "MAN", "cluster": "defensa", "badge": "Blindaje Mental", "icon": "🎭", "title": "Manipulación Emocional", "subtitle": "Diagnostica tu resistencia al chantaje afectivo, culpa inducida, gaslighting y presión psicológica intensa.", "duration": "4 min", "dimLabels": ["Inmunidad a la Culpa", "Detección de Gaslighting", "Firmeza de Límites"], "questions": [["Cuando alguien te dice 'después de todo lo que hice por ti, me pagas así', tú:", ["Me siento profundamente culpable y cedo de inmediato", "Dudo de mí y trato de compensarlo aunque no tenga razón", "Reconozco el chantaje y separo el favor pasado del límite actual", "Lo desactivo con frialdad: un favor real no compra mi obediencia"]], ["Si una persona distorsiona hechos que recuerdas con claridad y te llama 'exagerado':", ["Empiezo a dudar de mi memoria y pido disculpas", "Me confundo y prefiero cerrar el tema", "Me mantengo firme en los hechos verificables sin alterarme", "Identifico el gaslighting al instante y corto la manipulación de raíz"]], ["Cuando alguien aplica la 'ley del hielo' (silencio punitivo) tras un desacuerdo:", ["Me desespero, escribo varias veces y ruego por arreglarlo", "Me genera mucha ansiedad aunque intente esperar", "Respeto su espacio sin perseguirlo hasta que hable con madurez", "Disfruto la calma; el silencio infantil nunca modifica mis decisiones"]], ["Si te elogian de forma exagerada justo antes de pedirte algo riesgoso:", ["Me halaga tanto que acepto casi sin revisar detalles", "Me siento comprometido y me cuesta decir que no", "Agradezco el halago pero evalúo la petición por separado", "Se enciende mi radar al instante; el exceso de adulación siempre trae agenda"]], ["Al poner un 'no' rotundo a un familiar, pareja o socio insistente:", ["Siento angustia y termino cediendo casi siempre", "Doy largas excusas para suavizar mi negativa", "Digo 'no' con respeto y sin sobre-explicar", "Fijo mi límite en una frase clara y sostengo la incomodidad sin parpadear"]], ["Cuando alguien llora o se victimiza justo cuando le señalas un error grave:", ["Me olvido de su error y termino consolándolo y pidiendo perdón", "Bajo mucho el tono y dejo el problema sin resolver", "Valido su emoción sin retirar el tema central de la mesa", "Mantengo la conversación anclada en los hechos hasta que asuma responsabilidad"]], ["¿Cómo manejas la urgencia artificial ('si no decides ya, pierdes todo')?", ["Decido apresuradamente por miedo a perder o decepcionar", "Me estreso bastante y suelo ceder bajo presión", "Pido pausa obligatoria antes de comprometerme", "Si me presionan por tiempo sin razón lógica, mi respuesta automática es no"]], ["Si notas que alguien alterna afecto intenso con frialdad repentina para desestabilizarte:", ["Me engancho aún más intentando recuperar su versión cariñosa", "Me confunde y espero pacientemente a que cambie", "Observo el patrón intermitente y tomo distancia emocional", "Rompo el ciclo de inmediato; no negocio mi paz con refuerzo intermitente"]], ["Cuando intentan triangular comparándote con otra persona ('él sí lo haría por mí'):", ["Intento demostrar que soy mejor cediendo a lo que piden", "Me duele y me pongo a discutir sobre esa otra persona", "Ignoro la comparación y reitero mi postura", "Respondo con calma: 'entonces acude a esa persona' y cierro la trampa"]], ["¿Qué haces cuando sientes que una conversación está diseñada para hacerte perder los estribos?", ["Caigo en la provocación y termino quedando como el agresor", "Me altero y luego me siento culpable por cómo respondí", "Bajo el ritmo de mi voz y respondo de forma breve y neutra", "Aplico técnica de 'piedra gris': cero combustible emocional para el provocador"]], ["Frente a una promesa rota repetida con disculpas muy emotivas:", ["Creo en el arrepentimiento y doy otra oportunidad igual", "Dudo, pero el discurso emotivo me convence", "Pido cambios verificables antes de restaurar confianza", "Ignoro las palabras y juzgo exclusivamente por patrones de conducta"]], ["Cuando alguien amenaza veladamente con retirarte su apoyo si no obedeces:", ["Hago lo que pide para no perder ese respaldo", "Negocio a medias cediendo parte de mis límites", "Preparo alternativas independientes mientras mantengo mi criterio", "Acepto perder su apoyo antes que vender mi autonomía"]], ["¿Qué tan rápido detectas incoherencias entre tono amable y micro-agresiones?", ["Casi nunca; suelo darme cuenta días después", "Siento incomodidad vaga pero no sé nombrarla", "Las noto rápido y ajusto mi nivel de confianza", "Las detecto en tiempo real y expongo la intención con una pregunta precisa"]], ["Cuando intentan hacerte sentir egoísta por priorizar tu bienestar o tus metas:", ["Me siento mala persona y vuelvo a postergarme", "Dudo mucho y busco aprobación externa", "Entiendo que cuidar mis límites no es egoísmo", "Acepto la etiqueta sin problema si el precio de 'ser bueno' es ser usado"]], ["¿Cuál es tu regla central frente a la presión psicológica?", ["Evitar el conflicto a toda costa", "Tratar de entender siempre las heridas del otro", "Proteger mi criterio sin caer en agresividad", "Quien necesita manipularme para obtener un sí, acaba de ganar un no definitivo"]]]}, {"id": "triada", "prefix": "TRI", "cluster": "profundidad", "badge": "Psicología Oscura", "icon": "🖤", "title": "Tríada Oscura", "subtitle": "Evalúa el equilibrio oculto entre Narcisismo estratégico, Maquiavelismo frío y Psicopatía subclínica bajo estrés.", "duration": "4 min", "dimLabels": ["Narcisismo de Estatus", "Frialdad Instrumental", "Desapego Emocional"], "questions": [["En el fondo, ¿cómo evalúas tu nivel de capacidad frente a la mayoría de personas que conoces?", ["Me siento igual o por debajo de la mayoría", "Tengo buenas cualidades como cualquier otra persona", "Sé que opero por encima del promedio en varios frentes", "Siento con claridad que pertenezco a una categoría superior a la media"]], ["Cuando entras a un entorno prestigioso o exclusivo, tú sientes que:", ["No encajo del todo y prefiero pasar desapercibido", "Me esfuerzo por adaptarme a las normas del lugar", "Estoy cómodo y me relaciono de igual a igual", "Es mi hábitat natural; disfruto ser el centro de admiración o respeto"]], ["Si un desconocido sufre un revés por una decisión claramente irresponsable:", ["Me duele profundamente como si me pasara a mí", "Siento compasión sincera y trato de ayudar", "Lo observo con distancia: cada acción tiene su consecuencia", "No me genera emoción alguna; el error es problema exclusivo suyo"]], ["Cuando necesitas que alguien haga algo difícil por ti:", ["Pido el favor con timidez y me incomoda molestar", "Explico mi necesidad esperando buena voluntad", "Enmarco la solicitud destacando el prestigio o ventaja que obtendrá", "Uso encanto calculado o presión sutil hasta asegurar su colaboración"]], ["¿Cómo reaccionas ante el peligro, la adrenalina o una crisis de alto riesgo?", ["Me paralizo o entro en pánico rápidamente", "Me estreso bastante y busco salir cuanto antes", "Mantengo la cabeza fría mientras resuelvo el problema", "Mi pulso apenas sube; disfruto la claridad mental que trae el riesgo extremo"]], ["Cuando alguien te falta al respeto en público, aunque sea de forma leve:", ["Lo dejo pasar y trato de olvidarlo pronto", "Me duele por dentro pero evito responder", "Marco un límite serio para que no vuelva a repetirse", "No lo olvido jamás; aseguro que pague un costo proporcional en el momento exacto"]], ["¿Qué tan importante es para ti dejar una huella de poder, estatus o reconocimiento?", ["Nada importante; prefiero una vida sencilla y anónima", "Es agradable, pero no dirige mis decisiones", "Bastante importante; trabajo activamente para destacar", "Es esencial; no vine a ser un extra en la historia de otros"]], ["Si tienes que despedir, rechazar o cortar a alguien que ya no rinde:", ["Lo postergo semanas porque me parte el corazón", "Me cuesta mucho y sufro ansiedad días antes", "Lo hago de forma directa y profesional", "Lo ejecuto sin culpa ni remordimiento; los números mandan"]], ["Cuando recibes admiración o halagos públicos:", ["Me incomoda y cambio de tema de inmediato", "Agradezco con modestia", "Me da energía y confirma que voy por el camino correcto", "Lo espero como algo natural; sé que destaco sobre el resto"]], ["¿Qué tan fácil te resulta desconectar tus emociones para tomar una decisión puramente conveniente?", ["Casi imposible; mis sentimientos siempre mandan", "Me cuesta mucho separar el corazón de la lógica", "Puedo hacerlo cuando el escenario lo exige", "Es mi modo por defecto: apago la emoción como un interruptor"]], ["Frente a normas sociales que consideras diseñadas para personas promedio:", ["Las respeto todas rigurosamente sin cuestionar", "Las cumplo por tranquilidad y buena convivencia", "Las sigo en público pero busco atajos inteligentes", "Las veo como reglas para quienes no saben diseñar las suyas"]], ["¿Cómo manejas el aburrimiento en rutinas repetitivas y predecibles?", ["Me da paz; amo las rutinas estables", "Lo tolero bastante bien sin problema", "Me inquieta y busco proyectos desafiantes rápido", "Me asfixia; necesito intensidad, conquista o estímulos de alto voltaje"]], ["Si descubres que alguien está mintiendo en una reunión importante:", ["Me incomodo y prefiero no involucrarme", "Le doy el beneficio de la duda", "Tomo nota mental para no depender de esa persona", "Lo dejo seguir hablando para acumular ventaja y exponerlo cuando me convenga"]], ["Cuando piensas en tus propios errores pasados que perjudicaron a terceros:", ["Cargo culpa durante años y me cuesta perdonarme", "Me arrepiento sinceramente y trato de reparar", "Aprendo la lección práctica y sigo adelante", "No pierdo tiempo en culpa; solo analizo cómo ejecutarlo mejor la próxima vez"]], ["¿Qué rasgo oculto reconoces con más honestidad en tu personalidad?", ["Exceso de sensibilidad ante el dolor ajeno", "Necesidad de llevarme bien con todo el mundo", "Ambición fría combinada con alto autocontrol", "Magnetismo intenso, ego fuerte y cero miedo al conflicto"]]]}, {"id": "sesgo", "prefix": "SES", "cluster": "defensa", "badge": "Lucidez Cognitiva", "icon": "🔍", "title": "Sesgo de Confirmación", "subtitle": "Mide tu nivel real de pensamiento crítico, resistencia a cámaras de eco y capacidad de detectar tus propios autoengaños.", "duration": "4 min", "dimLabels": ["Apertura a Evidencia", "Inmunidad a Cámaras de Eco", "Corrección de Criterio"], "questions": [["Cuando lees un titular en redes que confirma exactamente lo que ya piensas sobre un tema polémico:", ["Lo comparto de inmediato sin abrir la nota completa", "Lo doy por cierto porque coincide con mi experiencia", "Reviso rápidamente la fuente antes de formarme opinión", "Sospecho justamente porque me gusta demasiado y busco la fuente primaria"]], ["Si un dato estadístico sólido contradice una creencia que defiendes hace años:", ["Busco cualquier excusa para desacreditar el estudio", "Lo ignoro porque sé que las estadísticas siempre se manipulan", "Me incomoda, pero reviso la metodología del dato", "Celebro haber detectado un fallo en mi modelo mental y actualizo mi postura"]], ["¿Cómo eliges las cuentas, noticias o personas que sigues para informarte?", ["Solo sigo a quienes piensan exactamente igual que yo", "Casi todos coinciden conmigo y silencio a los que me molestan", "Sigo fuentes variadas aunque prefiero las afines", "Sigo deliberadamente a críticos inteligentes de mis propias ideas"]], ["Al evaluar una inversión o negocio que te entusiasma muchísimo:", ["Solo busco testimonios de éxito para animarme a entrar", "Escucho a quien me apoya y evito a los 'negativos'", "Hago una lista equilibrada de pros y contras", "Diseño un análisis 'pre-mortem' buscando activamente pruebas de por qué podría fallar"]], ["Cuando recuerdas una discusión pasada en la que tuviste conflicto con alguien:", ["Recuerdo con detalle cada fallo del otro y casi ninguno mío", "Siento que tuve el 90% de la razón", "Reconozco que ambos cometimos errores parciales", "Reviso qué evidencia ignoré yo en ese momento por proteger mi ego"]], ["Si una persona que te cae muy mal propone una idea objetivamente buena:", ["La rechazo automáticamente por venir de quien viene", "Le busco defectos pequeños para no darle la razón", "Acepto la idea con cierta incomodidad", "Separo por completo al mensajero del mensaje y respaldo la idea si funciona"]], ["¿Con qué frecuencia cambias de opinión sobre un tema importante tras nueva evidencia?", ["Casi nunca; me enorgullece mantener siempre las mismas ideas", "Muy rara vez, solo si algo extremo ocurre", "Algunas veces al año cuando veo pruebas claras", "Con frecuencia; mi lealtad es hacia la verdad verificable, no hacia mi postura pasada"]], ["Cuando alguien en quien confías mucho te cuenta un rumor impactante:", ["Lo creo al instante y se lo cuento a otros", "Lo tomo como muy probable por quién me lo dijo", "Mantengo reserva hasta escuchar la otra versión", "Pido evidencia concreta antes de integrarlo a mi juicio"]], ["En una decisión de pareja o contratación, cuando alguien te da una 'primera impresión increíble':", ["Ignoro señales de alerta posteriores porque ya sé que es excelente", "Justifico sus primeros fallos pensando que tuvo un mal día", "Observo con calma si sus actos confirman esa impresión", "Desconfío del efecto halo y evalúo con criterios objetivos y verificables"]], ["Si haces una predicción financiera o personal y te equivocas por completo:", ["Culpo a factores externos impredecibles ('nadie podía saberlo')", "Digo que casi acierto y que el principio seguía siendo correcto", "Acepto el fallo y anoto qué variable pasé por alto", "Audito exactamente qué sesgo me cegó para recalibrar mi sistema de decisión"]], ["¿Cómo reaccionas cuando alguien te hace preguntas incisivas que exponen huecos en tu argumento?", ["Me enojo y siento que me están atacando personalmente", "Cambio de tema o subo el tono para no perder", "Me detengo a pensar aunque me cueste admitirlo en vivo", "Agradezco la fricción intelectual y reconozco el hueco al instante"]], ["Cuando buscas información en Google sobre una duda importante:", ["Escribo la pregunta de forma que me salgan resultados que me den la razón", "Hago clic solo en los títulos que confirman mi intuición", "Leo dos o tres artículos de distintos enfoques", "Busco activamente argumentos en contra de mi hipótesis inicial"]], ["Respecto a tu propio criterio, ¿qué tan vulnerable te consideras a los sesgos cognitivos?", ["Yo soy totalmente objetivo; los sesgos le pasan a la gente influenciable", "A veces me distraigo, pero casi siempre veo las cosas como son", "Sé que tengo puntos ciegos y trato de cuidarme", "Asumo que mi cerebro siempre intenta autoengañarme y uso reglas externas para verificar"]], ["Cuando inviertes mucho tiempo o dinero en un proyecto que empieza a mostrar malas métricas:", ["Sigo metiendo más recursos porque no puedo aceptar haber perdido lo anterior", "Espero a ver si la suerte cambia mágicamente", "Fijo una fecha límite de evaluación objetiva", "Ignoro el costo hundido y decido hoy como si empezara desde cero"]], ["¿Cuál frase define mejor la verdadera inteligencia aplicada a decisiones?", ["Defender tus convicciones sin ceder jamás", "Confiar ciegamente en tu instinto siempre", "Escuchar a otros antes de concluir", "Cuestionar con la misma dureza tus propias certezas que las ajenas"]]]}, {"id": "astrologia", "prefix": "AST", "cluster": "profundidad", "badge": "Polaridad Oculta", "icon": "✦", "title": "Compatibilidad Astrológica Oculta", "subtitle": "Explora tu polaridad energética, magnetismo vincular y los arquetipos ocultos que atraes en pareja y alianzas.", "duration": "4 min", "dimLabels": ["Magnetismo Vincular", "Intensidad Kármica", "Afinidad Elemental"], "questions": [["En tus vínculos más intensos, ¿qué patrón suele atraerte primero?", ["Calma, estabilidad y previsibilidad absoluta", "Empatía profunda y conexión emocional suave", "Mente brillante, misterio y conversaciones estimulantes", "Tensión magnética, carácter fuerte y desafío constante"]], ["Cuando sientes una conexión inmediata con alguien desconocido:", ["La tomo con mucha reserva y prefiero ir lento", "Disfruto el momento sin sobreanalizarlo", "Busco descifrar qué lenguaje mental compartimos", "Siento un pulso casi eléctrico difícil de ignorar"]], ["¿Qué elemento refleja mejor tu temperamento en momentos decisivos?", ["Tierra: firme, estructurado y paciente", "Agua: intuitivo, profundo y perceptivo", "Aire: veloz, analítico y desapegado", "Fuego: volcánico, directo y transformador"]], ["En las relaciones de pareja o socios cercanos, tu mayor temor oculto es:", ["El caos, la inestabilidad o los cambios bruscos", "No ser comprendido a nivel emocional profundo", "Sentirme atrapado, controlado o aburrido", "La traición, la tibieza o perder respeto mutuo"]], ["¿Cómo percibes las señales sutiles o 'corazonadas' sobre una persona?", ["Solo confío en datos concretos y hechos probados", "A veces tengo intuiciones, pero no siempre les hago caso", "Mi primera lectura energética suele acertar casi siempre", "Leo intenciones ocultas antes de que la otra persona hable"]], ["¿Qué tipo de personalidad suele chocar más fuerte contigo?", ["Personas caóticas e impredecibles", "Personas excesivamente frías o insensibles", "Personas rígidas que no aceptan ideas nuevas", "Personas débiles, indecisas o que intentan dominarme sin mérito"]], ["En el terreno afectivo, cuando te entregas de verdad:", ["Soy constante, protector y busco construir a largo plazo", "Soy devoto, sensible y percibo cada cambio de ánimo", "Soy leal mientras exista admiración intelectual y espacio", "Soy intenso, posesivo de la lealtad y todo o nada"]], ["¿Qué papel juega el misterio en tu atracción hacia alguien?", ["Prefiero total claridad desde el primer día", "Un poco de misterio es agradable, pero prefiero confianza", "Me fascina descifrar mentes complejas y reservadas", "Sin profundidad oculta ni tensión mental, pierdo interés rápido"]], ["Cuando un vínculo importante se rompe definitivamente:", ["Me cuesta soltar las rutinas y tardo en recomponerme", "Vivo un duelo profundo pero aprendo de la herida", "Racionalizo el cierre y transformo la experiencia", "Corto de raíz, muto internamente y renazco irreconocible"]], ["¿Qué admiras más en un aliado o pareja ideal?", ["Lealtad inquebrantable y estabilidad real", "Ternura genuina y conexión del alma", "Agudeza mental, humor inteligente y libertad", "Ambición, fuerza de carácter y complicidad impenetrable"]], ["En reuniones sociales, ¿qué energía suelen percibir los demás en ti?", ["Serenidad confiable y pies en la tierra", "Calidez acogedora y escucha profunda", "Carisma ágil, curiosidad y frescura", "Presencia magnética, enigmática e imposible de ignorar"]], ["¿Cuál suele ser el punto de fricción que más repites en tus vínculos?", ["Resistencia a cambiar cuando algo ya me funciona", "Dar demasiado y esperar que adivinen lo que siento", "Desconectarme mentalmente cuando hay exceso de drama", "Luchas de poder silenciosas y exigencia extrema"]], ["Cuando miras el cielo nocturno o atraviesas ciclos de cambio profundo:", ["Pienso en metas concretas para los próximos meses", "Siento nostalgia y reflexión sobre mis vínculos", "Conecto ideas grandes sobre el destino y los patrones", "Siento certeza interna de que estoy entrando a una fase superior"]], ["En la intimidad emocional, ¿qué te hace bajar la guardia realmente?", ["Demostraciones constantes de coherencia en el tiempo", "Sentir refugio emocional sin juicios", "Conversaciones sin filtros a las 2 de la mañana", "Ver fortaleza real combinada con lealtad absoluta hacia mí"]], ["Si tu energía vincular fuera un sello arquetípico, sería:", ["El Guardián: solidez y refugio inamovible", "El Oráculo: intuición y profundidad emocional", "El Alquimista: mente aguda y transformación", "El Eclipse: magnetismo intenso y destino compartido"]]]}, {"id": "ims", "prefix": "IMS", "cluster": "poder", "badge": "Influencia & Persuasión", "icon": "🕸️", "title": "Índice de Manipulación Social", "subtitle": "Mide tu nivel real de persuasión, ingeniería social, lectura de masas y capacidad de moldear percepciones.", "duration": "4 min", "dimLabels": ["Ingeniería de Percepción", "Persuasión Verbal", "Lectura de Masas"], "questions": [["Cuando necesitas convencer a un grupo escéptico de una idea:", ["Explico los datos de forma neutral y espero que decidan", "Intento apelar al sentido común con amabilidad", "Estructuro argumentos adaptados a los miedos y deseos del grupo", "Primero gano a los dos líderes informales y el resto sigue por inercia"]], ["¿Qué tan consciente eres del efecto de tu tono de voz, pausas y lenguaje corporal?", ["No pienso en eso; hablo de forma totalmente espontánea", "Lo cuido un poco solo en entrevistas o eventos formales", "Ajusto mi postura y ritmo según la persona frente a mí", "Calibro pausas, contacto visual y encuadre para dirigir la emoción"]], ["Si quieres obtener información valiosa en una conversación casual:", ["Pregunto directamente aunque pueda parecer invasivo", "Espero a que la otra persona quiera contarlo", "Hago preguntas abiertas y muestro interés genuino", "Lanzo una afirmación levemente inexacta para que me corrijan revelando todo"]], ["Cuando alguien se resiste a una propuesta tuya:", ["Me retiro rápido para no insistir", "Repito los mismos argumentos con más énfasis", "Pregunto cuál es su verdadera objeción oculta", "Valido su objeción, reencuadro el riesgo de no actuar y presento dos salidas"]], ["¿Qué tanto influyes en la opinión que otros forman sobre una tercera persona o marca?", ["Casi nada; prefiero no opinar", "Doy mi punto de vista solo si me preguntan", "Mis comentarios bien elegidos suelen cambiar percepciones", "Sé plantar una duda o elogio sutil que redefine cómo todos la ven"]], ["Al presentar un producto, servicio o propuesta de valor:", ["Enumero características técnicas y el precio", "Explico por qué es de buena calidad", "Conecto la oferta con el estatus o alivio inmediato del cliente", "Creo contraste, urgencia percibida y hago que el 'sí' parezca su decisión obvia"]], ["¿Con qué facilidad logras que alguien hable de sí mismo y baje la guardia en minutos?", ["Me cuesta romper el hielo con desconocidos", "Depende mucho de si la otra persona es extrovertida", "Suelo generar confianza rápida escuchando con atención", "Uso espejeo sutil y validación precisa; en 5 minutos me cuentan sus secretos"]], ["Cuando detectas qué estatus o validación busca alguien:", ["No le doy importancia a eso", "Evito tocar esos temas para no parecer falso", "Lo tengo en cuenta para mantener buena relación", "Lo convierto en la palanca principal para alinear sus acciones con mi objetivo"]], ["En discusiones grupales donde hay posturas divididas:", ["Prefiero escuchar en silencio", "Defiendo un bando abiertamente", "Propongo un punto medio razonable", "Sintetizo las posturas añadiendo mi propuesta como el 'consenso natural'"]], ["¿Cómo utilizas la escasez o exclusividad en tus acuerdos?", ["Nunca; siempre estoy disponible para todos", "Solo cuando realmente tengo agenda llena", "Marco límites de tiempo y cupos para elevar el valor percibido", "Administro mi disponibilidad con precisión quirúrgica para multiplicar deseo"]], ["Cuando cometes un pequeño fallo social o de negocio frente a otros:", ["Me pongo nervioso y pido disculpas repetidas", "Intento ocultarlo esperando que nadie lo note", "Lo reconozco con naturalidad y sigo adelante", "Lo convierto en humor controlado o señal de autenticidad que aumenta confianza"]], ["¿Qué tan bien predices cómo reaccionará alguien ante una noticia antes de dársela?", ["A menudo me sorprenden sus reacciones", "A veces acierto con personas muy cercanas", "Suelo anticipar bastante bien su respuesta emocional", "Preparo el contexto previo para moldear exactamente cómo recibirán la noticia"]], ["Al escribir un mensaje decisivo por WhatsApp o correo:", ["Escribo rápido lo primero que se me ocurre", "Reviso ortografía y trato de ser amable", "Cuido la estructura para dejar claro qué espero", "Diseño cada frase, orden y cierre para provocar la respuesta exacta que busco"]], ["¿Qué piensas sobre la frase 'la percepción importa más que la realidad en el corto plazo'?", ["Me parece falsa; los hechos siempre hablan solos", "Solo aplica en política o publicidad", "Tiene mucho de verdad en negocios y liderazgo", "Es una ley operativa: quien controla el marco narrativo controla el resultado"]], ["¿Cuál es tu verdadera fortaleza al interactuar con personas difíciles?", ["Paciencia para soportar la situación", "Empatía para entender su postura", "Firmeza para mantener mi posición", "Capacidad de redirigir su ego hasta que colaboren con mi plan"]]]}, {"id": "sombra", "prefix": "SOM", "cluster": "profundidad", "badge": "Psicología Profunda", "icon": "🌘", "title": "Tu Arquetipo de Sombra", "subtitle": "Saca a la luz los patrones inconscientes, impulsos reprimidos y mecanismos ocultos que sabotean tu máximo éxito.", "duration": "4 min", "dimLabels": ["Autosabotaje Oculto", "Tensión de Control", "Impulso Reprimido"], "questions": [["Cuando estás a punto de cerrar un logro grande que llevas tiempo buscando:", ["Avanzo con fluidez hasta completarlo sin fricción", "Siento nervios normales pero mantengo el foco", "Aparece una duda repentina o distracción que retrasa el cierre", "Siento un impulso extraño de perfeccionarlo todo o boicotearlo al final"]], ["¿Qué emoción te resulta más difícil admitir que sientes hacia personas exitosas?", ["Ninguna; celebro el éxito ajeno con genuina calma", "A veces una leve comparación pasajera", "Incomodidad por sentir que debería estar mucho más lejos", "Una rabia silenciosa o crítica feroz que oculto tras indiferencia"]], ["Cuando alguien te decepciona profundamente, tu reacción interna oculta es:", ["Tristeza breve y aceptación rápida", "Me alejo un tiempo pero puedo perdonar fácil", "Guardo distancia fría y reviso cada detalle de lo ocurrido", "Acumulo resentimiento silencioso y fantaseo con demostrar mi superioridad"]], ["¿Cómo manejas el perfeccionismo en tus proyectos clave?", ["Prefiero avanzar hecho que perfecto", "Reviso lo importante sin estancarme", "Retraso lanzamientos por miedo a críticas o errores mínimos", "Me paralizo exigiendo perfección imposible para no exponerme al juicio"]], ["Cuando nadie te observa y estás completamente solo con tus pensamientos:", ["Siento paz y claridad mental", "Repaso pendientes cotidianos sin mayor tensión", "Mi mente me exige más y minimiza lo que ya logré", "Una voz interna dura me critica con estándares implacables"]], ["¿Cuál es tu reacción secreta cuando pierdes el control de una situación?", ["Me adapto rápido y suelto lo que no depende de mí", "Me inquieta un poco pero logro calmarme", "Siento ansiedad intensa e intento forzar soluciones", "Me invade furia fría o bloqueo total hasta recuperar el mando"]], ["En tus metas más ambiciosas, ¿qué suele detenerte realmente en el fondo?", ["Solo falta de tiempo o recursos técnicos", "Dudas ocasionales sobre el mejor método", "Miedo oculto a fracasar en público y perder estatus", "Miedo inconsciente a lo que exigirá sostener ese nivel de éxito"]], ["Cuando recibes un cumplido sincero sobre tu talento o resultados:", ["Lo recibo con gratitud y naturalidad", "Agradezco aunque me da algo de pudor", "Lo minimizo pensando que 'no fue para tanto'", "Desconfío de la intención o siento que aún soy un fraude"]], ["¿Qué papel juega la procrastinación en tareas que sabes que cambiarían tu vida?", ["Casi nunca postergo lo verdaderamente importante", "Postergo solo cuando estoy agotado físicamente", "Lleno mi día de tareas menores para evitar el paso decisivo", "Dejo lo más grande para el último límite buscando adrenalina de crisis"]], ["Si observas lo que más te irrita en otras personas:", ["Me molesta un momento y lo olvido rápido", "Suele ser simplemente falta de educación básica", "A veces noto que me irrita lo que yo mismo me prohíbo hacer", "Detesto con intensidad la debilidad o arrogancia que temo ver en mí"]], ["Cuando alcanzas una meta importante, ¿cuánto te dura la satisfacción?", ["La disfruto plenamente durante semanas", "Me alegro unos días y luego sigo", "Apenas unas horas; enseguida veo lo que falta", "Casi cero; siento vacío inmediato y subo la vara con dureza"]], ["¿Cómo manejas pedir ayuda cuando estás realmente desbordado?", ["Pido apoyo con naturalidad sin sentirme menos", "Me cuesta un poco pero lo hago si hace falta", "Prefiero resolverlo solo aunque me desgaste el doble", "Jamás muestro vulnerabilidad; siento que pedir ayuda es rendirse"]], ["Frente a oportunidades de crecimiento que te sacan de tu identidad actual:", ["Las tomo con entusiasmo y flexibilidad", "Las evalúo con calma antes de decidir", "Siento vértigo porque implican dejar atrás versiones cómodas de mí", "Me aferro a viejos problemas conocidos porque al menos sé controlarlos"]], ["¿Qué impulso reprimido reconoces más en ti bajo estrés extremo?", ["Simplemente ganas de descansar un día", "Necesidad de aislarme temporalmente", "Deseo de mandar todo al diablo y desaparecer", "Obsesión por controlar cada variable o destruir lo que no funciona"]], ["Si pudieras integrar tu 'lado oscuro' en lugar de ocultarlo, ¿qué desbloquearías?", ["Mayor calma y orden diario", "Mejor comunicación con mi entorno", "Seguridad para cobrar y exigir lo que valgo sin culpa", "Una fuerza imparable sin autosabotaje ni miedo al poder propio"]]]}];
 
     const ALL_TESTS_META = [
@@ -1799,7 +2055,50 @@
     ];
 
     /* =========================================================================
-       MOTOR DE CÓDIGOS ÚNICOS INTRANSFERIBLES + FIRMA DE URL PERMANENTE
+       CAPA DE RED SEGURA CONTRA APPS SCRIPT V6 (FETCH + RESPALDO JSONP TIKTOK/IG)
+       ========================================================================= */
+    function callApiGet(paramsObj) {
+      const qs = new URLSearchParams(paramsObj).toString();
+      const url = `${CONFIG.appsScriptUrl}?${qs}`;
+      return fetch(url, { method: "GET", redirect: "follow" })
+        .then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .catch(() => {
+          // Respaldo JSONP automático para navegadores estrictos (TikTok/Instagram/Safari)
+          return new Promise((resolve, reject) => {
+            const cbName = "icCb_" + Date.now() + "_" + Math.floor(Math.random() * 99999);
+            const script = document.createElement("script");
+            const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 15000);
+            function cleanup() {
+              clearTimeout(timer);
+              try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+              if (script.parentNode) script.parentNode.removeChild(script);
+            }
+            window[cbName] = (data) => { cleanup(); resolve(data); };
+            script.onerror = () => { cleanup(); reject(new Error("network")); };
+            script.src = `${url}&callback=${cbName}`;
+            document.body.appendChild(script);
+          });
+        });
+    }
+
+    function callApiPost(payload) {
+      // text/plain evita preflight CORS en Google Apps Script y devuelve JSON legible
+      return fetch(CONFIG.appsScriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      }).then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+    }
+
+    /* =========================================================================
+       ENLACE PERMANENTE DE RESULTADOS (?r=...) — INTEGRIDAD SIN SECRETOS DE PAGO
        ========================================================================= */
     function fnvHash32(str, seed) {
       let h = (seed >>> 0) || 2166136261;
@@ -1821,16 +2120,8 @@
       return out;
     }
 
-    function computeUniqueCode(expId, type) {
-      const cleanExp = String(expId || "").trim().toUpperCase();
-      const baseStr = `${CONFIG.secretSalt}|${type}|${cleanExp}`;
-      const h1 = fnvHash32(baseStr, 0x811c9dc5);
-      const h2 = fnvHash32(cleanExp + "|" + CONFIG.secretSalt + "|" + type, 0x9e3779b1);
-      return `${type}-${encodeAlphaNum(h1, 4)}-${encodeAlphaNum(h2, 4)}`;
-    }
-
     function computeShareSignature(compactObj) {
-      const sigSource = `${CONFIG.secretSalt}|SHARE|${compactObj.e}|${compactObj.t}|${compactObj.p}|${compactObj.n}`;
+      const sigSource = `${SHARE_LINK_TAG}|${compactObj.e}|${compactObj.t}|${compactObj.p}|${compactObj.n}`;
       return encodeAlphaNum(fnvHash32(sigSource, 0x517cc1b7), 6);
     }
 
@@ -1852,7 +2143,7 @@
 
     function buildPermanentResultUrl(res) {
       const compact = {
-        v: 2,
+        v: 3,
         n: (res.ownerName || state.user.nombre || "Evaluado").slice(0, 60),
         t: res.testId,
         e: res.expId,
@@ -2296,6 +2587,7 @@
       return picked.slice(0, 2);
     }
 
+
     /* =========================================================================
        ESTADO, AUTO-GUARDADO Y DETECCIÓN DE DISPOSITIVO
        ========================================================================= */
@@ -2306,14 +2598,15 @@
     let currentCatalogFilter = "all";
     let pendingFinalizePayload = null;
     let sharedUrlResult = null;
-    let qMapOpen = false; // COLAPSADO POR DEFECTO (cero saturación móvil)
+    let qMapOpen = false;
     let selectedPaywallPlan = "vip";
+    let activeResultTestId = null;
 
     let activeQuiz = {
       testId: null,
       index: 0,
       answers: [],
-      optionOrders: null, // Permutación aleatoria para los 9 tests psicológicos
+      optionOrders: null,
       timerInterval: null,
       endTimestamp: null,
       milestonesFired: {}
@@ -2338,6 +2631,8 @@
             user: parsed.user || { nombre: "", contacto: "" },
             userExpId: parsed.userExpId || generateExpId("USR"),
             vipUnlocked: !!parsed.vipUnlocked,
+            vipCode: parsed.vipCode || "",
+            vipExpId: parsed.vipExpId || "",
             results: parsed.results || {}
           };
         }
@@ -2346,6 +2641,8 @@
         user: { nombre: "", contacto: "" },
         userExpId: generateExpId("USR"),
         vipUnlocked: false,
+        vipCode: "",
+        vipExpId: "",
         results: {}
       };
     }
@@ -2387,11 +2684,12 @@
     }
 
     /* =========================================================================
-       ENVÍO A GOOGLE SHEETS
+       REGISTRO DE LEADS EN GOOGLE SHEETS (action: saveLead)
        ========================================================================= */
     function sendToGoogleSheets({ testName, expId, puntaje, codigo, estadoPago }) {
       const device = getDeviceLabel();
       const payload = {
+        action: "saveLead",
         nombre: state.user.nombre || "Anónimo",
         contacto: state.user.contacto || "Sin contacto",
         test: `${testName} [${expId}]`,
@@ -2444,7 +2742,7 @@
     }
 
     /* =========================================================================
-       NAVEGACIÓN Y HOME (TODAS LAS 10 PRUEBAS VISIBLES DESDE EL INICIO)
+       NAVEGACIÓN Y HOME
        ========================================================================= */
     function showView(viewId) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -2455,6 +2753,7 @@
     function goHome() {
       stopQuizTimer();
       sharedUrlResult = null;
+      activeResultTestId = null;
       if (window.location.search.includes("r=")) {
         try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
       }
@@ -2511,7 +2810,7 @@
       if (locked.length > 0) {
         const latest = locked[locked.length - 1];
         document.getElementById("pendingCodeDesc").textContent =
-          `Expediente ${latest.expId} (${latest.title}) listo para activar con tu clave única.`;
+          `Expediente ${latest.expId} (${latest.title}) listo para validar tu Yape/Plin o ingresar tu clave.`;
         pBanner.classList.add("show");
       } else {
         pBanner.classList.remove("show");
@@ -2616,7 +2915,7 @@
     }
 
     /* =========================================================================
-       MODAL DE DATOS (SOLO AL TERMINAR LA PRUEBA — CERO FRICCIÓN AL INICIO)
+       MODAL DE DATOS POST-TEST Y MODAL DE RECUPERACIÓN
        ========================================================================= */
     function openUserModal(isPostTest) {
       document.getElementById("inputNombre").value = state.user.nombre || "";
@@ -2624,7 +2923,7 @@
       if (isPostTest) {
         document.getElementById("userModalTitle").textContent = "✅ ¡Evaluación Completada!";
         document.getElementById("userModalSubtitle").textContent =
-          "Tus respuestas ya fueron registradas. Ingresa tu nombre (o alias) y WhatsApp para sellar tu Expediente Oficial, ver tu hallazgo inicial y conservar tu enlace permanente.";
+          "Tus respuestas ya fueron registradas. Ingresa tu nombre (o alias) y WhatsApp para sellar tu Expediente Oficial y respaldar tu resultado si se cierra el navegador.";
         document.getElementById("userModalSubmitBtn").textContent = "Ver Mi Pre-Diagnóstico Ahora →";
       } else {
         document.getElementById("userModalTitle").textContent = "👤 Datos de tu Expediente";
@@ -2657,8 +2956,73 @@
       }
     }
 
+    function openRecoveryModal() {
+      hideSocialToastImmediately();
+      const locked = getLockedResults();
+      document.getElementById("recExpInput").value = locked.length ? locked[locked.length - 1].expId : (state.vipExpId || state.userExpId || "");
+      document.getElementById("recCodeInput").value = "";
+      document.getElementById("recoveryMsg").textContent = "";
+      document.getElementById("recoveryModal").classList.add("open");
+    }
+
+    function closeRecoveryModal() {
+      document.getElementById("recoveryModal").classList.remove("open");
+    }
+
+    async function submitRecoveryCode(e) {
+      e.preventDefault();
+      const exp = (document.getElementById("recExpInput").value || "").trim().toUpperCase();
+      const codigo = (document.getElementById("recCodeInput").value || "").trim().toUpperCase();
+      const btn = document.getElementById("btnRecoverySubmit");
+      const msg = document.getElementById("recoveryMsg");
+      if (!exp || !codigo) return;
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Validando en servidor...";
+      msg.style.color = "#F5C542";
+      msg.textContent = "Verificando código y expediente...";
+
+      try {
+        const data = await callApiGet({ action: "verifyCode", exp, codigo });
+        if (data && data.ok) {
+          if (data.plan === "VIP") {
+            state.vipUnlocked = true;
+            state.vipCode = data.codigo || codigo;
+            state.vipExpId = exp;
+            Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
+            saveState();
+            msg.style.color = "#6EE7B7";
+            msg.textContent = "✅ ¡Pase Maestro VIP restaurado en este navegador! Abriendo tu Perfil Integral...";
+            setTimeout(() => { closeRecoveryModal(); openIntegralView(); }, 700);
+          } else {
+            const matched = Object.values(state.results).find(r => r.expId === exp);
+            if (matched) {
+              matched.unlocked = true;
+              matched.unlockCode = data.codigo || codigo;
+              saveState();
+              msg.style.color = "#6EE7B7";
+              msg.textContent = "✅ ¡Acceso restaurado! Abriendo tu informe completo...";
+              setTimeout(() => { closeRecoveryModal(); openResultView(matched.testId); }, 700);
+            } else {
+              msg.style.color = "#7DD3FC";
+              msg.textContent = `✓ Tu código individual (${codigo}) es válido para ${exp}, pero este navegador no tiene guardadas tus respuestas previas. Si guardaste tu Enlace Permanente (?r=...), ábrelo directamente o escríbenos por WhatsApp.`;
+            }
+          }
+        } else {
+          msg.style.color = "#FDA4AF";
+          msg.textContent = "✕ " + ((data && data.error) || "Código inválido o no corresponde a ese expediente.");
+        }
+      } catch (err) {
+        msg.style.color = "#FCD34D";
+        msg.textContent = "⚠️ No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔓 Validar y Recuperar Acceso";
+      }
+    }
+
     /* =========================================================================
-       MOTOR DEL QUIZ (SIN MURO PREVIO + OPCIONES MEZCLADAS + MAPA COLAPSADO)
+       MOTOR DEL QUIZ
        ========================================================================= */
     function generateShuffledOrders(count) {
       const orders = [];
@@ -2674,7 +3038,6 @@
     }
 
     function startTest(testId) {
-      // SIN MURO DE DATOS AL COMIENZO: inicia directo en 1 toque
       const existingDraft = loadQuizDraft();
       if (existingDraft && existingDraft.testId === testId) {
         launchQuiz(testId, existingDraft);
@@ -2686,7 +3049,7 @@
     function launchQuiz(testId, draft) {
       stopQuizTimer();
       hideSocialToastImmediately();
-      qMapOpen = false; // Siempre inicia colapsado para pantalla limpia en móvil
+      qMapOpen = false;
 
       const totalQ = testId === "ci" ? CI_QUESTIONS.length : 15;
       if (draft && draft.testId === testId && Array.isArray(draft.answers) && draft.answers.length === totalQ) {
@@ -2912,7 +3275,7 @@
     }
 
     /* =========================================================================
-       CÁLCULO DE RESULTADOS (CON CAPTURA DE DATOS AL FINAL)
+       CÁLCULO DE RESULTADOS Y NARRATIVAS
        ========================================================================= */
     function getCiNarrative(iqScore) {
       if (iqScore >= 130) {
@@ -3042,12 +3405,12 @@
       }
     }
 
+
     function finishQuiz(autoTimeout) {
       stopQuizTimer();
       const { testId, answers, endTimestamp } = activeQuiz;
       clearQuizDraft();
 
-      // SI AÚN NO TIENE DATOS, PEDIRLOS AQUÍ AL FINAL (TRAS INVERTIR ESFUERZO)
       if (!state.user.nombre || !state.user.contacto) {
         pendingFinalizePayload = { testId, answers: answers.slice(), endTimestamp, autoTimeout };
         openUserModal(true);
@@ -3085,6 +3448,7 @@
           ownerName: state.user.nombre,
           expId,
           unlocked: existingUnlocked,
+          unlockCode: existingUnlocked ? (state.vipCode || "VIP-ACTIVO") : "",
           iqScore,
           correct,
           total: 40,
@@ -3123,6 +3487,7 @@
           ownerName: state.user.nombre,
           expId,
           unlocked: existingUnlocked,
+          unlockCode: existingUnlocked ? (state.vipCode || "VIP-ACTIVO") : "",
           rawSum,
           maxSum: 60,
           pct,
@@ -3149,7 +3514,7 @@
         testName: resultObj.title,
         expId: resultObj.expId,
         puntaje: resultObj.scoreSummary,
-        codigo: existingUnlocked ? "VIP-ACTIVO" : resultObj.expId,
+        codigo: existingUnlocked ? (state.vipCode || "VIP-ACTIVO") : resultObj.expId,
         estadoPago: existingUnlocked ? "Desbloqueado (Pase VIP Activo)" : `Pendiente - Bloqueado (${resultObj.expId})`
       });
 
@@ -3196,205 +3561,502 @@
     }
 
     /* =========================================================================
-       PANTALLA DE RESULTADOS (FLUJO 3 PASOS LIMPIO O INFORME PROFUNDO + FODA)
+       COMPONENTE UNIFICADO DE PAGO V6 (YAPEAR / PLINEAR / OTRO + MANUAL)
        ========================================================================= */
-    function openResultView(testId, focusCodeBox) {
-      sharedUrlResult = null;
-      showView("viewResult");
-      renderResultScreen(state.results[testId]);
-      if (focusCodeBox) {
-        setTimeout(() => jumpToUnlockStep(true), 250);
-      }
-    }
-
-    function jumpToUnlockStep(openManual) {
-      const box = document.getElementById("step3UnlockBox");
-      if (box) {
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (openManual) {
-          const det = document.getElementById("manualFallbackDetails");
-          if (det) det.open = true;
-          const inp = document.getElementById("unlockCodeInput");
-          if (inp) setTimeout(() => inp.focus(), 350);
-        } else {
-          const c3 = document.getElementById("yapeCode3Input");
-          if (c3) setTimeout(() => c3.focus(), 350);
-        }
-      }
-    }
-
-    function buildWhatsAppLink(res, isVip) {
+    function buildWhatsAppLinkCustom(expId, title, isVip, motivoExtra) {
       const opcion = isVip
         ? `👑 Pase Maestro VIP — S/ 9.90 (10 Tests + FODA + Diagnóstico Cruzado)`
-        : `🔹 Informe Individual — S/ 4.99 ("${res.title}" + FODA + Plan de Mejora)`;
+        : `🔹 Informe Individual — S/ 5.99 ("${title}" + FODA + Plan de Mejora)`;
+      const extra = motivoExtra ? `
+• Motivo: ${motivoExtra}` : "";
       const text =
-        `Hola ${CONFIG.advisorName}, acabo de completar mi evaluación y mi expediente ya está listo. 🧠\n\n` +
-        `• Nombre: ${state.user.nombre}\n` +
-        `• Evaluación: ${res.title}\n` +
-        `• Expediente: ${res.expId}\n` +
-        `• Plan elegido: ${opcion}\n\n` +
-        `Envío mi captura de Plin/Yape para activar mi código único ahora.`;
+        `Hola ${CONFIG.advisorName}, necesito validar mi acceso para mi evaluación. 🧠
+
+` +
+        `• Nombre: ${state.user.nombre || "Evaluado"}
+` +
+        `• Evaluación: ${title}
+` +
+        `• Expediente: ${expId}
+` +
+        `• Plan elegido: ${opcion}${extra}
+
+` +
+        `Te envío mi captura/comprobante para que valides mi código de desbloqueo.`;
       return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    function toggleQrPreview(prefix) {
+      const box = document.getElementById(`${prefix}_qrBox`);
+      if (box) box.classList.toggle("open");
+    }
+
+    function renderPaymentModuleHtml({ prefix, testId, expId, title, defaultPlan, isIntegralVip }) {
+      const isVip = defaultPlan === "vip";
+      const defaultAmt = isVip ? "9.90" : "5.99";
+      const fullName = state.user.nombre || "";
+      const firstName = fullName.split(" ")[0] || "";
+      const waYapeHelp = buildWhatsAppLinkCustom(expId, title, isVip, "Validar pago Yape manualmente");
+      const waPlinHelp = buildWhatsAppLinkCustom(expId, title, isVip, "Validar pago Plin a Yape manualmente");
+      const waOtro = buildWhatsAppLinkCustom(expId, title, isVip, "Otro método de pago / Transferencia");
+
+      const qrBtnHtml = CONFIG.qrImageUrl
+        ? `<button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" onclick="toggleQrPreview('${prefix}')">📷 Ver QR</button>`
+        : "";
+      const qrBoxHtml = CONFIG.qrImageUrl
+        ? `<div class="qr-preview-box" id="${prefix}_qrBox"><img src="${CONFIG.qrImageUrl}" alt="QR Yape Plin" /><div style="color:#0F172A; font-size:12px; font-weight:700; margin-top:6px;">${CONFIG.yapeTitular} • ${CONFIG.yapePlinDisplay}</div></div>`
+        : "";
+
+      const montoInstruccionYape = isIntegralVip
+        ? `Ingresa <strong>S/ 9.90</strong> (o <strong>S/ 10.00</strong> redondeado) para activar el <strong>Pase Maestro VIP (10 tests)</strong> y confirma tu Yape.`
+        : `Ingresa el monto de tu plan: <strong>S/ 5.99</strong> (o S/ 6.00) para <strong>1 informe individual</strong>, o <strong>S/ 9.90</strong> (o S/ 10.00) para el <strong>Pase VIP (10 tests)</strong>. <em>Si yapeas entre S/ 5.80 y S/ 9.40 se activa el Individual; desde S/ 9.50 a más se activa el VIP.</em>`;
+
+      const montoInstruccionPlin = isIntegralVip
+        ? `Envía <strong>S/ 9.90</strong> (o <strong>S/ 10.00</strong>) para activar el <strong>Pase Maestro VIP (10 tests)</strong> y confirma la operación.`
+        : `Envía <strong>S/ 5.99</strong> (o S/ 6.00) para <strong>1 informe individual</strong>, o <strong>S/ 9.90</strong> (o S/ 10.00) para el <strong>Pase VIP (10 tests)</strong>.`;
+
+      return `
+        <div class="step-section step-highlight" id="${prefix}_unlockBox">
+          <div class="step-head">
+            <div class="step-num">${isIntegralVip ? "★" : "2"}</div>
+            <h3>Elige tu método de pago y habilita tu acceso al instante</h3>
+          </div>
+          <div style="font-size:12.6px; color:var(--text-soft);" id="${prefix}_planLabel">
+            ${isVip
+              ? `Plan seleccionado: <strong style="color:var(--gold-bright);">Pase Maestro VIP — S/ 9.90</strong> (desbloquea los 10 tests)`
+              : `Plan seleccionado: <strong style="color:#fff;">Informe Individual — S/ 5.99</strong> (desbloquea este test)`}
+          </div>
+
+          <!-- 3 PESTAÑAS DE MÉTODO DE PAGO -->
+          <div class="pay-tabs">
+            <button type="button" class="pay-tab-btn active-yape" id="${prefix}_tab_yape" onclick="switchPayTab('${prefix}', 'yape')">
+              <span>💜 Yapear</span>
+              <span class="tab-sub">Auto 24/7</span>
+            </button>
+            <button type="button" class="pay-tab-btn" id="${prefix}_tab_plin" onclick="switchPayTab('${prefix}', 'plin')">
+              <span>💚 Plinear</span>
+              <span class="tab-sub">Plin → Yape</span>
+            </button>
+            <button type="button" class="pay-tab-btn" id="${prefix}_tab_otro" onclick="switchPayTab('${prefix}', 'otro')">
+              <span>💬 Otro método</span>
+              <span class="tab-sub">WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- PESTAÑA 1: YAPEAR -->
+          <div class="pay-panel active" id="${prefix}_panel_yape">
+            <div class="pay-steps-box yape-guide">
+              <div style="font-size:11.5px; font-weight:800; color:var(--yape-light); text-transform:uppercase; margin-bottom:10px;">
+                💜 Pasos exactos para pagar con Yape y desbloquear al instante:
+              </div>
+              <ol class="guide-list">
+                <li><span class="guide-num">1</span><span>Abre tu aplicativo <strong>Yape</strong> en tu celular.</span></li>
+                <li><span class="guide-num">2</span><span>Copia y pega el número <strong>${CONFIG.yapePlinDisplay}</strong> y verifica que figure a nombre de <strong>${CONFIG.yapeTitular}</strong>.</span></li>
+                <li><span class="guide-num">3</span><span>${montoInstruccionYape}</span></li>
+                <li><span class="guide-num">4</span><span>Al terminar, revisa la parte inferior de tu constancia de Yape y anota el <strong>código de seguridad de 3 dígitos</strong>.</span></li>
+                <li><span class="guide-num">5</span><span><strong>Regresa a esta página</strong>, completa tu nombre, el monto que yapeaste y los 3 dígitos abajo, y toca el botón verde para <strong>habilitar el acceso a tus resultados</strong>.</span></li>
+              </ol>
+              <div class="pay-number-bar">
+                <div>
+                  <div style="font-size:10.5px; color:var(--yape-light); font-weight:700; text-transform:uppercase;">Número Yape • Titular</div>
+                  <div style="font-size:16px; font-weight:800; color:#fff;">${CONFIG.yapePlinDisplay} <span style="font-weight:500; font-size:12.5px; color:var(--text-soft);">— ${CONFIG.yapeTitular}</span></div>
+                </div>
+                <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-yape" style="padding:8px 13px; font-size:12.3px;" onclick="copyToClipboard('${CONFIG.yapePlinRaw}', '✓ Número Yape ${CONFIG.yapePlinDisplay} copiado')">📋 Copiar Número</button>
+                  ${qrBtnHtml}
+                </div>
+              </div>
+              ${qrBoxHtml}
+            </div>
+
+            <div class="pay-inputs-3">
+              <div>
+                <label for="${prefix}_yapeNombre">Nombre en tu Yape *</label>
+                <input class="input-field" id="${prefix}_yapeNombre" type="text" placeholder="Ej: Carlos" value="${firstName}" />
+              </div>
+              <div>
+                <label for="${prefix}_yapeMonto">Monto yapeado (S/) *</label>
+                <input class="input-field amount-input" id="${prefix}_yapeMonto" type="number" step="0.01" min="1" inputmode="decimal" placeholder="Ej: 10" value="${defaultAmt}" />
+              </div>
+              <div>
+                <label for="${prefix}_yapeCod3">Cód. seguridad (3 díg.) *</label>
+                <input class="input-field code3-input" id="${prefix}_yapeCod3" type="text" inputmode="numeric" maxlength="3" placeholder="000" onkeydown="if(event.key==='Enter') verifyPaymentServer('${prefix}', 'yape', '${testId}', ${isIntegralVip ? 'true' : 'false'})" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-emerald pulse btn-block" id="${prefix}_btnYape" onclick="verifyPaymentServer('${prefix}', 'yape', '${testId}', ${isIntegralVip ? 'true' : 'false'})">
+              ⚡ Verificar Mi Yape y Habilitar Acceso Ahora
+            </button>
+            <div class="code-msg" id="${prefix}_msgYape"></div>
+
+            <div class="human-reassurance">
+              <div style="flex:1 1 220px;">
+                <strong>¿No se pudo validar automáticamente?</strong> Espera 10 segundos y reintenta, o escríbenos por WhatsApp con tu captura y <strong>una persona real validará tu código de desbloqueo</strong>.
+              </div>
+              <a class="btn btn-outline" id="${prefix}_waYape" href="${waYapeHelp}" target="_blank" rel="noopener" style="padding:8px 13px; font-size:12px;">
+                💬 Validar por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- PESTAÑA 2: PLINEAR (PLIN A YAPE) -->
+          <div class="pay-panel" id="${prefix}_panel_plin">
+            <div class="pay-steps-box plin-guide">
+              <div class="plin-interop-alert">
+                <strong>💚 Importante: debes PLINEAR AL YAPE.</strong> En tu app de Plin (Interbank, BBVA, Scotiabank, BanBif, etc.), selecciona como destino <strong>Yape</strong> e ingresa nuestro número.
+              </div>
+              <ol class="guide-list">
+                <li><span class="guide-num">1</span><span>Abre tu aplicativo bancario con <strong>Plin</strong> (Interbank, BBVA, Scotiabank, etc.).</span></li>
+                <li><span class="guide-num">2</span><span>Elige la opción <strong>Plinear a Yape</strong> (o selecciona <strong>Yape</strong> como destino), pega el número <strong>${CONFIG.yapePlinDisplay}</strong> y confirma que figure a nombre de <strong>${CONFIG.yapeTitular}</strong>.</span></li>
+                <li><span class="guide-num">3</span><span>${montoInstruccionPlin}</span></li>
+                <li><span class="guide-num">4</span><span><strong>Regresa a esta página</strong>, escribe tu <strong>nombre y apellido</strong> tal como aparece en tu cuenta y el <strong>monto exacto que plineaste</strong>, luego toca el botón verde para <strong>habilitar el acceso a tus resultados</strong>.</span></li>
+              </ol>
+              <div class="pay-number-bar">
+                <div>
+                  <div style="font-size:10.5px; color:#6EE7B7; font-weight:700; text-transform:uppercase;">Plinear a destino YAPE • Titular</div>
+                  <div style="font-size:16px; font-weight:800; color:#fff;">${CONFIG.yapePlinDisplay} <span style="font-weight:500; font-size:12.5px; color:var(--text-soft);">— ${CONFIG.yapeTitular}</span></div>
+                </div>
+                <button type="button" class="btn btn-emerald" style="padding:8px 13px; font-size:12.3px;" onclick="copyToClipboard('${CONFIG.yapePlinRaw}', '✓ Número ${CONFIG.yapePlinDisplay} copiado (elige destino Yape en Plin)')">📋 Copiar Número</button>
+              </div>
+            </div>
+
+            <div class="pay-inputs-2">
+              <div>
+                <label for="${prefix}_plinNombre">Nombre y apellido en tu Plin *</label>
+                <input class="input-field" id="${prefix}_plinNombre" type="text" placeholder="Ej: Carlos Mendoza" value="${fullName}" />
+              </div>
+              <div>
+                <label for="${prefix}_plinMonto">Monto plineado (S/) *</label>
+                <input class="input-field amount-input" id="${prefix}_plinMonto" type="number" step="0.01" min="1" inputmode="decimal" placeholder="Ej: 10" value="${defaultAmt}" onkeydown="if(event.key==='Enter') verifyPaymentServer('${prefix}', 'plin', '${testId}', ${isIntegralVip ? 'true' : 'false'})" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-emerald pulse btn-block" id="${prefix}_btnPlin" onclick="verifyPaymentServer('${prefix}', 'plin', '${testId}', ${isIntegralVip ? 'true' : 'false'})">
+              ⚡ Verificar Mi Plin y Habilitar Acceso Ahora
+            </button>
+            <div class="code-msg" id="${prefix}_msgPlin"></div>
+
+            <div class="human-reassurance">
+              <div style="flex:1 1 220px;">
+                <strong>¿Tu Plin no se validó automáticamente?</strong> Espera 10 segundos y reintenta con tu nombre completo, o envíanos tu captura por WhatsApp y <strong>una persona real validará tu código de desbloqueo</strong>.
+              </div>
+              <a class="btn btn-outline" id="${prefix}_waPlin" href="${waPlinHelp}" target="_blank" rel="noopener" style="padding:8px 13px; font-size:12px;">
+                💬 Validar por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- PESTAÑA 3: OTRO MÉTODO -->
+          <div class="pay-panel" id="${prefix}_panel_otro">
+            <div class="pay-steps-box otro-guide">
+              <div style="font-size:11.5px; font-weight:800; color:var(--gold-bright); text-transform:uppercase; margin-bottom:10px;">
+                💬 Transferencia bancaria, agente u otro método (Atención Humana):
+              </div>
+              <ol class="guide-list">
+                <li><span class="guide-num">1</span><span>Toca el botón de abajo para abrir WhatsApp con tu expediente <strong>${expId}</strong> ya redactado.</span></li>
+                <li><span class="guide-num">2</span><span>Solicita el número de cuenta bancaria (BCP / Interbank / CCI) o envía la captura de tu pago.</span></li>
+                <li><span class="guide-num">3</span><span><strong>Una persona real verificará tu pago</strong> y te enviará tu código único (<code>IND-...</code> o <code>VIP-...</code>).</span></li>
+                <li><span class="guide-num">4</span><span>Regresa aquí y pega tu código en la casilla de abajo para <strong>habilitar el acceso inmediatamente</strong>.</span></li>
+              </ol>
+            </div>
+            <a class="btn btn-emerald btn-block" id="${prefix}_waOtro" href="${waOtro}" target="_blank" rel="noopener">
+              💬 Escribir por WhatsApp con Mi Expediente (${expId})
+            </a>
+          </div>
+
+          <!-- CASILLA FIJA PARA CÓDIGO MANUAL -->
+          <div class="manual-code-box" id="${prefix}_manualBox">
+            <div style="font-size:12.5px; font-weight:700; color:var(--gold-bright); margin-bottom:4px;">
+              🔑 ¿Ya recibiste un código de desbloqueo? (<code>IND-...</code> o <code>VIP-...</code>)
+            </div>
+            <p style="font-size:11.8px; color:var(--text-muted);">
+              Pega aquí el código vinculado a tu expediente <strong>${expId}</strong> para habilitar tu informe al instante:
+            </p>
+            <div class="unlock-row">
+              <input class="input-field" id="${prefix}_manualCodeInput" type="text" placeholder="EJ: IND-7K9P-3M2Q O VIP-9R4T-8X1W" onkeydown="if(event.key==='Enter') verifyManualCodeServer('${prefix}', '${testId}', ${isIntegralVip ? 'true' : 'false'})" />
+              <button type="button" class="btn btn-primary-gold" id="${prefix}_btnManual" style="padding:11px 18px;" onclick="verifyManualCodeServer('${prefix}', '${testId}', ${isIntegralVip ? 'true' : 'false'})">
+                🔓 Activar Código
+              </button>
+            </div>
+            <div class="code-msg" id="${prefix}_msgManual"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchPayTab(prefix, tab) {
+      ["yape", "plin", "otro"].forEach(t => {
+        const btn = document.getElementById(`${prefix}_tab_${t}`);
+        const panel = document.getElementById(`${prefix}_panel_${t}`);
+        if (btn) {
+          btn.classList.remove("active-yape", "active-plin", "active-otro");
+          if (t === tab) btn.classList.add(`active-${t}`);
+        }
+        if (panel) panel.classList.toggle("active", t === tab);
+      });
     }
 
     function selectPaywallPlan(plan, testId) {
       selectedPaywallPlan = plan;
       const res = state.results[testId];
       if (!res) return;
-      document.getElementById("planCardIndiv")?.classList.toggle("selected-plan", plan === "indiv");
-      document.getElementById("planCardVip")?.classList.toggle("selected-plan", plan === "vip");
-
-      const waBtn = document.getElementById("step2WaBtn");
-      const planLabel = document.getElementById("step2PlanLabel");
       const isVip = plan === "vip";
-      if (waBtn) {
-        waBtn.href = buildWhatsAppLink(res, isVip);
-        waBtn.textContent = isVip
-          ? "💬 Enviar Captura Plin/Yape (S/ 9.90 VIP) por WhatsApp"
-          : "💬 Enviar Captura Plin/Yape (S/ 4.99) por WhatsApp";
+      const amtStr = isVip ? "9.90" : "5.99";
+
+      document.getElementById("planCardIndiv")?.classList.toggle("selected-plan", !isVip);
+      document.getElementById("planCardVip")?.classList.toggle("selected-plan", isVip);
+
+      const label = document.getElementById("res_planLabel");
+      if (label) {
+        label.innerHTML = isVip
+          ? `Plan seleccionado: <strong style="color:var(--gold-bright);">Pase Maestro VIP — S/ 9.90</strong> (desbloquea los 10 tests)`
+          : `Plan seleccionado: <strong style="color:#fff;">Informe Individual — S/ 5.99</strong> (desbloquea este test)`;
       }
-      if (planLabel) {
-        planLabel.innerHTML = isVip
-          ? `Monto a yapear: <strong style="color:var(--gold-bright);">S/ 9.90 — Pase Maestro VIP</strong> (desbloquea los 10 tests)`
-          : `Monto a yapear: <strong style="color:#fff;">S/ 4.99 — Informe Individual</strong> (desbloquea este test)`;
-      }
+
+      const yAmt = document.getElementById("res_yapeMonto");
+      const pAmt = document.getElementById("res_plinMonto");
+      if (yAmt) yAmt.value = amtStr;
+      if (pAmt) pAmt.value = amtStr;
+
+      const waY = document.getElementById("res_waYape");
+      const waP = document.getElementById("res_waPlin");
+      const waO = document.getElementById("res_waOtro");
+      if (waY) waY.href = buildWhatsAppLinkCustom(res.expId, res.title, isVip, "Validar pago Yape manualmente");
+      if (waP) waP.href = buildWhatsAppLinkCustom(res.expId, res.title, isVip, "Validar pago Plin a Yape manualmente");
+      if (waO) waO.href = buildWhatsAppLinkCustom(res.expId, res.title, isVip, "Otro método de pago / Transferencia");
     }
 
-    /* =========================================================================
-       VERIFICACIÓN AUTOMÁTICA DE YAPE CONTRA GOOGLE APPS SCRIPT (FETCH + JSONP)
-       ========================================================================= */
-    function callYapeVerifyApi(paramsObj) {
-      const qs = new URLSearchParams({ action: "verifyYape", ...paramsObj }).toString();
-      const url = `${CONFIG.appsScriptUrl}?${qs}`;
+    async function verifyPaymentServer(prefix, modo, testId, isIntegralVip) {
+      const isYape = modo === "yape";
+      const nombreEl = document.getElementById(`${prefix}_${isYape ? "yapeNombre" : "plinNombre"}`);
+      const montoEl = document.getElementById(`${prefix}_${isYape ? "yapeMonto" : "plinMonto"}`);
+      const cod3El = isYape ? document.getElementById(`${prefix}_yapeCod3`) : null;
+      const btn = document.getElementById(`${prefix}_${isYape ? "btnYape" : "btnPlin"}`);
+      const msg = document.getElementById(`${prefix}_${isYape ? "msgYape" : "msgPlin"}`);
 
-      return fetch(url, { method: "GET", redirect: "follow" })
-        .then(r => {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .catch(() => {
-          // Respaldo automático JSONP para navegadores estrictos (TikTok/Instagram/Safari)
-          return new Promise((resolve, reject) => {
-            const cbName = "yapeCb_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
-            const script = document.createElement("script");
-            const timer = setTimeout(() => {
-              cleanup();
-              reject(new Error("timeout"));
-            }, 14000);
+      const nombre = (nombreEl ? nombreEl.value : "").trim();
+      const montoRaw = (montoEl ? montoEl.value : "").trim().replace(",", ".");
+      const monto = parseFloat(montoRaw);
+      const cod3 = cod3El ? cod3El.value.replace(/\D/g, "") : "";
 
-            function cleanup() {
-              clearTimeout(timer);
-              try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-              if (script.parentNode) script.parentNode.removeChild(script);
-            }
-
-            window[cbName] = (data) => {
-              cleanup();
-              resolve(data);
-            };
-            script.onerror = () => {
-              cleanup();
-              reject(new Error("network"));
-            };
-            script.src = `${url}&callback=${cbName}`;
-            document.body.appendChild(script);
-          });
-        });
-    }
-
-    async function verifyYapeAuto(testId, isIntegralVip) {
-      const payerInp = document.getElementById(isIntegralVip ? "vipYapePayerInput" : "yapePayerInput");
-      const code3Inp = document.getElementById(isIntegralVip ? "vipYapeCode3Input" : "yapeCode3Input");
-      const btn = document.getElementById(isIntegralVip ? "btnVipVerifyYape" : "btnVerifyYape");
-      const msg = document.getElementById(isIntegralVip ? "vipYapeMsg" : "yapeVerifyMsg");
-
-      const payerName = (payerInp ? payerInp.value : "").trim();
-      const code3 = (code3Inp ? code3Inp.value : "").replace(/\D/g, "");
-
-      if (payerName.length < 2) {
+      if (nombre.length < 2) {
         msg.style.color = "#FDA4AF";
-        msg.textContent = "Escribe tu primer nombre tal como aparece en tu Yape.";
-        if (payerInp) payerInp.focus();
+        msg.textContent = isYape
+          ? "Escribe el nombre que figura en tu Yape."
+          : "Escribe tu nombre y apellido tal como figura en tu Plin.";
+        nombreEl?.focus();
         return;
       }
-      if (code3.length !== 3) {
+      if (isNaN(monto) || monto <= 0) {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "Ingresa el monto que enviaste (ej. 6 o 10).";
+        montoEl?.focus();
+        return;
+      }
+      if (monto < CONFIG.minIndivNum) {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "El monto mínimo permitido es S/ 5.99 (Individual) o S/ 9.90 (Pase VIP).";
+        montoEl?.focus();
+        return;
+      }
+      if (isYape && cod3.length !== 3) {
         msg.style.color = "#FDA4AF";
         msg.textContent = "Ingresa los 3 dígitos exactos del código de seguridad de tu constancia de Yape.";
-        if (code3Inp) code3Inp.focus();
+        cod3El?.focus();
         return;
       }
 
       const expId = isIntegralVip ? state.userExpId : (state.results[testId] ? state.results[testId].expId : state.userExpId);
-      const originalBtnText = btn.textContent;
+      const origText = btn.textContent;
       btn.disabled = true;
-      btn.style.opacity = "0.7";
-      btn.textContent = "⏳ Verificando tu Yape...";
+      btn.style.opacity = "0.72";
+      btn.textContent = isYape ? "⏳ Validando tu Yape en tiempo real..." : "⏳ Validando tu Plin en tiempo real...";
       msg.style.color = "#F5C542";
-      msg.textContent = "Consultando pagos reales recibidos en tiempo real...";
+      msg.textContent = "Consultando pagos recibidos en el servidor...";
 
       try {
-        const data = await callYapeVerifyApi({
-          expId,
-          code3,
-          payerName,
+        const data = await callApiGet({
+          action: "verifyPayment",
+          modo,
+          nombre,
+          monto: monto.toFixed(2),
+          cod3,
+          exp: expId,
           requireVip: isIntegralVip ? "1" : "0"
         });
 
-        if (data && data.ok && data.code) {
-          const receivedCode = String(data.code).trim().toUpperCase();
-          const isVipCode = data.type === "VIP" || receivedCode.startsWith("VIP-");
+        if (data && data.ok && data.codigo) {
+          const code = String(data.codigo).trim().toUpperCase();
+          const paidAmt = Number(data.monto || monto).toFixed(2);
+          const isVipGranted = String(data.plan || "").toUpperCase() === "VIP";
 
-          if (isVipCode) {
+          if (isVipGranted) {
             state.vipUnlocked = true;
-            Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
+            state.vipCode = code;
+            state.vipExpId = expId;
+            Object.keys(state.results).forEach(k => {
+              state.results[k].unlocked = true;
+              if (!state.results[k].unlockCode) state.results[k].unlockCode = code;
+            });
             saveState();
 
             sendToGoogleSheets({
-              testName: (isIntegralVip ? "ACTIVACIÓN PASE MAESTRO VIP" : state.results[testId].title + " [PASE MAESTRO VIP]"),
+              testName: isIntegralVip ? "ACTIVACIÓN PASE MAESTRO VIP" : state.results[testId].title + " [PASE MAESTRO VIP]",
               expId,
               puntaje: isIntegralVip ? `${Object.keys(state.results).length}/10 completados` : state.results[testId].scoreSummary,
-              codigo: receivedCode,
-              estadoPago: `Auto-Verificado Yape S/ ${Number(data.monto || 9.9).toFixed(2)} (Cód ${code3})`
+              codigo: code,
+              estadoPago: `Auto-Verificado ${modo.toUpperCase()} S/ ${paidAmt}${isYape ? " (Cód " + cod3 + ")" : ""}`
             });
 
             msg.style.color = "#6EE7B7";
-            msg.textContent = `✅ ¡Yape de S/ ${Number(data.monto || 9.9).toFixed(2)} confirmado! Activando Pase Maestro VIP (10 Tests)...`;
+            msg.textContent = `✅ ¡Pago de S/ ${paidAmt} confirmado! Código VIP ${code} activado. Habilitando los 10 tests...`;
             setTimeout(() => {
               if (isIntegralVip) openIntegralView();
               else renderResultScreen(state.results[testId]);
-            }, 800);
+            }, 850);
           } else if (!isIntegralVip && state.results[testId]) {
             state.results[testId].unlocked = true;
+            state.results[testId].unlockCode = code;
             saveState();
 
             sendToGoogleSheets({
               testName: state.results[testId].title,
               expId,
               puntaje: state.results[testId].scoreSummary,
-              codigo: receivedCode,
-              estadoPago: `Auto-Verificado Yape S/ ${Number(data.monto || 4.99).toFixed(2)} (Cód ${code3})`
+              codigo: code,
+              estadoPago: `Auto-Verificado ${modo.toUpperCase()} S/ ${paidAmt}${isYape ? " (Cód " + cod3 + ")" : ""}`
             });
 
             msg.style.color = "#6EE7B7";
-            msg.textContent = `✅ ¡Yape de S/ ${Number(data.monto || 4.99).toFixed(2)} confirmado! Abriendo tu informe y FODA personal...`;
-            setTimeout(() => renderResultScreen(state.results[testId]), 800);
+            msg.textContent = `✅ ¡Pago de S/ ${paidAmt} confirmado! Código Individual ${code} activado. Abriendo tu informe y FODA...`;
+            setTimeout(() => renderResultScreen(state.results[testId]), 850);
           } else {
             msg.style.color = "#FCD34D";
-            msg.textContent = "Tu Yape fue detectado, pero para activar el Pase VIP desde esta pantalla se requiere S/ 9.90.";
+            msg.textContent = "⚠️ Tu pago corresponde al plan Individual (1 test). Para activar el Pase VIP (10 tests) desde aquí se requiere desde S/ 9.90.";
           }
         } else {
           msg.style.color = "#FDA4AF";
-          msg.textContent = (data && data.message)
-            ? "⚠️ " + data.message
-            : "⚠️ Aún no detectamos ese Yape. Espera 10 segundos y vuelve a intentar, o escríbenos abajo por WhatsApp.";
+          msg.textContent = "⚠️ " + ((data && (data.error || data.message)) || "No se pudo validar tu pago automáticamente. Espera 10 segundos y reintenta, o escríbenos por WhatsApp y una persona real validará tu código.");
         }
       } catch (err) {
         msg.style.color = "#FCD34D";
-        msg.textContent = "⚠️ No pudimos conectar con el verificador automático en este momento. Usa la opción de WhatsApp abajo para activar al instante.";
+        msg.textContent = "⚠️ No pudimos conectar con el verificador automático en este momento. Escríbenos por WhatsApp abajo y una persona real validará tu código de desbloqueo.";
       } finally {
         btn.disabled = false;
         btn.style.opacity = "1";
-        btn.textContent = originalBtnText;
+        btn.textContent = origText;
+      }
+    }
+
+    async function verifyManualCodeServer(prefix, testId, isIntegralVip) {
+      const inp = document.getElementById(`${prefix}_manualCodeInput`);
+      const btn = document.getElementById(`${prefix}_btnManual`);
+      const msg = document.getElementById(`${prefix}_msgManual`);
+      const codigo = (inp ? inp.value : "").trim().toUpperCase();
+
+      if (!codigo || codigo.length < 6) {
+        msg.style.color = "#FDA4AF";
+        msg.textContent = "Ingresa el código completo que recibiste (ej. IND-XXXX-XXXX o VIP-XXXX-XXXX).";
+        inp?.focus();
+        return;
+      }
+
+      const expId = isIntegralVip ? state.userExpId : (state.results[testId] ? state.results[testId].expId : state.userExpId);
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Validando...";
+      msg.style.color = "#F5C542";
+      msg.textContent = "Verificando código en el servidor...";
+
+      try {
+        let data = await callApiGet({ action: "verifyCode", exp: expId, codigo });
+        // Si es código VIP emitido al expediente base del usuario, probar también contra state.userExpId
+        if ((!data || !data.ok) && codigo.startsWith("VIP-") && state.userExpId && state.userExpId !== expId) {
+          data = await callApiGet({ action: "verifyCode", exp: state.userExpId, codigo });
+        }
+
+        if (data && data.ok) {
+          const isVipGranted = String(data.plan || "").toUpperCase() === "VIP";
+          const verifiedExp = data.expediente || expId;
+
+          if (isVipGranted) {
+            state.vipUnlocked = true;
+            state.vipCode = data.codigo || codigo;
+            state.vipExpId = verifiedExp;
+            Object.keys(state.results).forEach(k => {
+              state.results[k].unlocked = true;
+              if (!state.results[k].unlockCode) state.results[k].unlockCode = state.vipCode;
+            });
+            saveState();
+
+            sendToGoogleSheets({
+              testName: isIntegralVip ? "ACTIVACIÓN PASE MAESTRO VIP" : state.results[testId].title + " [PASE MAESTRO VIP]",
+              expId: verifiedExp,
+              puntaje: isIntegralVip ? `${Object.keys(state.results).length}/10 completados` : state.results[testId].scoreSummary,
+              codigo: state.vipCode,
+              estadoPago: "Desbloqueado (Código Manual VIP)"
+            });
+
+            msg.style.color = "#6EE7B7";
+            msg.textContent = "✓ ¡Código Maestro VIP verificado! Habilitando los 10 tests...";
+            setTimeout(() => {
+              if (isIntegralVip) openIntegralView();
+              else renderResultScreen(state.results[testId]);
+            }, 650);
+          } else if (!isIntegralVip && state.results[testId]) {
+            state.results[testId].unlocked = true;
+            state.results[testId].unlockCode = data.codigo || codigo;
+            saveState();
+
+            sendToGoogleSheets({
+              testName: state.results[testId].title,
+              expId: verifiedExp,
+              puntaje: state.results[testId].scoreSummary,
+              codigo: state.results[testId].unlockCode,
+              estadoPago: "Desbloqueado (Código Manual Individual)"
+            });
+
+            msg.style.color = "#6EE7B7";
+            msg.textContent = "✓ ¡Código verificado! Abriendo tu informe completo y FODA personal...";
+            setTimeout(() => renderResultScreen(state.results[testId]), 650);
+          } else {
+            msg.style.color = "#FCD34D";
+            msg.textContent = "Este código es para 1 informe individual. Ingrésalo dentro del test específico que realizaste.";
+          }
+        } else {
+          msg.style.color = "#FDA4AF";
+          msg.textContent = "✕ " + ((data && data.error) || `Código inválido o no corresponde al expediente ${expId}.`);
+        }
+      } catch (err) {
+        msg.style.color = "#FCD34D";
+        msg.textContent = "⚠️ Error de conexión al validar el código. Reintenta en unos segundos.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    /* =========================================================================
+       PANTALLA DE RESULTADOS (PAYWALL V6 O INFORME COMPLETO DESBLOQUEADO)
+       ========================================================================= */
+    function openResultView(testId, focusUnlockBox) {
+      sharedUrlResult = null;
+      activeResultTestId = testId;
+      hideSocialToastImmediately();
+      showView("viewResult");
+      renderResultScreen(state.results[testId]);
+      if (focusUnlockBox) {
+        setTimeout(() => jumpToUnlockStep(false), 260);
+      }
+    }
+
+    function jumpToUnlockStep(focusManual) {
+      const box = document.getElementById(focusManual ? "res_manualBox" : "res_unlockBox");
+      if (box) {
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (focusManual) {
+          setTimeout(() => document.getElementById("res_manualCodeInput")?.focus(), 350);
+        }
       }
     }
 
@@ -3405,10 +4067,8 @@
       const unlocked = res.fromPermanentLink ? true : isTestUnlocked(res.testId);
 
       if (!unlocked) {
-        // ==================== PANTALLA DE DESBLOQUEO EN 3 PASOS CLAROS ====================
         const { best, weak } = getExtremeDims(res.dims);
         selectedPaywallPlan = "vip";
-        const waVip = buildWhatsAppLink(res, true);
 
         container.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -3433,7 +4093,7 @@
               </div>
             </div>
 
-            <!-- HALLAZGO REAL PERSONALIZADO (EFECTO ZEIGARNIK SIN PUNTAJE FALSO) -->
+            <!-- HALLAZGO REAL PERSONALIZADO -->
             <div class="pre-diag-box">
               <h4>✓ Hallazgo Real Detectado en tus Respuestas</h4>
               <p style="font-size:13.8px; color:var(--text-soft);">
@@ -3455,10 +4115,10 @@
               </div>
             </div>
 
-            <!-- QUÉ INCLUYE EXACTAMENTE TU INFORME -->
+            <!-- QUÉ INCLUYE -->
             <div class="deliverables-preview">
               <div style="font-size:12px; font-weight:800; color:var(--gold-bright); text-transform:uppercase; letter-spacing:0.06em;">
-                📦 Qué desbloqueas al instante con tu código único:
+                📦 Qué desbloqueas al instante al validar tu pago:
               </div>
               <div class="deliverables-grid">
                 <div class="deliv-item">
@@ -3494,7 +4154,7 @@
                   <div>
                     <div class="test-badge-sub">Opción A • Solo esta prueba</div>
                     <h4 style="font-size:16.5px; color:#fff; margin-bottom:4px;">Informe Individual</h4>
-                    <div style="font-size:26px; font-weight:900; color:#fff; font-family:'Cinzel',serif; margin-bottom:8px;">S/ 4.99</div>
+                    <div style="font-size:26px; font-weight:900; color:#fff; font-family:'Cinzel',serif; margin-bottom:8px;">S/ 5.99</div>
                     <ul class="offer-list">
                       <li>Resultado completo de <strong>${res.expId}</strong></li>
                       <li>FODA Personal 2×2 + 4 Tips de mejora</li>
@@ -3503,7 +4163,7 @@
                     </ul>
                   </div>
                   <div style="font-size:12px; font-weight:700; color:var(--text-soft); text-align:center; padding-top:6px;">
-                    Toca para seleccionar S/ 4.99
+                    Toca para seleccionar S/ 5.99
                   </div>
                 </div>
 
@@ -3514,7 +4174,7 @@
                     <h4 style="font-size:16.5px; color:var(--gold-bright); margin-bottom:4px;">Pase Maestro VIP (10 Tests)</h4>
                     <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
                       <span style="font-size:27px; font-weight:900; color:var(--gold-bright); font-family:'Cinzel',serif;">S/ 9.90</span>
-                      <span style="font-size:11.5px; color:#6EE7B7; font-weight:700;">Solo S/ 4.91 más</span>
+                      <span style="font-size:11.5px; color:#6EE7B7; font-weight:700;">Solo S/ 3.91 más</span>
                     </div>
                     <ul class="offer-list">
                       <li>Desbloquea el Test de CI + los 9 tests psicológicos</li>
@@ -3528,104 +4188,50 @@
                   </div>
                 </div>
               </div>
-            </div>
-
-            <!-- PASO 2: YAPE / PLIN -->
-            <div class="step-section">
-              <div class="step-head">
-                <div class="step-num">2</div>
-                <h3>Realiza tu Yape y revisa tu código de seguridad (3 dígitos)</h3>
-              </div>
-              <div style="font-size:13px; color:var(--text-soft); margin-bottom:12px;" id="step2PlanLabel">
-                Monto a yapear: <strong style="color:var(--gold-bright);">S/ 9.90 — Pase Maestro VIP</strong> (desbloquea los 10 tests)
-              </div>
-              <div class="yape-box" style="margin-bottom:0;">
-                <div>
-                  <div style="font-size:11px; font-weight:800; color:var(--yape-light); text-transform:uppercase;">💜 Yape / Plin — Perú</div>
-                  <div style="font-size:17px; font-weight:800; color:#fff; margin-top:2px;">
-                    ${CONFIG.yapePlinDisplay} <span style="font-weight:400; font-size:12.5px; color:var(--text-soft);">• ${CONFIG.advisorName}</span>
-                  </div>
-                  <div style="font-size:11.8px; color:var(--text-muted); margin-top:3px;">
-                    Al terminar el Yape, anota los <strong>3 dígitos</strong> de seguridad de tu constancia para abrirlo al instante abajo.
-                  </div>
-                </div>
-                <button class="btn btn-yape" onclick="copyToClipboard('${CONFIG.yapePlinRaw}', '✓ Número Yape/Plin (${CONFIG.yapePlinDisplay}) copiado')">
-                  📋 Copiar Número
-                </button>
+              <div class="plan-hint-pill">
+                💡 <strong>Redondeo automático sin errores:</strong> si prefieres redondear los céntimos al pagar (ej. <strong>S/ 6.00</strong> o <strong>S/ 10.00</strong>), el sistema lo reconoce al instante. Todo pago desde S/ 5.80 hasta S/ 9.40 habilita el <strong>Plan Individual</strong>; desde S/ 9.50 / S/ 9.90 a más habilita el <strong>Pase VIP (10 Tests)</strong>.
               </div>
             </div>
 
-            <!-- PASO 3: VALIDACIÓN AUTOMÁTICA 24/7 + RESPALDO PLIN / CÓDIGO MANUAL -->
-            <div class="step-section step-highlight" id="step3UnlockBox">
-              <div class="step-head">
-                <div class="step-num">3</div>
-                <h3>⚡ Desbloqueo Automático al Instante (24/7 con Yape)</h3>
-              </div>
-              <p style="font-size:12.8px; color:var(--text-soft);">
-                Sin esperar respuesta manual: escribe el <strong>primer nombre de tu Yape</strong> y el <strong>código de seguridad de 3 dígitos</strong> que aparece en tu constancia:
-              </p>
-
-              <div class="auto-yape-grid">
-                <div>
-                  <label for="yapePayerInput">Primer nombre en tu Yape *</label>
-                  <input class="input-field" id="yapePayerInput" type="text" placeholder="Ej: Carlos" value="${(state.user.nombre || '').split(' ')[0]}" />
-                </div>
-                <div>
-                  <label for="yapeCode3Input">Código de seguridad (3 dígitos) *</label>
-                  <input class="input-field code3-input" id="yapeCode3Input" type="text" inputmode="numeric" maxlength="3" placeholder="000" onkeydown="if(event.key==='Enter') verifyYapeAuto('${res.testId}', false)" />
-                </div>
-              </div>
-
-              <button class="btn btn-emerald pulse btn-block" id="btnVerifyYape" onclick="verifyYapeAuto('${res.testId}', false)">
-                ⚡ Verificar Mi Yape y Abrir Informe Ahora
-              </button>
-              <div class="code-msg" id="yapeVerifyMsg"></div>
-
-              <!-- RESPALDO PARA PLIN O CÓDIGO MANUAL -->
-              <details class="manual-fallback" id="manualFallbackDetails">
-                <summary>💬 ¿Pagaste con Plin, tuviste un inconveniente o ya tienes un código manual?</summary>
-                <div style="margin-top:12px;">
-                  <a class="btn btn-outline btn-block" id="step2WaBtn" href="${waVip}" target="_blank" rel="noopener" style="margin-bottom:14px;">
-                    💬 Enviar Captura Plin/Yape (S/ 9.90 VIP) por WhatsApp
-                  </a>
-                  <p style="font-size:12px; color:var(--text-muted);">
-                    Si ${CONFIG.advisorName} te entregó una clave manual (<code>IND-...</code> o <code>VIP-...</code>) para <strong>${res.expId}</strong>, pégala aquí:
-                  </p>
-                  <div class="unlock-row">
-                    <input class="input-field" id="unlockCodeInput" type="text" placeholder="EJ: IND-7K9P-3M2Q O VIP-9R4T-8X1W" onkeydown="if(event.key==='Enter') validateUnlockCode('${res.testId}')" />
-                    <button class="btn btn-primary-gold" style="padding:11px 18px;" onclick="validateUnlockCode('${res.testId}')">
-                      🔓 Activar Clave
-                    </button>
-                  </div>
-                  <div class="code-msg" id="unlockCodeMsg"></div>
-                </div>
-              </details>
-            </div>
+            <!-- PASO 2: MÉTODO DE PAGO + VALIDACIÓN AUTOMÁTICA 24/7 -->
+            ${renderPaymentModuleHtml({
+              prefix: "res",
+              testId: res.testId,
+              expId: res.expId,
+              title: res.title,
+              defaultPlan: "vip",
+              isIntegralVip: false
+            })}
 
             <!-- MICRO FAQ -->
             <div class="faq-list">
               <details class="faq-item">
                 <summary>¿Dónde veo el código de seguridad de 3 dígitos de mi Yape?</summary>
-                <p>Aparece en la parte inferior de tu constancia apenas realizas el Yape (dice <strong>"Código de seguridad"</strong> seguido de 3 números, ej. 482). Escríbelo en el Paso 3 junto a tu nombre y tu informe se abre en segundos, incluso de madrugada.</p>
+                <p>Aparece en la parte inferior de tu constancia apenas realizas el Yape (dice <strong>"Código de seguridad"</strong> seguido de 3 números, ej. 482). Escríbelo junto a tu nombre y el monto que enviaste para abrir tu informe en segundos, incluso de madrugada.</p>
               </details>
               <details class="faq-item">
-                <summary>¿Qué hago si pagué con Plin y no me sale el código de 3 dígitos?</summary>
-                <p>Abre la opción <strong>"¿Pagaste con Plin?"</strong> en el Paso 3 y envíanos tu captura por WhatsApp; validamos tu Plin y te entregamos tu código único de inmediato.</p>
+                <summary>¿Cómo pago con Plin si el número es de Yape?</summary>
+                <p>Plin y Yape son interoperables: entra a tu app con Plin (Interbank, BBVA, Scotiabank, etc.), elige <strong>Plinear a Yape</strong>, coloca el número <strong>${CONFIG.yapePlinDisplay}</strong> a nombre de <strong>${CONFIG.yapeTitular}</strong>, y luego regresa a la pestaña <strong>💚 Plinear</strong> con tu nombre y monto para validar al instante.</p>
+              </details>
+              <details class="faq-item">
+                <summary>¿Qué pasa si yapeo S/ 6.00, S/ 7.00 o S/ 10.00 en lugar de los céntimos exactos?</summary>
+                <p>No hay ningún problema: coloca el monto exacto que enviaste en el formulario. Si enviaste entre S/ 5.80 y S/ 9.40 se desbloquea tu informe individual; si enviaste S/ 9.50, S/ 9.90 o S/ 10.00+ se activa tu Pase Maestro VIP de los 10 tests.</p>
               </details>
               <details class="faq-item">
                 <summary>¿Pierdo mi informe si cierro el navegador o cambio de celular?</summary>
-                <p>No. Apenas desbloqueas, obtienes un <strong>Enlace Permanente</strong> único para guardarlo en tu WhatsApp y abrir tu resultado, tu FODA y tu Plan de Mejora cuando quieras.</p>
+                <p>No. Apenas desbloqueas, recibes tu <strong>Enlace Permanente</strong> y tu <strong>código único</strong> para guardarlos en WhatsApp y reabrir tu informe y FODA personal cuando quieras.</p>
               </details>
             </div>
           </div>
         `;
       } else {
-        // ==================== INFORME COMPLETO DESBLOQUEADO (CON FODA + PLAN + RECOMENDACIONES) ====================
+        // ==================== INFORME COMPLETO DESBLOQUEADO ====================
         const isCi = res.testId === "ci";
         const scoreBig = isCi ? res.iqScore : `${res.pct}%`;
         const scoreUnit = isCi ? "CI Estimado" : "Índice Global";
         const permUrl = buildPermanentResultUrl(res);
         const ownerName = res.ownerName || state.user.nombre || "Evaluado";
+        const savedCode = res.unlockCode || (state.vipUnlocked ? state.vipCode : "");
         const waSelfLink = `https://wa.me/?text=${encodeURIComponent(`Mi informe verificado de ${res.title} (${res.scoreSummary}): ${permUrl}`)}`;
 
         const fodaPlan = buildPersonalFodaAndPlan(res);
@@ -3738,7 +4344,7 @@
               `).join("")}
             </div>
 
-            <!-- 5. SIGUIENTE PRUEBA RECOMENDADA SEGÚN TUS RESULTADOS -->
+            <!-- 5. SIGUIENTE PRUEBA RECOMENDADA -->
             <div class="rec-tests-box">
               <div style="font-size:11.5px; font-weight:800; color:var(--gold-bright); text-transform:uppercase; letter-spacing:0.07em;">
                 🧭 Recomendación Inteligente según tu Resultado
@@ -3768,11 +4374,12 @@
               </div>
             </div>
 
-            <!-- 6. ENLACE PERMANENTE + TARJETA PNG -->
+            <!-- 6. ENLACE PERMANENTE + CÓDIGO DE RESPALDO + TARJETA PNG -->
             <div class="share-tools-box">
               <h4>🔗 Guarda tu Expediente para Siempre y Comparte tu Tarjeta</h4>
               <p style="font-size:12.5px; color:var(--text-soft);">
                 Tu enlace permanente conserva tu puntaje, FODA personal y plan de mejora intactos incluso si cambias de celular.
+                ${savedCode ? `<br/>Tu código de acceso registrado: <strong style="color:var(--gold-bright); font-family:monospace;">${savedCode}</strong>` : ""}
               </p>
               <div class="share-actions">
                 <button class="btn btn-primary-gold" style="padding:10px 16px; font-size:12.8px;" id="btnCopyPermLink">
@@ -3798,65 +4405,6 @@
         document.getElementById("btnDownloadCard").onclick = () => {
           downloadShareCardPng(res);
         };
-      }
-    }
-
-    /* =========================================================================
-       VALIDACIÓN ESTRICTA DE CÓDIGO ÚNICO POR EXPEDIENTE
-       ========================================================================= */
-    function validateUnlockCode(testId) {
-      const input = document.getElementById("unlockCodeInput");
-      const msg = document.getElementById("unlockCodeMsg");
-      const entered = (input.value || "").trim().toUpperCase();
-      const res = state.results[testId];
-
-      if (!entered || !res) {
-        msg.style.color = "#FDA4AF";
-        msg.textContent = "Ingresa el código único correspondiente a tu expediente.";
-        return;
-      }
-
-      const expectedIndiv = computeUniqueCode(res.expId, "IND");
-      const validVipCandidates = [
-        computeUniqueCode(res.expId, "VIP"),
-        computeUniqueCode(state.userExpId, "VIP"),
-        ...Object.values(state.results).map(r => computeUniqueCode(r.expId, "VIP"))
-      ];
-
-      if (validVipCandidates.includes(entered)) {
-        state.vipUnlocked = true;
-        Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
-        saveState();
-
-        sendToGoogleSheets({
-          testName: res.title + " [PASE MAESTRO VIP]",
-          expId: res.expId,
-          puntaje: res.scoreSummary,
-          codigo: entered,
-          estadoPago: "Desbloqueado (Código Único VIP)"
-        });
-
-        msg.style.color = "#6EE7B7";
-        msg.textContent = "✓ ¡Código Único VIP verificado! Abriendo tu informe, FODA y los 10 tests...";
-        setTimeout(() => renderResultScreen(state.results[testId]), 600);
-      } else if (entered === expectedIndiv) {
-        state.results[testId].unlocked = true;
-        saveState();
-
-        sendToGoogleSheets({
-          testName: res.title,
-          expId: res.expId,
-          puntaje: res.scoreSummary,
-          codigo: entered,
-          estadoPago: "Desbloqueado (Código Único Individual)"
-        });
-
-        msg.style.color = "#6EE7B7";
-        msg.textContent = "✓ ¡Código verificado! Abriendo tu informe completo y FODA personal...";
-        setTimeout(() => renderResultScreen(state.results[testId]), 550);
-      } else {
-        msg.style.color = "#FDA4AF";
-        msg.textContent = `✕ Código inválido para el expediente ${res.expId}. Verifica que no tenga espacios extras.`;
       }
     }
 
@@ -4064,21 +4612,14 @@
       };
     }
 
+
     function openIntegralView() {
       stopQuizTimer();
+      hideSocialToastImmediately();
       showView("viewIntegral");
 
       const completed = Object.keys(state.results).length;
-      const unlockedCount = ALL_TESTS_META.filter(m => state.results[m.id] && isTestUnlocked(m.id)).length;
       const cross = buildCrossDiagnosis();
-
-      const waVipText =
-        `Hola ${CONFIG.advisorName}, deseo activar mi 👑 Pase Maestro VIP (S/ 9.90) para desbloquear los 10 tests, FODA y Diagnóstico Cruzado.\n\n` +
-        `• Nombre: ${state.user.nombre || "Evaluado"}\n` +
-        `• Expediente Base: ${state.userExpId}\n` +
-        `• Progreso actual: ${completed}/10 pruebas realizadas\n\n` +
-        `Envío mi Yape/Plin para recibir mi código VIP único.`;
-      const waVipUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waVipText)}`;
 
       document.getElementById("integralContainer").innerHTML = `
         <div style="margin-bottom:14px;">
@@ -4161,78 +4702,28 @@
           </div>
 
           ${!state.vipUnlocked ? `
-            <div class="step-section step-highlight" style="margin-top:16px;">
-              <strong style="color:var(--gold-bright); font-size:15.5px;">👑 Activa tu Pase Maestro VIP Automático (10 Tests) — S/ 9.90</strong>
-              <p style="font-size:12.5px; color:var(--text-soft); margin-top:4px;">
-                Yapea <strong>S/ 9.90</strong> al <strong>${CONFIG.yapePlinDisplay}</strong> (${CONFIG.advisorName}) y valida aquí al instante:
-              </p>
-              <div class="auto-yape-grid">
-                <div>
-                  <label for="vipYapePayerInput">Primer nombre en tu Yape *</label>
-                  <input class="input-field" id="vipYapePayerInput" type="text" placeholder="Ej: Carlos" value="${(state.user.nombre || '').split(' ')[0]}" />
-                </div>
-                <div>
-                  <label for="vipYapeCode3Input">Código de seguridad (3 dígitos) *</label>
-                  <input class="input-field code3-input" id="vipYapeCode3Input" type="text" inputmode="numeric" maxlength="3" placeholder="000" onkeydown="if(event.key==='Enter') verifyYapeAuto('vip', true)" />
-                </div>
-              </div>
-              <button class="btn btn-emerald btn-block" id="btnVipVerifyYape" onclick="verifyYapeAuto('vip', true)">
-                ⚡ Verificar Yape S/ 9.90 y Activar VIP Ahora
-              </button>
-              <div class="code-msg" id="vipYapeMsg"></div>
-
-              <details class="manual-fallback">
-                <summary>💬 ¿Pagaste con Plin o tienes un código VIP manual?</summary>
-                <div style="margin-top:10px;">
-                  <a class="btn btn-outline btn-block" href="${waVipUrl}" target="_blank" rel="noopener" style="margin-bottom:10px;">💬 Enviar Captura por WhatsApp</a>
-                  <div class="unlock-row">
-                    <input class="input-field" id="vipDirectInput" type="text" placeholder="INGRESA TU CÓDIGO VIP-XXXX-XXXX" />
-                    <button class="btn btn-primary-gold" style="padding:11px 20px;" onclick="activateMasterFromIntegral()">Activar VIP</button>
-                  </div>
-                  <div class="code-msg" id="vipDirectMsg"></div>
-                </div>
-              </details>
+            <div style="margin-top:16px;">
+              ${renderPaymentModuleHtml({
+                prefix: "vip",
+                testId: "vip",
+                expId: state.userExpId,
+                title: "Pase Maestro VIP (10 Tests)",
+                defaultPlan: "vip",
+                isIntegralVip: true
+              })}
             </div>
           ` : ""}
         </div>
       `;
     }
 
-    function activateMasterFromIntegral() {
-      const val = (document.getElementById("vipDirectInput").value || "").trim().toUpperCase();
-      const msg = document.getElementById("vipDirectMsg");
-      const validVipCandidates = [
-        computeUniqueCode(state.userExpId, "VIP"),
-        ...Object.values(state.results).map(r => computeUniqueCode(r.expId, "VIP"))
-      ];
-
-      if (validVipCandidates.includes(val)) {
-        state.vipUnlocked = true;
-        Object.keys(state.results).forEach(k => { state.results[k].unlocked = true; });
-        saveState();
-        sendToGoogleSheets({
-          testName: "ACTIVACIÓN PASE MAESTRO VIP",
-          expId: state.userExpId,
-          puntaje: `${Object.keys(state.results).length}/10 completados`,
-          codigo: val,
-          estadoPago: "Desbloqueado (Código Único VIP)"
-        });
-        msg.style.color = "#6EE7B7";
-        msg.textContent = "✓ ¡Pase Maestro VIP único activado! Actualizando...";
-        setTimeout(() => openIntegralView(), 600);
-      } else {
-        msg.style.color = "#FDA4AF";
-        msg.textContent = `✕ Código VIP inválido para tu expediente (${state.userExpId}).`;
-      }
-    }
-
     /* =========================================================================
-       GENERADOR PRIVADO DE CÓDIGOS PARA ISAAC ESCOBEDO (#admin-isaac / 5 toques)
+       PANEL ADMIN PRIVADO V6 (VALIDACIÓN EN SERVIDOR + HUELLA CON SAMSUNG PASS)
        ========================================================================= */
     let brandTapCount = 0;
     let brandTapTimer = null;
-    let adminAuthenticated = false;
-    let lastAdminGenerated = { indivCode: "", vipCode: "", expId: "", client: "" };
+    let adminSessionPass = "";
+    let lastAdminState = { indivCode: "", vipCode: "", expId: "", client: "" };
 
     function handleBrandTap() {
       brandTapCount++;
@@ -4251,13 +4742,12 @@
     function openAdminModal() {
       hideSocialToastImmediately();
       document.getElementById("adminModal").classList.add("open");
-      if (adminAuthenticated) {
+      if (adminSessionPass) {
         document.getElementById("adminPinGate").style.display = "none";
         document.getElementById("adminGeneratorBody").style.display = "block";
       } else {
         document.getElementById("adminPinGate").style.display = "block";
         document.getElementById("adminGeneratorBody").style.display = "none";
-        document.getElementById("adminPinInput").value = "";
         document.getElementById("adminPinMsg").textContent = "";
       }
     }
@@ -4266,39 +4756,120 @@
       document.getElementById("adminModal").classList.remove("open");
     }
 
-    function unlockAdminPanel() {
-      const pin = (document.getElementById("adminPinInput").value || "").trim();
+    function logoutAdmin() {
+      adminSessionPass = "";
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminPinGate").style.display = "block";
+      document.getElementById("adminGeneratorBody").style.display = "none";
+      showMiniFeedback("🔒 Sesión Admin cerrada");
+    }
+
+    async function submitAdminLogin(e) {
+      e.preventDefault();
+      const pass = (document.getElementById("adminPassInput").value || "").trim();
+      const btn = document.getElementById("btnAdminLogin");
       const msg = document.getElementById("adminPinMsg");
-      if (pin === CONFIG.adminPin) {
-        adminAuthenticated = true;
-        document.getElementById("adminPinGate").style.display = "none";
-        document.getElementById("adminGeneratorBody").style.display = "block";
-        document.getElementById("admExpInput").focus();
-      } else {
-        msg.style.color = "#FDA4AF";
-        msg.textContent = "✕ PIN incorrecto.";
+      if (!pass) return;
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Verificando en servidor...";
+      msg.style.color = "#F5C542";
+      msg.textContent = "Conectando con Apps Script...";
+
+      try {
+        const data = await callApiPost({ action: "adminPing", password: pass });
+        if (data && data.ok && data.admin) {
+          adminSessionPass = pass;
+          document.getElementById("adminPinGate").style.display = "none";
+          document.getElementById("adminGeneratorBody").style.display = "block";
+          msg.textContent = "";
+          document.getElementById("admExpInput").focus();
+        } else {
+          msg.style.color = "#FDA4AF";
+          msg.textContent = "✕ " + ((data && data.error) || "Contraseña incorrecta.");
+        }
+      } catch (err) {
+        msg.style.color = "#FCD34D";
+        msg.textContent = "⚠️ No se pudo validar con el servidor. Verifica tu conexión o que el despliegue v6 esté activo.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔐 Ingresar al Panel Admin";
       }
     }
 
-    function generateAdminCodes() {
+    function onAdminInputChange() {
       const expId = (document.getElementById("admExpInput").value || "").trim().toUpperCase();
       const client = (document.getElementById("admClientName").value || "").trim();
-      const wrap = document.getElementById("admOutputWrap");
-      if (expId.length < 5) {
-        wrap.style.display = "none";
+      const wrap = document.getElementById("admSalesWrap");
+      if (expId !== lastAdminState.expId) {
+        document.getElementById("admIndivResult").style.display = "none";
+        document.getElementById("admVipResult").style.display = "none";
+        document.getElementById("admGenStatus").textContent = "";
+        lastAdminState = { indivCode: "", vipCode: "", expId, client };
+      } else {
+        lastAdminState.client = client;
+      }
+      wrap.style.display = expId.length >= 4 ? "block" : "none";
+    }
+
+    async function requestServerAdminCode(plan) {
+      const exp = (document.getElementById("admExpInput").value || "").trim().toUpperCase();
+      const client = (document.getElementById("admClientName").value || "").trim();
+      const nota = (document.getElementById("admNoteInput").value || "").trim();
+      const status = document.getElementById("admGenStatus");
+      const btn = document.getElementById(plan === "VIP" ? "btnGenVip" : "btnGenIndiv");
+
+      if (!adminSessionPass) { logoutAdmin(); return; }
+      if (exp.length < 4) {
+        status.style.color = "#FDA4AF";
+        status.textContent = "Ingresa primero el ID de Expediente del cliente.";
         return;
       }
-      const indivCode = computeUniqueCode(expId, "IND");
-      const vipCode = computeUniqueCode(expId, "VIP");
-      lastAdminGenerated = { indivCode, vipCode, expId, client };
 
-      document.getElementById("admIndivCode").textContent = indivCode;
-      document.getElementById("admVipCode").textContent = vipCode;
-      wrap.style.display = "block";
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Registrando código en Google Sheets...";
+      status.style.color = "#F5C542";
+      status.textContent = "Generando código único en servidor...";
+
+      try {
+        const data = await callApiPost({
+          action: "adminGenerateCode",
+          password: adminSessionPass,
+          exp,
+          plan,
+          nota: [client, nota].filter(Boolean).join(" | ")
+        });
+
+        if (data && data.ok && data.codigo) {
+          lastAdminState.expId = exp;
+          lastAdminState.client = client;
+          if (plan === "VIP") {
+            lastAdminState.vipCode = data.codigo;
+            document.getElementById("admVipCode").textContent = data.codigo;
+            document.getElementById("admVipResult").style.display = "block";
+          } else {
+            lastAdminState.indivCode = data.codigo;
+            document.getElementById("admIndivCode").textContent = data.codigo;
+            document.getElementById("admIndivResult").style.display = "block";
+          }
+          status.style.color = "#6EE7B7";
+          status.textContent = `✓ Código ${data.codigo} guardado en Codigos_Manuales para ${exp}.`;
+        } else {
+          status.style.color = "#FDA4AF";
+          status.textContent = "✕ " + ((data && data.error) || "No se pudo generar el código.");
+        }
+      } catch (err) {
+        status.style.color = "#FCD34D";
+        status.textContent = "⚠️ Error de red al conectar con Apps Script.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
     }
 
     function copyAdminText(mode) {
-      const { indivCode, vipCode, expId, client } = lastAdminGenerated;
+      const { indivCode, vipCode, expId, client } = lastAdminState;
       const saludo = client ? `¡Hola ${client}!` : "¡Hola!";
       if (mode === "indivCode") {
         copyToClipboard(indivCode, `✓ Código Individual ${indivCode} copiado`);
@@ -4306,45 +4877,73 @@
         copyToClipboard(vipCode, `✓ Código VIP ${vipCode} copiado`);
       } else if (mode === "pitchMsg") {
         const msg =
-          `${saludo} Tu expediente *${expId}* ya fue procesado y sellado. 🧠✨\n\n` +
-          `Incluye tu puntaje real, tu *FODA Personal 2×2*, tu *Plan de Mejora paso a paso*, tu siguiente prueba recomendada, tu *enlace permanente* y tu *tarjeta PNG descargable*.\n\n` +
-          `Elige cómo deseas activar tu *Código Único* ahora:\n\n` +
-          `🔹 *Informe Individual — S/ 4.99*\n` +
-          `Desbloquea el informe completo del test que acabas de rendir.\n\n` +
-          `👑 *Pase Maestro VIP (Más elegido) — S/ 9.90*\n` +
-          `Desbloquea los *10 tests completos* + FODA y Plan de Mejora en todos + tu *Diagnóstico Cruzado Unificado* _(menos de S/ 1 por test)_.\n\n` +
-          `💜 *Yape / Plin:* ${CONFIG.yapePlinDisplay} _(${CONFIG.advisorName})_\n\n` +
+          `${saludo} Tu expediente *${expId}* ya fue procesado y sellado. 🧠✨
+
+` +
+          `Incluye tu puntaje real, tu *FODA Personal 2×2*, tu *Plan de Mejora paso a paso*, tu siguiente prueba recomendada, tu *enlace permanente* y tu *tarjeta PNG descargable*.
+
+` +
+          `Elige cómo deseas activar tu *Código Único* ahora:
+
+` +
+          `🔹 *Informe Individual — S/ 5.99*
+` +
+          `Desbloquea el informe completo del test que acabas de rendir.
+
+` +
+          `👑 *Pase Maestro VIP (Más elegido) — S/ 9.90*
+` +
+          `Desbloquea los *10 tests completos* + FODA y Plan de Mejora en todos + tu *Diagnóstico Cruzado Unificado* _(menos de S/ 1 por test)_.
+
+` +
+          `💜 *Yape / Plin a Yape:* ${CONFIG.yapePlinDisplay} _(${CONFIG.yapeTitular})_
+
+` +
           `Envíame tu captura por aquí y te entrego tu clave única al instante.`;
-        copyToClipboard(msg, "✓ Oferta persuasiva (S/ 4.99 vs S/ 9.90) copiada");
+        copyToClipboard(msg, "✓ Oferta persuasiva (S/ 5.99 vs S/ 9.90) copiada");
       } else if (mode === "followupMsg") {
         const msg =
-          `${saludo} Te aviso que tu expediente *${expId}* (con tu FODA personal y plan de mejora) sigue guardado en el sistema. ⏳\n\n` +
-          `Recuerda que con *S/ 4.99* abres este informe o con *S/ 9.90* activas los 10 tests completos (Yape/Plin: ${CONFIG.yapePlinDisplay}). Cuando gustes me pasas la captura y te envío tu código al toque.`;
+          `${saludo} Te aviso que tu expediente *${expId}* (con tu FODA personal y plan de mejora) sigue guardado en el sistema. ⏳
+
+` +
+          `Recuerda que con *S/ 5.99* abres este informe o con *S/ 9.90* activas los 10 tests completos (Yape / Plin a Yape: ${CONFIG.yapePlinDisplay}). Cuando gustes me pasas la captura y te envío tu código al toque.`;
         copyToClipboard(msg, "✓ Mensaje de seguimiento copiado");
       } else if (mode === "upgradeMsg") {
         const msg =
-          `${saludo} ¿Qué te pareció tu informe y tu FODA personal? 🙌\n\n` +
-          `Si quieres abrir los otros *9 tests completos* (incluyendo tus pruebas recomendadas) + tu *Diagnóstico Cruzado Unificado*, hoy solo completas la diferencia de *S/ 4.91* por Yape/Plin (${CONFIG.yapePlinDisplay}) y te activo tu *Código Maestro VIP* al instante. 👑`;
-        copyToClipboard(msg, "✓ Mensaje Upgrade VIP (+S/ 4.91) copiado");
+          `${saludo} ¿Qué te pareció tu informe y tu FODA personal? 🙌
+
+` +
+          `Si quieres abrir los otros *9 tests completos* (incluyendo tus pruebas recomendadas) + tu *Diagnóstico Cruzado Unificado*, hoy solo completas la diferencia de *S/ 3.91* por Yape / Plin a Yape (${CONFIG.yapePlinDisplay}) y te activo tu *Código Maestro VIP* al instante. 👑`;
+        copyToClipboard(msg, "✓ Mensaje Upgrade VIP (+S/ 3.91) copiado");
       } else if (mode === "indivMsg") {
         const msg =
-          `${saludo} Pago confirmado, muchas gracias. 🙌\n` +
-          `Aquí tienes tu *Código Único de Desbloqueo* para el expediente *${expId}*:\n\n` +
-          `🔑 *${indivCode}*\n\n` +
-          `Pégalo en el *Paso 3* de tu pantalla de resultado para ver tu informe completo, tu FODA personal, tus tips de mejora y guardar tu enlace permanente.`;
+          `${saludo} Pago confirmado, muchas gracias. 🙌
+` +
+          `Aquí tienes tu *Código Único de Desbloqueo* para el expediente *${expId}*:
+
+` +
+          `🔑 *${indivCode}*
+
+` +
+          `Pégalo en la casilla de código de tu pantalla de resultado (o en el botón 🔑 Recuperar) para habilitar tu informe completo, FODA personal, tips de mejora y enlace permanente.`;
         copyToClipboard(msg, "✓ Mensaje de entrega Individual copiado");
       } else if (mode === "vipMsg") {
         const msg =
-          `${saludo} Pago VIP confirmado, bienvenido al acceso total. 👑\n` +
-          `Aquí tienes tu *Código Único Maestro VIP* vinculado a *${expId}* (abre las 10 evaluaciones + FODA + Diagnóstico Cruzado):\n\n` +
-          `🔑 *${vipCode}*\n\n` +
-          `Pégalo en el *Paso 3* de tu resultado o en "Expediente" y guarda tu enlace permanente.`;
+          `${saludo} Pago VIP confirmado, bienvenido al acceso total. 👑
+` +
+          `Aquí tienes tu *Código Único Maestro VIP* vinculado a *${expId}* (abre las 10 evaluaciones + FODA + Diagnóstico Cruzado):
+
+` +
+          `🔑 *${vipCode}*
+
+` +
+          `Pégalo en la casilla de código de tu pantalla (o en 🔑 Recuperar) para habilitar el acceso total a los 10 tests.`;
         copyToClipboard(msg, "✓ Mensaje de entrega VIP copiado");
       }
     }
 
     /* =========================================================================
-       PRUEBA SOCIAL 100% PERÚ (DISCRETA CADA 45–65s, PAUSADA EN QUIZ Y ADMIN)
+       PRUEBA SOCIAL 100% PERÚ (PAUSADA EN QUIZ, CHECKOUT Y MODALES)
        ========================================================================= */
     const SOCIAL_EVENTS = [
       { msg: "Carlos M. (Lima) desbloqueó su Test Oficial de CI y su FODA personal", time: "Hace 2 minutos" },
@@ -4368,11 +4967,10 @@
     function scheduleNextSocialToast() {
       const delay = 45000 + Math.floor(Math.random() * 20000);
       setTimeout(() => {
-        const isQuizVisible = document.getElementById("viewQuiz").classList.contains("active");
+        const isHomeVisible = document.getElementById("viewHome").classList.contains("active");
         const isLaborVisible = document.getElementById("laborOverlay").classList.contains("active");
-        const isAdminOpen = document.getElementById("adminModal").classList.contains("open");
-        const isUserModalOpen = document.getElementById("userModal").classList.contains("open");
-        if (!isQuizVisible && !isLaborVisible && !isAdminOpen && !isUserModalOpen) {
+        const anyModalOpen = document.querySelector(".modal-backdrop.open") !== null;
+        if (isHomeVisible && !isLaborVisible && !anyModalOpen) {
           showRandomSocialToast();
         }
         scheduleNextSocialToast();
@@ -4408,9 +5006,9 @@
       }
 
       setTimeout(() => {
-        if (document.getElementById("viewHome").classList.contains("active") && !document.getElementById("adminModal").classList.contains("open")) {
-          showRandomSocialToast();
-        }
+        const isHome = document.getElementById("viewHome").classList.contains("active");
+        const anyModal = document.querySelector(".modal-backdrop.open") !== null;
+        if (isHome && !anyModal) showRandomSocialToast();
         scheduleNextSocialToast();
       }, 14000);
     });
