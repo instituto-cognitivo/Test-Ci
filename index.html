@@ -1,13 +1,13 @@
-<!-- Build definitivo GitHub Pages v6.3 Blindado — Yape & Plin Automático con Monto Flexible + Instrucciones Paso a Paso + Panel Admin con Huella -->
+<!-- Build definitivo GitHub Pages v6.5 Blindado + Matriz Psicométrica + Gráficos Radar/Gauss + Tracking Etapas & Tiempo -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06080F" />
-  <meta name="description" content="Descubre tu CI Real y tu Perfil Psicológico de Poder en 10 evaluaciones oficiales gratuitas. Recibe tu puntaje, FODA personal 2x2 y plan de mejora paso a paso." />
+  <meta name="description" content="Descubre tu CI Real y tu Perfil Psicológico de Poder en 10 evaluaciones oficiales gratuitas. Recibe tu puntaje, Índice de Consistencia, Matriz Psicométrica 2x2, Perfil Bajo Presión y Protocolo de 14 Días." />
   <meta property="og:title" content="Instituto Cognitivo & Perfil de Poder — 10 Evaluaciones Oficiales" />
-  <meta property="og:description" content="Mide tu CI bajo presión (40 preguntas) y 9 perfiles psicológicos estratégicos. Inicia gratis sin registro y obtén tu FODA personal." />
+  <meta property="og:description" content="Mide tu CI bajo presión (40 preguntas) y 9 perfiles psicológicos estratégicos. Inicia gratis sin registro y obtén tu Matriz Psicométrica y Protocolo de 14 Días." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_PE" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -1146,7 +1146,94 @@
       border-radius: 999px;
     }
 
-    /* FODA PERSONAL 2x2 MATRIX */
+    /* CONSISTENCY PILL & VISUAL CHARTS (RADAR + GAUSSIAN BELL CURVE) */
+    .consistency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #BAE6FD;
+      font-size: 11.8px;
+      font-weight: 600;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0 22px;
+    }
+    .chart-box {
+      background: rgba(6, 10, 20, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      border-radius: 16px;
+      padding: 15px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chart-box-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .chart-box-head span {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+    .chart-box-head small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .chart-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    /* DUAL MODE: EN CALMA VS BAJO PRESION */
+    .dual-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .dual-card {
+      border-radius: 15px;
+      padding: 15px 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .dual-card.calm-mode {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.10), rgba(15, 23, 42, 0.88));
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    .dual-card.stress-mode {
+      background: linear-gradient(155deg, rgba(225, 29, 72, 0.10), rgba(15, 23, 42, 0.88));
+      border-color: rgba(225, 29, 72, 0.38);
+    }
+    .dual-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 7px;
+    }
+    .dual-card.calm-mode h4 { color: #6EE7B7; }
+    .dual-card.stress-mode h4 { color: #FDA4AF; }
+    .dual-card p { font-size: 13px; color: var(--text-soft); line-height: 1.48; }
+
+    /* PSYCHOMETRIC & BEHAVIORAL 2x2 MATRIX */
     .report-section-title {
       font-size: 17px;
       color: var(--gold-bright);
@@ -1155,57 +1242,57 @@
       align-items: center;
       gap: 8px;
     }
-    .foda-grid {
+    .matrix-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 22px;
     }
-    .foda-card {
+    .matrix-card {
       border-radius: 15px;
       padding: 15px 16px;
       border: 1px solid rgba(255,255,255,0.1);
     }
-    .foda-card.f-fort { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35); }
-    .foda-card.f-opor { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35); }
-    .foda-card.f-debi { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.35); }
-    .foda-card.f-amen { background: rgba(225, 29, 72, 0.08); border-color: rgba(225, 29, 72, 0.35); }
-    .foda-card h4 {
+    .matrix-card.m-adv { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35); }
+    .matrix-card.m-env { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35); }
+    .matrix-card.m-blind { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.35); }
+    .matrix-card.m-trig { background: rgba(225, 29, 72, 0.08); border-color: rgba(225, 29, 72, 0.35); }
+    .matrix-card h4 {
       font-family: 'Inter', sans-serif;
-      font-size: 12.5px;
+      font-size: 12.2px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       margin-bottom: 9px;
     }
-    .foda-card.f-fort h4 { color: #6EE7B7; }
-    .foda-card.f-opor h4 { color: #7DD3FC; }
-    .foda-card.f-debi h4 { color: #FCD34D; }
-    .foda-card.f-amen h4 { color: #FDA4AF; }
-    .foda-list {
+    .matrix-card.m-adv h4 { color: #6EE7B7; }
+    .matrix-card.m-env h4 { color: #7DD3FC; }
+    .matrix-card.m-blind h4 { color: #FCD34D; }
+    .matrix-card.m-trig h4 { color: #FDA4AF; }
+    .matrix-list {
       list-style: none;
       display: grid;
       gap: 7px;
       font-size: 13px;
       color: var(--text-soft);
     }
-    .foda-list li { padding-left: 14px; position: relative; line-height: 1.45; }
-    .foda-list li::before { content: "•"; position: absolute; left: 0; font-weight: 900; }
+    .matrix-list li { padding-left: 14px; position: relative; line-height: 1.45; }
+    .matrix-list li::before { content: "•"; position: absolute; left: 0; font-weight: 900; }
 
-    /* ACTIONABLE IMPROVEMENT TIPS */
-    .tips-grid {
+    /* 14-DAY CALIBRATION PROTOCOL */
+    .protocol-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
-    .tip-card {
+    .protocol-card {
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(212, 175, 55, 0.22);
       border-radius: 14px;
       padding: 15px;
     }
-    .tip-badge {
+    .protocol-badge {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 800;
@@ -1217,13 +1304,13 @@
       border-radius: 6px;
       margin-bottom: 7px;
     }
-    .tip-card h4 {
+    .protocol-card h4 {
       font-family: 'Inter', sans-serif;
       font-size: 14px;
       color: #fff;
       margin-bottom: 5px;
     }
-    .tip-card p { font-size: 13px; color: var(--text-soft); line-height: 1.48; }
+    .protocol-card p { font-size: 13px; color: var(--text-soft); line-height: 1.48; }
 
     /* SMART RECOMMENDED NEXT TESTS */
     .rec-tests-box {
@@ -1435,7 +1522,7 @@
     @media (max-width: 760px) {
       .container { padding: 14px 12px 76px; }
       .hero-compact { padding: 18px 16px; }
-      .foda-grid { grid-template-columns: 1fr; }
+      .matrix-grid, .charts-grid, .dual-mode-grid { grid-template-columns: 1fr; }
       .score-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .social-toast { left: 10px; right: 10px; bottom: 10px; max-width: none; }
       .brand-text span { display: none; }
@@ -1693,12 +1780,12 @@
             </div>
             <h1>Descubre tu <span>CI Real</span> y tu Perfil Psicológico de Poder</h1>
             <p class="hero-sub">
-              Desde razonamiento lógico bajo presión (<strong>40 preguntas</strong>) hasta liderazgo, estrategia fría, sesgos cognitivos y sombra. <strong>Empieza gratis en 1 toque</strong> y recibe al final tu puntaje, <strong>FODA personal</strong> y plan de mejora.
+              Desde razonamiento lógico bajo presión (<strong>40 preguntas</strong>) hasta liderazgo, estrategia fría, sesgos cognitivos y sombra. <strong>Empieza gratis en 1 toque</strong> y recibe al final tu puntaje, <strong>Matriz Psicométrica</strong> y <strong>Protocolo de 14 Días</strong>.
             </p>
             <div class="hero-chips">
               <span class="metric-chip">🔓 <strong>100% Gratis</strong> realizarlas</span>
               <span class="metric-chip">⚡ <strong>Sin muro de datos</strong> al inicio</span>
-              <span class="metric-chip">📊 Incluye <strong>FODA + Tips</strong></span>
+              <span class="metric-chip">📊 Incluye <strong>Matriz + Protocolo</strong></span>
             </div>
             <div class="hero-actions">
               <button class="btn btn-primary-gold" onclick="startTest('ci')">
@@ -1814,7 +1901,7 @@
   </main>
 
   <footer class="footer">
-    <p><strong>Instituto Cognitivo & Perfil de Poder</strong> • Evaluación Psicométrica, FODA Personal y Perfil Conductual</p>
+    <p><strong>Instituto Cognitivo & Perfil de Poder</strong> • Evaluación Psicométrica, Matriz Conductual Bajo Presión y Protocolo de Calibración</p>
     <p style="margin-top:5px;">Validación automática Yape/Plin 24/7 y soporte personalizado con <strong>Isaac Escobedo</strong> vía WhatsApp Oficial.</p>
   </footer>
 
@@ -1974,8 +2061,8 @@
       <p style="font-size:13px; color:var(--text-muted);" id="laborSubtitle">No cierres esta ventana...</p>
       <div class="labor-steps">
         <div class="labor-step" id="lStep1">⏳ Verificando consistencia de tus respuestas...</div>
-        <div class="labor-step" id="lStep2">⏳ Calculando dimensiones, percentiles y FODA personal...</div>
-        <div class="labor-step" id="lStep3">⏳ Diseñando plan de mejora y siguiente prueba recomendada...</div>
+        <div class="labor-step" id="lStep2">⏳ Calculando índice de consistencia y matriz conductual...</div>
+        <div class="labor-step" id="lStep3">⏳ Estructurando protocolo de 14 días y prueba complementaria...</div>
         <div class="labor-step" id="lStep4">⏳ Sellando Expediente Confidencial...</div>
       </div>
     </div>
@@ -2227,7 +2314,7 @@
     }
 
     /* =========================================================================
-       MOTOR FODA PERSONAL + PLAN DE MEJORA COMPLETO + RECOMENDACIÓN INTELIGENTE
+       MOTOR DE MATRIZ PSICOMÉTRICA, CONSISTENCIA, GRÁFICOS SVG Y PROTOCOLO 14 DÍAS
        ========================================================================= */
     function getExtremeDims(dims) {
       if (!dims || !dims.length) return { best: { label: "Tu área principal", val: 0 }, weak: { label: "Tu área secundaria", val: 0 } };
@@ -2239,14 +2326,179 @@
       return { best, weak };
     }
 
-    function buildPersonalFodaAndPlan(res) {
+    function computePsychometricConsistency(res) {
+      const vals = (res.dims || []).map(d => Number(d.val) || 0);
+      if (!vals.length) return { score: 88, label: "Alta" };
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const variance = vals.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / vals.length;
+      const stdDev = Math.sqrt(variance);
+      // Coherencia interna basada en dispersión inter-dimensional y ritmo de resolución
+      let raw = 96 - Math.round(stdDev * 0.42);
+      if (res.testId === "ci" && res.usedSec && res.usedSec < 150) raw -= 12;
+      if (res.autoTimeout) raw -= 4;
+      const score = Math.max(74, Math.min(97, raw));
+      const label = score >= 85 ? "Alta (Patrón Coherente)" : "Moderada (Perfil Contrastado)";
+      return { score, label };
+    }
+
+    function buildRadarSvg(dims, centerLabel) {
+      const count = dims.length;
+      const cx = 170, cy = 128, maxR = 76;
+      const rings = [0.25, 0.5, 0.75, 1.0];
+
+      // Angles starting at top (-PI/2) clockwise
+      const angles = dims.map((_, i) => (-Math.PI / 2) + (i * 2 * Math.PI / count));
+
+      const ringPolys = rings.map(r => {
+        const pts = angles.map(a => `${(cx + Math.cos(a) * maxR * r).toFixed(1)},${(cy + Math.sin(a) * maxR * r).toFixed(1)}`).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1" />`;
+      }).join("");
+
+      const axesLines = angles.map(a => {
+        const x2 = (cx + Math.cos(a) * maxR).toFixed(1);
+        const y2 = (cy + Math.sin(a) * maxR).toFixed(1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(212,175,55,0.24)" stroke-width="1" />`;
+      }).join("");
+
+      const dataPoints = dims.map((d, i) => {
+        const ratio = Math.max(0.10, Math.min(1, (Number(d.val) || 0) / 100));
+        const x = (cx + Math.cos(angles[i]) * maxR * ratio).toFixed(1);
+        const y = (cy + Math.sin(angles[i]) * maxR * ratio).toFixed(1);
+        return { x, y, val: d.val, label: d.label, angle: angles[i] };
+      });
+
+      const polyStr = dataPoints.map(p => `${p.x},${p.y}`).join(" ");
+      const dotsSvg = dataPoints.map(p =>
+        `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#F5C542" stroke="#06080F" stroke-width="1.5" />`
+      ).join("");
+
+      const labelsSvg = dataPoints.map((p, i) => {
+        const lx = cx + Math.cos(p.angle) * (maxR + 22);
+        const ly = cy + Math.sin(p.angle) * (maxR + 20);
+        const cosA = Math.cos(p.angle);
+        const anchor = Math.abs(cosA) < 0.2 ? "middle" : (cosA > 0 ? "start" : "end");
+        const shortName = p.label.length > 20 ? p.label.split(" ").slice(0, 2).join(" ") : p.label;
+        const dyOffset = Math.sin(p.angle) < -0.5 ? -2 : (Math.sin(p.angle) > 0.5 ? 10 : 4);
+        return `
+          <text x="${lx.toFixed(1)}" y="${(ly + dyOffset).toFixed(1)}" text-anchor="${anchor}" fill="#CBD5E1" font-size="10.2" font-weight="600" font-family="Inter, sans-serif">
+            ${shortName}
+          </text>
+          <text x="${lx.toFixed(1)}" y="${(ly + dyOffset + 12).toFixed(1)}" text-anchor="${anchor}" fill="#F5C542" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">
+            ${p.val}%
+          </text>
+        `;
+      }).join("");
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 340 262" role="img" aria-label="Gráfico Radar Psicométrico">
+          <defs>
+            <linearGradient id="radarFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5C542" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0.34" />
+            </linearGradient>
+          </defs>
+          ${ringPolys}
+          ${axesLines}
+          <polygon points="${polyStr}" fill="url(#radarFillGrad)" stroke="#F5C542" stroke-width="2.2" />
+          ${dotsSvg}
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Cinzel, serif">${centerLabel}</text>
+          ${labelsSvg}
+        </svg>
+      `;
+    }
+
+    function buildBellCurveSvg(res) {
+      const isCi = res.testId === "ci";
+      // Z-score position between -2.6 and +2.6
+      let z = 0;
+      let badgeText = "";
+      let subAxisLeft = "Bajo", subAxisMid = "Media (50%)", subAxisRight = "Élite";
+
+      if (isCi) {
+        z = Math.max(-2.4, Math.min(2.6, (res.iqScore - 100) / 15));
+        badgeText = `CI ${res.iqScore}`;
+        subAxisLeft = "70";
+        subAxisMid = "100 (Media)";
+        subAxisRight = "145+";
+      } else {
+        z = Math.max(-2.3, Math.min(2.5, ((res.pct - 50) / 22)));
+        badgeText = `${res.pct}%`;
+        subAxisLeft = "0%";
+        subAxisMid = "50% (Media)";
+        subAxisRight = "100%";
+      }
+
+      const W = 340, H = 235;
+      const padL = 24, padR = 24, baseY = 178, peakH = 112;
+      const plotW = W - padL - padR;
+      const zMin = -3, zMax = 3;
+
+      const zToX = (zv) => padL + ((zv - zMin) / (zMax - zMin)) * plotW;
+      const zToY = (zv) => baseY - Math.exp(-0.5 * zv * zv) * peakH;
+
+      let fullPath = `M ${zToX(zMin).toFixed(1)} ${baseY}`;
+      let shadedPath = `M ${zToX(zMin).toFixed(1)} ${baseY}`;
+      const steps = 60;
+      for (let i = 0; i <= steps; i++) {
+        const zv = zMin + (i / steps) * (zMax - zMin);
+        const px = zToX(zv).toFixed(1);
+        const py = zToY(zv).toFixed(1);
+        fullPath += ` L ${px} ${py}`;
+        if (zv <= z) {
+          shadedPath += ` L ${px} ${py}`;
+        }
+      }
+      fullPath += ` L ${zToX(zMax).toFixed(1)} ${baseY} Z`;
+      const userX = zToX(z);
+      const userY = zToY(z);
+      shadedPath += ` L ${userX.toFixed(1)} ${baseY} Z`;
+
+      const midX = zToX(0);
+      const pillX = Math.max(54, Math.min(W - 54, userX));
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de Distribución Poblacional">
+          <defs>
+            <linearGradient id="bellShadeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#F5C542" stop-opacity="0.48" />
+            </linearGradient>
+          </defs>
+          <!-- Baseline -->
+          <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+          <!-- Mean dashed line -->
+          <line x1="${midX.toFixed(1)}" y1="${(baseY - peakH).toFixed(1)}" x2="${midX.toFixed(1)}" y2="${baseY}" stroke="rgba(255,255,255,0.22)" stroke-dasharray="3,3" stroke-width="1" />
+          <!-- Shaded percentile area -->
+          <path d="${shadedPath}" fill="url(#bellShadeGrad)" />
+          <!-- Bell curve stroke -->
+          <path d="${fullPath}" fill="none" stroke="#CBD5E1" stroke-width="2" />
+          <!-- User vertical marker -->
+          <line x1="${userX.toFixed(1)}" y1="42" x2="${userX.toFixed(1)}" y2="${baseY}" stroke="#F5C542" stroke-width="2" stroke-dasharray="4,2" />
+          <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="5.5" fill="#F5C542" stroke="#06080F" stroke-width="2" />
+          <!-- Callout Pill -->
+          <rect x="${(pillX - 44).toFixed(1)}" y="14" width="88" height="24" rx="12" fill="#F5C542" />
+          <text x="${pillX.toFixed(1)}" y="30" text-anchor="middle" fill="#06080F" font-size="11" font-weight="900" font-family="Inter, sans-serif">
+            TÚ • ${badgeText}
+          </text>
+          <!-- X-axis labels -->
+          <text x="${padL}" y="198" text-anchor="start" fill="#94A3B8" font-size="10" font-family="Inter, sans-serif">${subAxisLeft}</text>
+          <text x="${midX.toFixed(1)}" y="198" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="Inter, sans-serif">${subAxisMid}</text>
+          <text x="${W - padR}" y="198" text-anchor="end" fill="#6EE7B7" font-size="10" font-weight="700" font-family="Inter, sans-serif">${subAxisRight}</text>
+          <text x="${W / 2}" y="220" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">
+            Área sombreada: población superada en esta escala
+          </text>
+        </svg>
+      `;
+    }
+
+    function buildPsychometricMatrixAndProtocol(res) {
       const isCi = res.testId === "ci";
       const { best, weak } = getExtremeDims(res.dims);
       const level = isCi
         ? (res.iqScore >= 120 ? "high" : res.iqScore >= 100 ? "mid" : "low")
         : (res.pct >= 72 ? "high" : res.pct >= 45 ? "mid" : "low");
 
-      const DIM_TIPS = {
+      const DIM_PROTOCOLS = {
         "Razonamiento Numérico": "Practica 5 minutos diarios de estimación rápida y proporciones sin calculadora (porcentajes compuestos y secuencias) para acelerar tu cálculo bajo presión.",
         "Deducción Lógica": "Antes de responder un dilema complejo, escribe las premisas en 2 líneas y descarta primero las opciones que asumen información no explícita.",
         "Agudeza Verbal": "Entrena analogías y precisión conceptual leyendo textos técnicos y resumiendo cada argumento en una sola oración sin adjetivos vagos.",
@@ -2283,180 +2535,193 @@
       const BANK = {
         ci: {
           high: {
-            fortalezas: [
+            calmMode: "En condiciones estables procesas modelos complejos con velocidad superior, conectando variables abstractas sin esfuerzo aparente y anticipando consecuencias de segundo orden.",
+            stressMode: "Bajo reloj o escrutinio intenso mantienes frialdad analítica, pero corres el riesgo de acelerar demasiado en enunciados trampa o impacientarte con ritmos lentos.",
+            ventaja: [
               `Destacaste especialmente en ${best.label} (${best.val}%), reflejando velocidad analítica superior.`,
               "Capacidad probada para detectar patrones ocultos y mantener precisión bajo presión de tiempo.",
               "Alta facilidad para abstraer sistemas complejos y conectar variables que otros pasan por alto."
             ],
-            oportunidades: [
+            entornos: [
               "Roles o negocios de alta palanca cognitiva: estrategia, negociación compleja, finanzas o arquitectura de sistemas.",
               "Acelerar aprendizajes técnicos difíciles en la mitad del tiempo promedio para diferenciarte rápido.",
               "Monetizar tu capacidad de diagnóstico resolviendo problemas donde otros se paralizan."
             ],
-            debilidades: [
+            puntosCiegos: [
               `Tu área de menor rendimiento relativo fue ${weak.label} (${weak.val}%), donde aún tienes margen de salto.`,
               "Riesgo de sobreanalizar decisiones simples o impacientarte con personas de ritmo más lento.",
               "Confiar demasiado en tu intuición rápida en preguntas con trampa lógica."
             ],
-            amenazas: [
+            detonantes: [
               "Caer en el sesgo del 'punto ciego inteligente': creer que por razonar rápido no puedes autoengañarte.",
               "Subutilizar tu potencial en rutinas cómodas que no exigen tu techo intelectual.",
               "Aislarte en equipos si comunicas tus conclusiones sin explicar los pasos intermedios."
             ],
-            tips: [
-              { tag: "Acción 24h", title: "Audita tus decisiones rápidas", text: "Durante 3 días, pausa 10 segundos antes de cerrar cualquier cálculo o acuerdo importante para verificar que no haya una trampa obvia." },
-              { tag: "Tu Área Prioritaria", title: `Potencia ${weak.label}`, text: DIM_TIPS[weak.label] || "Dedica 15 minutos semanales a ejercicios cronometrados enfocados específicamente en tu dimensión más baja." },
-              { tag: "Hábito Semanal", title: "Convierte mente en ejecución", text: "Cada domingo elige 1 problema de alto impacto real (ingresos o carrera) y diseña una solución medible en 48 horas; evita la parálisis por análisis." },
-              { tag: "Regla de Oro", title: "Combina CI con inteligencia política", text: "La inteligencia analítica sin influencia social se estanca; entrena cómo presentar tus ideas para que otros las adopten sin sentirse amenazados." }
+            protocolo: [
+              { tag: "Días 1–3 • Intervención 24h", title: "Audita tus decisiones rápidas", text: "Durante 72 horas, pausa 10 segundos antes de cerrar cualquier cálculo o acuerdo importante para verificar que no haya una trampa obvia." },
+              { tag: "Días 4–7 • Calibración de Brecha", title: `Entrena ${weak.label}`, text: DIM_PROTOCOLS[weak.label] || "Dedica 15 minutos diarios a ejercicios cronometrados enfocados en tu dimensión más baja." },
+              { tag: "Días 8–11 • Ejecución Táctica", title: "Convierte mente en ejecución", text: "Elige 1 problema de alto impacto real (ingresos o carrera) y diseña una solución medible en 48 horas; evita la parálisis por análisis." },
+              { tag: "Días 12–14 • Blindaje Final", title: "Combina CI con lectura política", text: "La inteligencia analítica sin influencia social se estanca; entrena cómo presentar tus ideas para que otros las adopten sin sentirse amenazados." }
             ]
           },
           mid: {
-            fortalezas: [
+            calmMode: "En entornos predecibles aplicas sentido común sólido, orden práctico y buena capacidad para seguir reglas estructuradas sin cometer errores básicos.",
+            stressMode: "Cuando aumenta la presión temporal o la ambigüedad, tiendes a re-verificar en exceso o elegir la primera respuesta plausible sin validar la premisa inversa.",
+            ventaja: [
               `Tu punto cognitivo más sólido fue ${best.label} (${best.val}%), base excelente para seguir escalando.`,
               "Razonamiento práctico funcional con estabilidad para sostener evaluaciones extensas.",
               "Equilibrio sano entre lógica cotidiana y sentido común operativo."
             ],
-            oportunidades: [
+            entornos: [
               "Subir 12 a 18 puntos de rendimiento efectivo entrenando velocidad deductiva y trampas intuitivas.",
               "Destacar sobre el promedio combinando método escrito + disciplina de ejecución constante.",
               "Aprovechar herramientas visuales y listas de verificación para decisiones de alto riesgo."
             ],
-            debilidades: [
+            puntosCiegos: [
               `Tu principal fuga de puntaje ocurrió en ${weak.label} (${weak.val}%).`,
               "Cierta vulnerabilidad frente al reloj o fatiga mental en la segunda mitad de problemas largos.",
               "Tendencia a elegir la primera respuesta plausible sin validar la premisa inversa."
             ],
-            amenazas: [
+            detonantes: [
               "Tomar decisiones financieras o laborales bajo prisa inducida por terceros.",
               "Estancarte en zonas de confort sin someter tu mente a desafíos progresivos.",
               "Competir en entornos técnicos sin apoyarte en métodos estructurados de análisis."
             ],
-            tips: [
-              { tag: "Acción 24h", title: "Técnica del descarte inverso", text: "En problemas complejos, identifica primero las 2 opciones imposibles antes de calcular la correcta; reduce errores impulsivos en un 40%." },
-              { tag: "Tu Área Prioritaria", title: `Refuerza ${weak.label}`, text: DIM_TIPS[weak.label] || "Entrena 3 veces por semana ejercicios breves de tu dimensión más baja con temporizador." },
-              { tag: "Hábito Semanal", title: "Gimnasio cognitivo de 15 min", text: "Sustituye 15 minutos de redes sociales al día por ajedrez táctico, lógica deductiva o lectura analítica activa." },
-              { tag: "Regla de Oro", title: "Nunca decidas con fatiga", text: "Tus mejores decisiones ocurren en bloques frescos; evita negociar o resolver problemas complejos tras jornadas agotadoras." }
+            protocolo: [
+              { tag: "Días 1–3 • Intervención 24h", title: "Técnica del descarte inverso", text: "En problemas complejos, identifica primero las 2 opciones imposibles antes de calcular la correcta; reduce errores impulsivos en un 40%." },
+              { tag: "Días 4–7 • Calibración de Brecha", title: `Refuerza ${weak.label}`, text: DIM_PROTOCOLS[weak.label] || "Entrena 3 veces por semana ejercicios breves de tu dimensión más baja con temporizador." },
+              { tag: "Días 8–11 • Gimnasio Mental", title: "Bloque cognitivo de 15 min", text: "Sustituye 15 minutos de redes sociales al día por ajedrez táctico, lógica deductiva o lectura analítica activa." },
+              { tag: "Días 12–14 • Regla Operativa", title: "Nunca decidas con fatiga", text: "Tus mejores decisiones ocurren en bloques frescos; evita negociar o resolver problemas complejos tras jornadas agotadoras." }
             ]
           },
           low: {
-            fortalezas: [
+            calmMode: "Sin reloj encima puedes analizar situaciones cotidianas con criterio práctico y resolver problemas paso a paso cuando tienes referencias claras.",
+            stressMode: "Ante presión de tiempo o enunciados con múltiples condiciones simultáneas se satura la memoria de trabajo y aparecen respuestas apresuradas.",
+            ventaja: [
               `Completaste los 40 reactivos y mostraste tu mejor desempeño en ${best.label} (${best.val}%).`,
               "Tienes el diagnóstico exacto de qué áreas se vieron afectadas por el tiempo o la falta de entrenamiento formal.",
               "Enorme margen de mejora rápida: los mayores saltos de puntaje ocurren al corregir método y ritmo."
             ],
-            oportunidades: [
+            entornos: [
               "Entrenar patrones lógicos clásicos y volver a medirte en 30 días para ver un salto visible.",
               "Usar marcos paso a paso (papel y lápiz) para resolver problemas complejos sin saturar tu memoria de trabajo.",
               "Desarrollar fortalezas complementarias de alto retorno como influencia social y disciplina."
             ],
-            debilidades: [
+            puntosCiegos: [
               `Mayor dificultad detectada en ${weak.label} (${weak.val}%) bajo presión de cronómetro.`,
               "Bloqueo o respuestas apresuradas cuando el enunciado combina varias condiciones a la vez.",
               "Falta de costumbre en pruebas cronometradas de abstracción pura."
             ],
-            amenazas: [
+            detonantes: [
               "Creer que un resultado puntual bajo presión define tu techo real de capacidad.",
               "Aceptar tratos o promesas complejas sin descomponer los números con calma.",
               "Postergar el entrenamiento mental por frustración inicial."
             ],
-            tips: [
-              { tag: "Acción 24h", title: "Divide cada problema en 2 pasos", text: "Nunca intentes resolver todo en la cabeza; escribe los datos clave en una línea y la pregunta exacta en otra." },
-              { tag: "Tu Área Prioritaria", title: `Entrena ${weak.label}`, text: DIM_TIPS[weak.label] || "Comienza con ejercicios sencillos de esta área sin reloj y aumenta la velocidad gradualmente." },
-              { tag: "Hábito Semanal", title: "Rutina de enfoque sin distracciones", text: "Practica 20 minutos diarios de lectura o cálculo con el celular en otra habitación para entrenar concentración profunda." },
-              { tag: "Regla de Oro", title: "La claridad vence a la prisa", text: "En la vida real rara vez hay un reloj de 25 minutos; pide tiempo para revisar números antes de firmar o comprometerte." }
+            protocolo: [
+              { tag: "Días 1–3 • Intervención 24h", title: "Divide cada problema en 2 pasos", text: "Nunca intentes resolver todo en la cabeza; escribe los datos clave en una línea y la pregunta exacta en otra." },
+              { tag: "Días 4–7 • Calibración de Brecha", title: `Entrena ${weak.label}`, text: DIM_PROTOCOLS[weak.label] || "Comienza con ejercicios sencillos de esta área sin reloj y aumenta la velocidad gradualmente." },
+              { tag: "Días 8–11 • Enfoque Profundo", title: "Bloque de 20 min sin móvil", text: "Practica 20 minutos diarios de lectura o cálculo con el celular en otra habitación para entrenar concentración sostenida." },
+              { tag: "Días 12–14 • Regla Operativa", title: "La claridad vence a la prisa", text: "En la vida real rara vez hay un reloj de 25 minutos; pide tiempo para revisar números antes de firmar o comprometerte." }
             ]
           }
         },
         defaultPsych: {
           high: {
-            fortalezas: [
+            calmMode: "En equilibrio operas con alta seguridad interna, claridad de criterio y una presencia que ordena el entorno sin necesidad de esfuerzo visible.",
+            stressMode: "Bajo conflicto o provocación endureces tu postura y priorizas control y eficacia, con riesgo de mostrarte excesivamente frío o inflexible.",
+            ventaja: [
               `Dominio sobresaliente en ${best.label} (${best.val}%), ubicándote claramente por encima de la media.`,
               res.strengths,
               "Alta coherencia conductual bajo escenarios de presión o incertidumbre."
             ],
-            oportunidades: [
+            entornos: [
               "Capitalizar este rasgo en negociaciones, liderazgo de equipos o posicionamiento profesional de alto nivel.",
               "Combinar tu ventaja dominante con habilidades complementarias para construir un perfil difícil de igualar.",
               "Usar tu temple como ventaja competitiva en momentos donde otros reaccionan emocionalmente."
             ],
-            debilidades: [
+            puntosCiegos: [
               `Tu dimensión con mayor espacio de calibración es ${weak.label} (${weak.val}%).`,
               res.blindspot,
               "Riesgo de aplicar la misma intensidad en contextos donde convendría un enfoque más flexible."
             ],
-            amenazas: [
+            detonantes: [
               "Desgaste en alianzas valiosas si tu firmeza o frialdad se percibe como falta de empatía táctica.",
               "Exceso de confianza que te impida notar puntos ciegos emergentes.",
               "Entornos mediocres que intenten frenar o sabotear tu ritmo de exigencia."
             ],
-            tips: [
-              { tag: "Acción 24h", title: "Calibra tu intensidad según el tablero", text: "Identifica 1 situación esta semana donde ganar la relación a largo plazo valga más que imponer tu punto hoy." },
-              { tag: "Tu Área Prioritaria", title: `Eleva ${weak.label}`, text: DIM_TIPS[weak.label] || "Refuerza esta dimensión con un micro-hábito medible cada semana." },
-              { tag: "Hábito Semanal", title: "Revisión táctica de 10 minutos", text: "Cada viernes revisa qué decisión clave tomaste esta semana, qué salió bien y dónde pudiste actuar con mayor precisión." },
-              { tag: "Regla de Oro", title: "Equilibra poder con lucidez", text: "Cruza este resultado con una evaluación de pensamiento crítico o sombra para blindar tus decisiones al 100%." }
+            protocolo: [
+              { tag: "Días 1–3 • Intervención 24h", title: "Calibra tu intensidad según el tablero", text: "Identifica 1 situación esta semana donde ganar la relación a largo plazo valga más que imponer tu punto hoy." },
+              { tag: "Días 4–7 • Calibración de Brecha", title: `Eleva ${weak.label}`, text: DIM_PROTOCOLS[weak.label] || "Refuerza esta dimensión con un micro-hábito medible cada semana." },
+              { tag: "Días 8–11 • Auditoría Táctica", title: "Revisión semanal de 10 minutos", text: "Cada viernes revisa qué decisión clave tomaste, qué funcionó y dónde pudiste actuar con mayor precisión." },
+              { tag: "Días 12–14 • Regla Operativa", title: "Equilibra poder con lucidez", text: "Cruza este resultado con una evaluación de sesgos cognitivos o sombra para blindar tus decisiones al 100%." }
             ]
           },
           mid: {
-            fortalezas: [
+            calmMode: "En situaciones cotidianas proyectas equilibrio, criterio funcional y capacidad para dialogar sin perder tu centro.",
+            stressMode: "Cuando sube la tensión emocional o la insistencia ajena, oscilas entre sostener tu postura y ceder terreno para evitar desgaste.",
+            ventaja: [
               `Buen punto de apoyo en ${best.label} (${best.val}%), mostrando criterio funcional sólido.`,
               res.strengths,
               "Flexibilidad para adaptarte sin caer en rigidez extrema."
             ],
-            oportunidades: [
+            entornos: [
               "Con pequeños ajustes de firmeza y método puedes cruzar al cuartil superior en menos de 30 días.",
               "Diferenciarte rápidamente de un entorno donde la mayoría opera por impulso o miedo.",
               "Transformar tu equilibrio actual en liderazgo sereno y confiable."
             ],
-            debilidades: [
+            puntosCiegos: [
               `Brecha principal detectada en ${weak.label} (${weak.val}%).`,
               res.blindspot,
               "Alternancia entre control consciente en calma y cesiones involuntarias bajo presión alta."
             ],
-            amenazas: [
+            detonantes: [
               "Perder margen de negociación frente a perfiles más fríos o insistentes.",
               "Postergar límites claros por evitar incomodidad momentánea.",
               "Quedarte a mitad de camino en metas ambiciosas por falta de un protocolo fijo."
             ],
-            tips: [
-              { tag: "Acción 24h", title: "Define 1 límite no negociable", text: "Escribe hoy una situación donde sueles ceder por incomodidad y ensaya en una frase firme cómo responderás la próxima vez." },
-              { tag: "Tu Área Prioritaria", title: `Fortalece ${weak.label}`, text: DIM_TIPS[weak.label] || "Aplica ejercicios concretos para subir tu dimensión más baja en los próximos 14 días." },
-              { tag: "Hábito Semanal", title: "Protocolo pre-decisión", text: "Antes de decir sí a un compromiso importante, impón una regla de espera de 12 horas para decidir en frío." },
-              { tag: "Regla de Oro", title: "Consistencia sobre inspiración", text: "No esperes sentirte seguro para actuar con firmeza; la acción repetida es la que construye el carácter." }
+            protocolo: [
+              { tag: "Días 1–3 • Intervención 24h", title: "Define 1 límite no negociable", text: "Escribe hoy una situación donde sueles ceder por incomodidad y ensaya en una frase firme cómo responderás la próxima vez." },
+              { tag: "Días 4–7 • Calibración de Brecha", title: `Fortalece ${weak.label}`, text: DIM_PROTOCOLS[weak.label] || "Aplica ejercicios concretos para subir tu dimensión más baja en los próximos 14 días." },
+              { tag: "Días 8–11 • Filtro Pre-Decisión", title: "Regla de pausa de 12 horas", text: "Antes de decir sí a un compromiso importante, impón una pausa obligatoria de 12 horas para decidir en frío." },
+              { tag: "Días 12–14 • Regla Operativa", title: "Consistencia sobre inspiración", text: "No esperes sentirte seguro para actuar con firmeza; la acción repetida es la que construye el carácter." }
             ]
           },
           low: {
-            fortalezas: [
+            calmMode: "En calma priorizas la armonía, el trato transparente y mantener relaciones libres de fricción innecesaria.",
+            stressMode: "Ante culpa inducida, urgencia artificial o confrontación directa, tiendes a ceder tus propios límites para recuperar tranquilidad inmediata.",
+            ventaja: [
               `Tu mejor base actual está en ${best.label} (${best.val}%), punto de partida para tu evolución.`,
               res.strengths,
               "Alta conciencia al haberte evaluado con honestidad: no se puede corregir lo que no se mide."
             ],
-            oportunidades: [
+            entornos: [
               "Recuperar control inmediato sobre tu tiempo, tus acuerdos y tu paz mental aplicando límites simples.",
               "Blindarte frente a presiones externas antes de asumir proyectos o vínculos más exigentes.",
               "Ver avances rápidos desde la primera semana porque cada pequeño cambio genera gran contraste."
             ],
-            debilidades: [
+            puntosCiegos: [
               `Vulnerabilidad crítica localizada en ${weak.label} (${weak.val}%).`,
               res.blindspot,
               "Tendencia a priorizar la aprobación o evitar el roce a costa de tus propios objetivos."
             ],
-            amenazas: [
+            detonantes: [
               "Ser absorbido por personas manipuladoras, agendas ajenas o negociaciones desventajosas.",
               "Acumular frustración silenciosa por aceptar condiciones que no deseas.",
               "Autosabotaje o estancamiento en metas donde se requiere firmeza personal."
             ],
-            tips: [
-              { tag: "Acción 24h", title: "Practica un 'No' limpio hoy", text: "Rechaza una petición menor que no te convenga usando máximo 10 palabras y sin dar excusas largas." },
-              { tag: "Tu Área Prioritaria", title: `Blindar ${weak.label}`, text: DIM_TIPS[weak.label] || "Empieza entrenando esta área con micro-retos diarios de bajo riesgo." },
-              { tag: "Hábito Semanal", title: "Diario de detonantes", text: "Anota durante 7 días cada vez que cediste contra tu voluntad y qué emoción lo disparó (culpa, miedo o prisa)." },
-              { tag: "Regla de Oro", title: "Tu criterio primero", text: "Aprender a sostener 5 segundos de incomodidad ajena te ahorrará meses de arrepentimiento propio." }
+            protocolo: [
+              { tag: "Días 1–3 • Intervención 24h", title: "Practica un 'No' limpio hoy", text: "Rechaza una petición menor que no te convenga usando máximo 10 palabras y sin dar excusas largas." },
+              { tag: "Días 4–7 • Calibración de Brecha", title: `Blindar ${weak.label}`, text: DIM_PROTOCOLS[weak.label] || "Empieza entrenando esta área con micro-retos diarios de bajo riesgo." },
+              { tag: "Días 8–11 • Registro de Patrones", title: "Bitácora de detonantes", text: "Anota durante 4 días cada vez que cediste contra tu voluntad y qué emoción lo disparó (culpa, miedo o prisa)." },
+              { tag: "Días 12–14 • Regla Operativa", title: "Tu criterio primero", text: "Aprender a sostener 5 segundos de incomodidad ajena te ahorrará meses de arrepentimiento propio." }
             ]
           }
         }
       };
 
       const pack = isCi ? BANK.ci[level] : BANK.defaultPsych[level];
-      return { best, weak, ...pack };
+      const consistency = computePsychometricConsistency(res);
+      return { best, weak, consistency, ...pack };
     }
 
     /* =========================================================================
@@ -2602,14 +2867,29 @@
     let selectedPaywallPlan = "vip";
     let activeResultTestId = null;
 
+    const PAGE_OPEN_TS = Date.now();
+
     let activeQuiz = {
       testId: null,
+      expId: null,
       index: 0,
       answers: [],
       optionOrders: null,
       timerInterval: null,
       endTimestamp: null,
       milestonesFired: {}
+    };
+
+    let tracker = {
+      expId: null,
+      testName: "Catálogo Principal",
+      etapaActual: "1_Abrio_Pagina",
+      puntaje: "",
+      codigo: "",
+      estadoPago: "Visitante en inicio",
+      completed: false,
+      exitSent: false,
+      debounceTimer: null
     };
 
     function getDeviceLabel() {
@@ -2657,6 +2937,7 @@
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify({
           testId: activeQuiz.testId,
+          expId: activeQuiz.expId,
           index: activeQuiz.index,
           answers: activeQuiz.answers,
           optionOrders: activeQuiz.optionOrders,
@@ -2684,10 +2965,42 @@
     }
 
     /* =========================================================================
-       REGISTRO DE LEADS EN GOOGLE SHEETS (action: saveLead)
+       REGISTRO DE LEADS, ETAPAS Y TIEMPO EN GOOGLE SHEETS (v6.4)
        ========================================================================= */
-    function sendToGoogleSheets({ testName, expId, puntaje, codigo, estadoPago }) {
+    function getElapsedSeconds() {
+      return Math.max(0, Math.round((Date.now() - PAGE_OPEN_TS) / 1000));
+    }
+
+    function dispatchSheetPayload(payload, useBeacon) {
+      const jsonStr = JSON.stringify(payload);
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const blob = new Blob([jsonStr], { type: "text/plain;charset=utf-8" });
+          if (navigator.sendBeacon(CONFIG.appsScriptUrl, blob)) return;
+        } catch (e) {}
+      }
+      try {
+        fetch(CONFIG.appsScriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: jsonStr,
+          keepalive: true
+        }).catch(() => {});
+      } catch (err) {}
+    }
+
+    function sendToGoogleSheets({ testName, expId, puntaje, codigo, estadoPago, etapaActual }) {
       const device = getDeviceLabel();
+      const tiempoSeg = getElapsedSeconds();
+      const finalEtapa = etapaActual || tracker.etapaActual || "6_Completado";
+      tracker.expId = expId;
+      tracker.testName = testName;
+      tracker.etapaActual = finalEtapa;
+      tracker.puntaje = puntaje || tracker.puntaje;
+      tracker.codigo = codigo || expId;
+      tracker.estadoPago = estadoPago || tracker.estadoPago;
+
       const payload = {
         action: "saveLead",
         nombre: state.user.nombre || "Anónimo",
@@ -2697,16 +3010,55 @@
         codigo: codigo || expId,
         estadoPago: estadoPago || `Pendiente - Bloqueado (${expId})`,
         expediente: expId,
-        dispositivo: device
+        dispositivo: device,
+        etapaActual: finalEtapa,
+        tiempoSegundos: tiempoSeg
       };
-      try {
-        fetch(CONFIG.appsScriptUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      } catch (err) {}
+      dispatchSheetPayload(payload, false);
+    }
+
+    function trackProgress(updates = {}, immediate = false, useBeacon = false) {
+      if (sharedUrlResult) return;
+      if (!tracker.expId) tracker.expId = state.userExpId;
+      Object.assign(tracker, updates);
+
+      if (tracker.debounceTimer) {
+        clearTimeout(tracker.debounceTimer);
+        tracker.debounceTimer = null;
+      }
+
+      const sendNow = () => {
+        const device = getDeviceLabel();
+        const expId = tracker.expId || state.userExpId;
+        const payload = {
+          action: "trackProgress",
+          expediente: expId,
+          nombre: state.user.nombre || "Visitante (Sin datos)",
+          contacto: state.user.contacto || "Pendiente",
+          test: `${tracker.testName} [${expId}]`,
+          puntaje: tracker.puntaje ? `${tracker.puntaje} | ${device}` : `En progreso | ${device}`,
+          codigo: tracker.codigo || expId,
+          estadoPago: tracker.estadoPago || `En progreso (${expId})`,
+          dispositivo: device,
+          etapaActual: tracker.etapaActual,
+          tiempoSegundos: getElapsedSeconds()
+        };
+        dispatchSheetPayload(payload, useBeacon);
+      };
+
+      if (immediate || useBeacon) {
+        sendNow();
+      } else {
+        tracker.debounceTimer = setTimeout(sendNow, 3200);
+      }
+    }
+
+    function handlePageExitTracking() {
+      if (tracker.completed || tracker.exitSent || sharedUrlResult) return;
+      tracker.exitSent = true;
+      const baseStage = tracker.etapaActual || "1_Abrio_Pagina";
+      const exitStage = baseStage.startsWith("Abandono_en_") ? baseStage : `Abandono_en_${baseStage}`;
+      trackProgress({ etapaActual: exitStage }, true, true);
     }
 
     /* =========================================================================
@@ -2765,6 +3117,9 @@
     function scrollToCatalog() {
       const el = document.getElementById("secCatalog");
       if (el) el.scrollIntoView({ behavior: "smooth" });
+      if (!activeQuiz.testId && tracker.etapaActual === "1_Abrio_Pagina") {
+        trackProgress({ etapaActual: "1B_Exploro_Catalogo" }, false);
+      }
     }
 
     function setCatalogFilter(group) {
@@ -2773,6 +3128,9 @@
         btn.classList.toggle("active", btn.dataset.filter === group);
       });
       renderHomeCards();
+      if (!activeQuiz.testId && (tracker.etapaActual === "1_Abrio_Pagina" || tracker.etapaActual === "1B_Exploro_Catalogo")) {
+        trackProgress({ etapaActual: `1B_Filtro_${group}` }, false);
+      }
     }
 
     function getLockedResults() {
@@ -2878,7 +3236,7 @@
           badge = `<span class="status-tag status-done">✓ Desbloqueado • ${stat}</span>`;
           actionBtn = `
             <div style="display:flex; gap:8px;">
-              <button class="btn btn-emerald" style="flex:1; padding:10px 12px; font-size:12.5px;" onclick="openResultView('${m.id}')">Ver Informe + FODA</button>
+              <button class="btn btn-emerald" style="flex:1; padding:10px 12px; font-size:12.5px;" onclick="openResultView('${m.id}')">Ver Informe + Matriz</button>
               <button class="btn btn-ghost" style="padding:10px 11px;" title="Repetir" onclick="startTest('${m.id}')">↻</button>
             </div>`;
         } else if (res) {
@@ -2905,7 +3263,7 @@
               <div class="test-meta">
                 <span>📋 ${m.qCount} preguntas</span>
                 <span>⏱️ ${m.duration}</span>
-                <span>📊 FODA + Tips</span>
+                <span>📊 Matriz + Protocolo</span>
               </div>
               ${actionBtn}
             </div>
@@ -2928,7 +3286,7 @@
       } else {
         document.getElementById("userModalTitle").textContent = "👤 Datos de tu Expediente";
         document.getElementById("userModalSubtitle").textContent =
-          "Puedes actualizar el nombre o alias que aparecerá en tus informes, FODA personal y tarjetas descargables.";
+          "Puedes actualizar el nombre o alias que aparecerá en tus informes psicométricos, matriz conductual y tarjetas descargables.";
         document.getElementById("userModalSubmitBtn").textContent = "Guardar Datos";
       }
       document.getElementById("userModal").classList.add("open");
@@ -2950,7 +3308,7 @@
       if (pendingFinalizePayload) {
         const p = pendingFinalizePayload;
         pendingFinalizePayload = null;
-        finalizeQuizCalculation(p.testId, p.answers, p.endTimestamp, p.autoTimeout);
+        finalizeQuizCalculation(p.testId, p.answers, p.endTimestamp, p.autoTimeout, p.expId);
       } else {
         showMiniFeedback("✓ Datos de expediente actualizados");
       }
@@ -3051,10 +3409,14 @@
       hideSocialToastImmediately();
       qMapOpen = false;
 
+      const meta = ALL_TESTS_META.find(m => m.id === testId);
       const totalQ = testId === "ci" ? CI_QUESTIONS.length : 15;
+      const quizExpId = (draft && draft.expId) ? draft.expId : generateExpId(meta.prefix);
+
       if (draft && draft.testId === testId && Array.isArray(draft.answers) && draft.answers.length === totalQ) {
         activeQuiz = {
           testId,
+          expId: quizExpId,
           index: draft.index || 0,
           answers: draft.answers,
           optionOrders: draft.optionOrders || (testId === "ci" ? null : generateShuffledOrders(totalQ)),
@@ -3065,6 +3427,7 @@
       } else {
         activeQuiz = {
           testId,
+          expId: quizExpId,
           index: 0,
           answers: new Array(totalQ).fill(null),
           optionOrders: testId === "ci" ? null : generateShuffledOrders(totalQ),
@@ -3076,7 +3439,30 @@
 
       saveQuizDraft();
 
-      const meta = ALL_TESTS_META.find(m => m.id === testId);
+      // Marcar en la fila inicial del visitante que avanzó a este test
+      if (state.userExpId && state.userExpId !== quizExpId) {
+        dispatchSheetPayload({
+          action: "trackProgress",
+          expediente: state.userExpId,
+          test: `Catálogo Principal [${state.userExpId}]`,
+          etapaActual: `2_Paso_a_Test (${quizExpId})`,
+          estadoPago: `Inició ${meta.title}`,
+          dispositivo: getDeviceLabel(),
+          tiempoSegundos: getElapsedSeconds()
+        }, false);
+      }
+
+      tracker.completed = false;
+      tracker.exitSent = false;
+      trackProgress({
+        expId: quizExpId,
+        testName: meta.title,
+        etapaActual: `2_Inicio_Test (Preg ${activeQuiz.index + 1}/${totalQ})`,
+        puntaje: `0/${totalQ} resp.`,
+        codigo: quizExpId,
+        estadoPago: `En curso (${quizExpId})`
+      }, true);
+
       document.getElementById("quizHeaderTitle").textContent = meta.title;
       hideMilestone();
 
@@ -3131,8 +3517,19 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && activeQuiz.testId === "ci") syncCiClock();
+      if (document.visibilityState === "hidden") {
+        handlePageExitTracking();
+      } else {
+        if (tracker.exitSent && !tracker.completed) {
+          tracker.exitSent = false;
+          trackProgress({ etapaActual: `Regreso_a_${tracker.etapaActual.replace(/^Abandono_en_/, "")}` }, false);
+        }
+        if (activeQuiz.testId === "ci") syncCiClock();
+      }
     });
+
+    window.addEventListener("pagehide", handlePageExitTracking);
+    window.addEventListener("beforeunload", handlePageExitTracking);
 
     function stopQuizTimer() {
       if (activeQuiz.timerInterval) {
@@ -3184,6 +3581,15 @@
       document.getElementById("quizHeaderSub").textContent = `Pregunta ${index + 1} de ${total}`;
       document.getElementById("quizProgressFill").style.width = `${(answeredCount / total) * 100}%`;
       renderQuestionMap();
+
+      const stageLabel = `3_Pregunta_${index + 1}_de_${total} (${answeredCount} resp.)`;
+      const isMilestoneQ = ((index + 1) % 5 === 0) || (index === total - 1);
+      if (index > 0 || answeredCount > 0) {
+        trackProgress({
+          etapaActual: stageLabel,
+          puntaje: `${answeredCount}/${total} resp.`
+        }, isMilestoneQ);
+      }
 
       let cat = "", qText = "", displayOpts = [];
       if (testId === "ci") {
@@ -3408,20 +3814,25 @@
 
     function finishQuiz(autoTimeout) {
       stopQuizTimer();
-      const { testId, answers, endTimestamp } = activeQuiz;
+      const { testId, expId, answers, endTimestamp } = activeQuiz;
       clearQuizDraft();
 
       if (!state.user.nombre || !state.user.contacto) {
-        pendingFinalizePayload = { testId, answers: answers.slice(), endTimestamp, autoTimeout };
+        pendingFinalizePayload = { testId, expId, answers: answers.slice(), endTimestamp, autoTimeout };
+        trackProgress({
+          expId: expId || tracker.expId,
+          etapaActual: `4_Modal_Datos_PostTest (${answers.filter(a => a !== null).length}/${answers.length} resp.)`,
+          estadoPago: `Esperando Nombre/WhatsApp (${expId || ""})`
+        }, true);
         openUserModal(true);
         return;
       }
-      finalizeQuizCalculation(testId, answers, endTimestamp, autoTimeout);
+      finalizeQuizCalculation(testId, answers, endTimestamp, autoTimeout, expId);
     }
 
-    function finalizeQuizCalculation(testId, answers, endTimestamp, autoTimeout) {
+    function finalizeQuizCalculation(testId, answers, endTimestamp, autoTimeout, presetExpId) {
       const meta = ALL_TESTS_META.find(m => m.id === testId);
-      const expId = generateExpId(meta.prefix);
+      const expId = presetExpId || generateExpId(meta.prefix);
       const existingUnlocked = state.vipUnlocked;
 
       let resultObj = null;
@@ -3510,12 +3921,15 @@
       state.results[testId] = resultObj;
       saveState();
 
+      tracker.completed = existingUnlocked;
+      tracker.exitSent = false;
       sendToGoogleSheets({
         testName: resultObj.title,
         expId: resultObj.expId,
         puntaje: resultObj.scoreSummary,
         codigo: existingUnlocked ? (state.vipCode || "VIP-ACTIVO") : resultObj.expId,
-        estadoPago: existingUnlocked ? "Desbloqueado (Pase VIP Activo)" : `Pendiente - Bloqueado (${resultObj.expId})`
+        estadoPago: existingUnlocked ? "Desbloqueado (Pase VIP Activo)" : `Pendiente - Bloqueado (${resultObj.expId})`,
+        etapaActual: existingUnlocked ? "6_Completado_Desbloqueado (VIP)" : "5_Resultado_Bloqueado_Paywall"
       });
 
       runIllusionOfLabor(expId, () => openResultView(testId));
@@ -3527,8 +3941,8 @@
       const steps = ["lStep1", "lStep2", "lStep3", "lStep4"].map(id => document.getElementById(id));
       const labels = [
         "Verificando consistencia de tus respuestas...",
-        "Calculando dimensiones, percentiles y FODA personal...",
-        "Diseñando plan de mejora y siguiente prueba recomendada...",
+        "Calculando índice de consistencia y matriz conductual...",
+        "Estructurando protocolo de 14 días y prueba complementaria...",
         `Sellando Expediente Único ${expId}...`
       ];
 
@@ -3565,8 +3979,8 @@
        ========================================================================= */
     function buildWhatsAppLinkCustom(expId, title, isVip, motivoExtra) {
       const opcion = isVip
-        ? `👑 Pase Maestro VIP — S/ 9.90 (10 Tests + FODA + Diagnóstico Cruzado)`
-        : `🔹 Informe Individual — S/ 5.99 ("${title}" + FODA + Plan de Mejora)`;
+        ? `👑 Pase Maestro VIP — S/ 9.90 (10 Tests + Matriz Psicométrica + Diagnóstico Cruzado)`
+        : `🔹 Informe Individual — S/ 5.99 ("${title}" + Matriz Psicométrica + Protocolo 14 Días)`;
       const extra = motivoExtra ? `
 • Motivo: ${motivoExtra}` : "";
       const text =
@@ -3794,6 +4208,9 @@
         }
         if (panel) panel.classList.toggle("active", t === tab);
       });
+      if (!tracker.completed) {
+        trackProgress({ etapaActual: `5B_Eligio_Pago_${tab.toUpperCase()}` }, false);
+      }
     }
 
     function selectPaywallPlan(plan, testId) {
@@ -3905,10 +4322,12 @@
               expId,
               puntaje: isIntegralVip ? `${Object.keys(state.results).length}/10 completados` : state.results[testId].scoreSummary,
               codigo: code,
-              estadoPago: `Auto-Verificado ${modo.toUpperCase()} S/ ${paidAmt}${isYape ? " (Cód " + cod3 + ")" : ""}`
+              estadoPago: `Auto-Verificado ${modo.toUpperCase()} S/ ${paidAmt}${isYape ? " (Cód " + cod3 + ")" : ""}`,
+              etapaActual: "6_Completado_Desbloqueado"
             });
 
             msg.style.color = "#6EE7B7";
+            tracker.completed = true;
             msg.textContent = `✅ ¡Pago de S/ ${paidAmt} confirmado! Código VIP ${code} activado. Habilitando los 10 tests...`;
             setTimeout(() => {
               if (isIntegralVip) openIntegralView();
@@ -3924,11 +4343,13 @@
               expId,
               puntaje: state.results[testId].scoreSummary,
               codigo: code,
-              estadoPago: `Auto-Verificado ${modo.toUpperCase()} S/ ${paidAmt}${isYape ? " (Cód " + cod3 + ")" : ""}`
+              estadoPago: `Auto-Verificado ${modo.toUpperCase()} S/ ${paidAmt}${isYape ? " (Cód " + cod3 + ")" : ""}`,
+              etapaActual: "6_Completado_Desbloqueado"
             });
 
             msg.style.color = "#6EE7B7";
-            msg.textContent = `✅ ¡Pago de S/ ${paidAmt} confirmado! Código Individual ${code} activado. Abriendo tu informe y FODA...`;
+            tracker.completed = true;
+            msg.textContent = `✅ ¡Pago de S/ ${paidAmt} confirmado! Código Individual ${code} activado. Abriendo tu informe y Matriz Psicométrica...`;
             setTimeout(() => renderResultScreen(state.results[testId]), 850);
           } else {
             msg.style.color = "#FCD34D";
@@ -3994,10 +4415,12 @@
               expId: verifiedExp,
               puntaje: isIntegralVip ? `${Object.keys(state.results).length}/10 completados` : state.results[testId].scoreSummary,
               codigo: state.vipCode,
-              estadoPago: "Desbloqueado (Código Manual VIP)"
+              estadoPago: "Desbloqueado (Código Manual VIP)",
+              etapaActual: "6_Completado_Desbloqueado"
             });
 
             msg.style.color = "#6EE7B7";
+            tracker.completed = true;
             msg.textContent = "✓ ¡Código Maestro VIP verificado! Habilitando los 10 tests...";
             setTimeout(() => {
               if (isIntegralVip) openIntegralView();
@@ -4013,11 +4436,13 @@
               expId: verifiedExp,
               puntaje: state.results[testId].scoreSummary,
               codigo: state.results[testId].unlockCode,
-              estadoPago: "Desbloqueado (Código Manual Individual)"
+              estadoPago: "Desbloqueado (Código Manual Individual)",
+              etapaActual: "6_Completado_Desbloqueado"
             });
 
             msg.style.color = "#6EE7B7";
-            msg.textContent = "✓ ¡Código verificado! Abriendo tu informe completo y FODA personal...";
+            tracker.completed = true;
+            msg.textContent = "✓ ¡Código verificado! Abriendo tu informe completo y Matriz Psicométrica...";
             setTimeout(() => renderResultScreen(state.results[testId]), 650);
           } else {
             msg.style.color = "#FCD34D";
@@ -4126,12 +4551,12 @@
                   Tu resultado exacto y todas tus barras de dimensiones.
                 </div>
                 <div class="deliv-item">
-                  <strong>2. Tu FODA Personal</strong>
-                  Matriz 2×2 con tus Fortalezas, Oportunidades, Debilidades y Amenazas.
+                  <strong>2. Matriz Psicométrica 2×2</strong>
+                  Ventaja Dominante, Entornos Óptimos, Puntos Ciegos y Modo Bajo Estrés.
                 </div>
                 <div class="deliv-item">
-                  <strong>3. Plan de Mejora</strong>
-                  4 tips prácticos y entrenamiento para tu dimensión más baja.
+                  <strong>3. Protocolo de 14 Días</strong>
+                  Índice de Consistencia + Perfil Dual (Calma vs. Presión) y 4 pasos operativos.
                 </div>
                 <div class="deliv-item">
                   <strong>4. Tarjeta PNG + Link</strong>
@@ -4157,7 +4582,7 @@
                     <div style="font-size:26px; font-weight:900; color:#fff; font-family:'Cinzel',serif; margin-bottom:8px;">S/ 5.99</div>
                     <ul class="offer-list">
                       <li>Resultado completo de <strong>${res.expId}</strong></li>
-                      <li>FODA Personal 2×2 + 4 Tips de mejora</li>
+                      <li>Matriz Psicométrica 2×2 + Gráficos Radar y Curva</li>
                       <li>Siguiente prueba recomendada + Tarjeta PNG</li>
                       <li>Enlace permanente que nunca se borra</li>
                     </ul>
@@ -4178,7 +4603,7 @@
                     </div>
                     <ul class="offer-list">
                       <li>Desbloquea el Test de CI + los 9 tests psicológicos</li>
-                      <li>FODA Personal y Plan de Mejora en los 10 tests</li>
+                      <li>Matriz Psicométrica y Protocolo 14 Días en los 10 tests</li>
                       <li>Diagnóstico Cruzado: Arquetipo Maestro Unificado</li>
                       <li>Tarjetas PNG y enlaces permanentes ilimitados</li>
                     </ul>
@@ -4219,7 +4644,7 @@
               </details>
               <details class="faq-item">
                 <summary>¿Pierdo mi informe si cierro el navegador o cambio de celular?</summary>
-                <p>No. Apenas desbloqueas, recibes tu <strong>Enlace Permanente</strong> y tu <strong>código único</strong> para guardarlos en WhatsApp y reabrir tu informe y FODA personal cuando quieras.</p>
+                <p>No. Apenas desbloqueas, recibes tu <strong>Enlace Permanente</strong> y tu <strong>código único</strong> para guardarlos en WhatsApp y reabrir tu informe psicométrico y matriz conductual cuando quieras.</p>
               </details>
             </div>
           </div>
@@ -4234,8 +4659,10 @@
         const savedCode = res.unlockCode || (state.vipUnlocked ? state.vipCode : "");
         const waSelfLink = `https://wa.me/?text=${encodeURIComponent(`Mi informe verificado de ${res.title} (${res.scoreSummary}): ${permUrl}`)}`;
 
-        const fodaPlan = buildPersonalFodaAndPlan(res);
+        const psychPack = buildPsychometricMatrixAndProtocol(res);
         const recs = getSmartRecommendations(res);
+        const radarSvgHtml = buildRadarSvg(res.dims, isCi ? `CI ${res.iqScore}` : `${res.pct}%`);
+        const bellSvgHtml = buildBellCurveSvg(res);
 
         container.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -4269,7 +4696,7 @@
               <span class="exp-id">${res.expId}</span>
             </div>
 
-            <!-- 1. RESUMEN EJECUTIVO & PUNTAJE -->
+            <!-- 1. RESUMEN EJECUTIVO, PUNTAJE E ÍNDICE DE CONSISTENCIA -->
             <div class="score-hero">
               <div class="score-circle">
                 <strong>${scoreBig}</strong>
@@ -4281,25 +4708,49 @@
                 </div>
                 <h3 style="font-size:20px; color:var(--gold-bright); margin-bottom:7px;">${res.tier}</h3>
                 <p style="font-size:13.8px; color:var(--text-soft);">${res.analysis}</p>
-                ${isCi ? `<div style="margin-top:9px; font-size:12px; color:var(--text-muted);">
-                  Aciertos verificados: <strong style="color:#fff;">${res.correct} de 40</strong> • Tiempo empleado: <strong style="color:#fff;">${Math.floor(res.usedSec/60)}m ${res.usedSec%60}s</strong>
-                </div>` : ""}
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:9px;">
+                  <span class="consistency-pill" style="margin-top:0;">
+                    🛡️ Consistencia Psicométrica: <strong>${psychPack.consistency.score}%</strong> — ${psychPack.consistency.label}
+                  </span>
+                  ${isCi ? `<span style="font-size:12px; color:var(--text-muted);">
+                    Aciertos: <strong style="color:#fff;">${res.correct}/40</strong> • Tiempo: <strong style="color:#fff;">${Math.floor(res.usedSec/60)}m ${res.usedSec%60}s</strong>
+                  </span>` : ""}
+                </div>
               </div>
             </div>
 
-            <!-- 2. DESGLOSE POR DIMENSIONES -->
+            <!-- 2. MAPA GRÁFICO PSICOMÉTRICO (RADAR + DISTRIBUCIÓN POBLACIONAL) -->
+            <h3 class="report-section-title">📊 Mapa Gráfico Psicométrico y Posición Poblacional</h3>
+            <div class="charts-grid">
+              <div class="chart-box">
+                <div class="chart-box-head">
+                  <span>🕸️ Polígono de Dimensiones</span>
+                  <small>Equilibrio interno</small>
+                </div>
+                ${radarSvgHtml}
+              </div>
+              <div class="chart-box">
+                <div class="chart-box-head">
+                  <span>🔔 Curva de Distribución</span>
+                  <small>${isCi ? res.percentile : `Índice ${res.pct}%`}</small>
+                </div>
+                ${bellSvgHtml}
+              </div>
+            </div>
+
+            <!-- 3. DESGLOSE POR DIMENSIONES -->
             <h3 class="report-section-title">📈 Desglose Detallado por Dimensiones</h3>
             <div class="dim-bars">
               ${res.dims.map(d => {
-                const isBest = d.label === fodaPlan.best.label;
-                const isWeak = d.label === fodaPlan.weak.label && fodaPlan.best.label !== fodaPlan.weak.label;
+                const isBest = d.label === psychPack.best.label;
+                const isWeak = d.label === psychPack.weak.label && psychPack.best.label !== psychPack.weak.label;
                 return `
                   <div>
                     <div class="dim-bar-head">
                       <span>
                         ${d.label}
-                        ${isBest ? '<span class="dim-tag top">★ Fortaleza Top</span>' : ''}
-                        ${isWeak ? '<span class="dim-tag low">⚠️ Área a Entrenar</span>' : ''}
+                        ${isBest ? '<span class="dim-tag top">★ Ventaja Top</span>' : ''}
+                        ${isWeak ? '<span class="dim-tag low">⚠️ Área a Calibrar</span>' : ''}
                       </span>
                       <strong style="color:var(--gold-bright);">${d.val}%</strong>
                     </div>
@@ -4311,35 +4762,48 @@
               }).join("")}
             </div>
 
-            <!-- 3. MATRIZ FODA PERSONAL 2x2 -->
-            <h3 class="report-section-title">🧩 Tu FODA Personal (Diagnóstico Estratégico)</h3>
-            <div class="foda-grid">
-              <div class="foda-card f-fort">
-                <h4>🟢 Fortalezas (Ventajas Internas)</h4>
-                <ul class="foda-list">${fodaPlan.fortalezas.map(x => `<li>${x}</li>`).join("")}</ul>
+            <!-- 4. PERFIL DUAL: EN CALMA VS BAJO PRESIÓN -->
+            <h3 class="report-section-title">⚖️ Perfil Dual: Funcionamiento en Calma vs. Bajo Presión</h3>
+            <div class="dual-mode-grid">
+              <div class="dual-card calm-mode">
+                <h4>🌿 Modo en Calma (Línea Base)</h4>
+                <p>${psychPack.calmMode}</p>
               </div>
-              <div class="foda-card f-opor">
-                <h4>🔵 Oportunidades (Dónde Capitalizar)</h4>
-                <ul class="foda-list">${fodaPlan.oportunidades.map(x => `<li>${x}</li>`).join("")}</ul>
-              </div>
-              <div class="foda-card f-debi">
-                <h4>🟡 Debilidades (Puntos Ciegos)</h4>
-                <ul class="foda-list">${fodaPlan.debilidades.map(x => `<li>${x}</li>`).join("")}</ul>
-              </div>
-              <div class="foda-card f-amen">
-                <h4>🔴 Amenazas (Riesgos Externos)</h4>
-                <ul class="foda-list">${fodaPlan.amenazas.map(x => `<li>${x}</li>`).join("")}</ul>
+              <div class="dual-card stress-mode">
+                <h4>🔥 Modo Bajo Presión (Conflicto / Reloj)</h4>
+                <p>${psychPack.stressMode}</p>
               </div>
             </div>
 
-            <!-- 4. PLAN DE MEJORA COMPLETO Y ACCIONABLE -->
-            <h3 class="report-section-title">🚀 Plan de Mejora Personalizado (Tips Prácticos)</h3>
-            <div class="tips-grid">
-              ${fodaPlan.tips.map(tip => `
-                <div class="tip-card">
-                  <span class="tip-badge">${tip.tag}</span>
-                  <h4>${tip.title}</h4>
-                  <p>${tip.text}</p>
+            <!-- 5. MATRIZ PSICOMÉTRICA Y CONDUCTUAL 2x2 -->
+            <h3 class="report-section-title">🧩 Matriz Psicométrica y Conductual (2×2)</h3>
+            <div class="matrix-grid">
+              <div class="matrix-card m-adv">
+                <h4>🟢 Ventaja Cognitiva / Conductual Dominante</h4>
+                <ul class="matrix-list">${psychPack.ventaja.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="matrix-card m-env">
+                <h4>🔵 Entornos de Máximo Rendimiento</h4>
+                <ul class="matrix-list">${psychPack.entornos.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="matrix-card m-blind">
+                <h4>🟡 Puntos Ciegos y Sesgos Activos</h4>
+                <ul class="matrix-list">${psychPack.puntosCiegos.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="matrix-card m-trig">
+                <h4>🔴 Detonantes y Modo Bajo Estrés</h4>
+                <ul class="matrix-list">${psychPack.detonantes.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+
+            <!-- 6. PROTOCOLO DE CALIBRACIÓN DE 14 DÍAS -->
+            <h3 class="report-section-title">🚀 Protocolo de Calibración de 14 Días</h3>
+            <div class="protocol-grid">
+              ${psychPack.protocolo.map(step => `
+                <div class="protocol-card">
+                  <span class="protocol-badge">${step.tag}</span>
+                  <h4>${step.title}</h4>
+                  <p>${step.text}</p>
                 </div>
               `).join("")}
             </div>
@@ -4378,7 +4842,7 @@
             <div class="share-tools-box">
               <h4>🔗 Guarda tu Expediente para Siempre y Comparte tu Tarjeta</h4>
               <p style="font-size:12.5px; color:var(--text-soft);">
-                Tu enlace permanente conserva tu puntaje, FODA personal y plan de mejora intactos incluso si cambias de celular.
+                Tu enlace permanente conserva tu puntaje, Matriz Psicométrica 2×2 y Protocolo de 14 Días intactos incluso si cambias de celular.
                 ${savedCode ? `<br/>Tu código de acceso registrado: <strong style="color:var(--gold-bright); font-family:monospace;">${savedCode}</strong>` : ""}
               </p>
               <div class="share-actions">
@@ -4644,6 +5108,9 @@
               <div class="test-badge-sub" style="color:var(--gold-bright);">✦ Diagnóstico Cruzado (${cross.count} pruebas integradas)</div>
               <h3 style="font-size:21px; color:#fff; margin-bottom:7px;">${cross.archetype}</h3>
               <p style="font-size:13.8px; color:var(--text-soft); margin-bottom:14px;">${cross.summary}</p>
+              <div style="max-width:340px; margin: 0 auto 14px;">
+                ${buildRadarSvg(cross.pillars.map(p => ({ label: p.label.split("(")[0].trim(), val: p.val === null ? 0 : p.val })), `${cross.count}/10`)}
+              </div>
               <div class="dim-bars">
                 ${cross.pillars.map(p => `
                   <div>
@@ -4684,7 +5151,7 @@
               if (r && unl) {
                 const headline = m.id === "ci" ? `CI ${r.iqScore} (${r.percentile})` : `${r.pct}% — ${r.tier}`;
                 bodyHtml = `<div style="font-size:12px; color:#6EE7B7; font-weight:700; margin:8px 0;">${headline}</div>
-                            <button class="btn btn-emerald btn-block" style="padding:8px; font-size:12px;" onclick="openResultView('${m.id}')">Ver Informe + FODA</button>`;
+                            <button class="btn btn-emerald btn-block" style="padding:8px; font-size:12px;" onclick="openResultView('${m.id}')">Ver Informe + Matriz</button>`;
               } else if (r) {
                 bodyHtml = `<div style="font-size:12px; color:var(--gold-bright); margin:8px 0;">🔒 ${r.expId}</div>
                             <button class="btn btn-primary-gold btn-block" style="padding:8px; font-size:12px;" onclick="openResultView('${m.id}')">Desbloquear</button>`;
@@ -4880,7 +5347,7 @@
           `${saludo} Tu expediente *${expId}* ya fue procesado y sellado. 🧠✨
 
 ` +
-          `Incluye tu puntaje real, tu *FODA Personal 2×2*, tu *Plan de Mejora paso a paso*, tu siguiente prueba recomendada, tu *enlace permanente* y tu *tarjeta PNG descargable*.
+          `Incluye tu puntaje real, tu *Índice de Consistencia*, tu *Matriz Psicométrica 2×2*, tu *Protocolo de Calibración de 14 Días*, tu *enlace permanente* y tu *tarjeta PNG descargable*.
 
 ` +
           `Elige cómo deseas activar tu *Código Único* ahora:
@@ -4893,7 +5360,7 @@
 ` +
           `👑 *Pase Maestro VIP (Más elegido) — S/ 9.90*
 ` +
-          `Desbloquea los *10 tests completos* + FODA y Plan de Mejora en todos + tu *Diagnóstico Cruzado Unificado* _(menos de S/ 1 por test)_.
+          `Desbloquea los *10 tests completos* + Matriz Psicométrica y Protocolo de 14 Días en todos + tu *Diagnóstico Cruzado Unificado* _(menos de S/ 1 por test)_.
 
 ` +
           `💜 *Yape / Plin a Yape:* ${CONFIG.yapePlinDisplay} _(${CONFIG.yapeTitular})_
@@ -4903,14 +5370,14 @@
         copyToClipboard(msg, "✓ Oferta persuasiva (S/ 5.99 vs S/ 9.90) copiada");
       } else if (mode === "followupMsg") {
         const msg =
-          `${saludo} Te aviso que tu expediente *${expId}* (con tu FODA personal y plan de mejora) sigue guardado en el sistema. ⏳
+          `${saludo} Te aviso que tu expediente *${expId}* (con tu Matriz Psicométrica y Protocolo de 14 Días) sigue guardado en el sistema. ⏳
 
 ` +
           `Recuerda que con *S/ 5.99* abres este informe o con *S/ 9.90* activas los 10 tests completos (Yape / Plin a Yape: ${CONFIG.yapePlinDisplay}). Cuando gustes me pasas la captura y te envío tu código al toque.`;
         copyToClipboard(msg, "✓ Mensaje de seguimiento copiado");
       } else if (mode === "upgradeMsg") {
         const msg =
-          `${saludo} ¿Qué te pareció tu informe y tu FODA personal? 🙌
+          `${saludo} ¿Qué te pareció tu informe y tu Matriz Psicométrica? 🙌
 
 ` +
           `Si quieres abrir los otros *9 tests completos* (incluyendo tus pruebas recomendadas) + tu *Diagnóstico Cruzado Unificado*, hoy solo completas la diferencia de *S/ 3.91* por Yape / Plin a Yape (${CONFIG.yapePlinDisplay}) y te activo tu *Código Maestro VIP* al instante. 👑`;
@@ -4925,13 +5392,13 @@
           `🔑 *${indivCode}*
 
 ` +
-          `Pégalo en la casilla de código de tu pantalla de resultado (o en el botón 🔑 Recuperar) para habilitar tu informe completo, FODA personal, tips de mejora y enlace permanente.`;
+          `Pégalo en la casilla de código de tu pantalla de resultado (o en el botón 🔑 Recuperar) para habilitar tu informe completo, Matriz Psicométrica 2×2, Protocolo de 14 Días y enlace permanente.`;
         copyToClipboard(msg, "✓ Mensaje de entrega Individual copiado");
       } else if (mode === "vipMsg") {
         const msg =
           `${saludo} Pago VIP confirmado, bienvenido al acceso total. 👑
 ` +
-          `Aquí tienes tu *Código Único Maestro VIP* vinculado a *${expId}* (abre las 10 evaluaciones + FODA + Diagnóstico Cruzado):
+          `Aquí tienes tu *Código Único Maestro VIP* vinculado a *${expId}* (abre las 10 evaluaciones + Matriz Psicométrica + Diagnóstico Cruzado):
 
 ` +
           `🔑 *${vipCode}*
@@ -4946,7 +5413,7 @@
        PRUEBA SOCIAL 100% PERÚ (PAUSADA EN QUIZ, CHECKOUT Y MODALES)
        ========================================================================= */
     const SOCIAL_EVENTS = [
-      { msg: "Carlos M. (Lima) desbloqueó su Test Oficial de CI y su FODA personal", time: "Hace 2 minutos" },
+      { msg: "Carlos M. (Lima) desbloqueó su Test Oficial de CI y su Matriz Psicométrica", time: "Hace 2 minutos" },
       { msg: "Valeria R. (Arequipa) activó su Pase Maestro VIP (10 Tests)", time: "Hace 3 minutos" },
       { msg: "Diego F. (Trujillo) desbloqueó su informe de Tríada Oscura", time: "Hace 4 minutos" },
       { msg: "Andrea S. (Miraflores) desbloqueó su Test Oficial de CI", time: "Hace 2 minutos" },
@@ -4999,6 +5466,13 @@
         sharedUrlResult = shared;
         showView("viewResult");
         renderResultScreen(shared);
+      } else {
+        trackProgress({
+          expId: state.userExpId,
+          testName: "Catálogo Principal",
+          etapaActual: "1_Abrio_Pagina",
+          estadoPago: "Visitante en inicio"
+        }, true);
       }
 
       if (window.location.hash === "#admin-isaac") {
