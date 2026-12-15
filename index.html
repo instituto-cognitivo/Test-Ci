@@ -1,13 +1,13 @@
-<!-- Build definitivo GitHub Pages v6.5 Blindado + Matriz Psicométrica + Gráficos Radar/Gauss + Tracking Etapas & Tiempo -->
+<!-- Build definitivo GitHub Pages v6.6 Directo al Test (?test=...) + Selector Rápido Video Ads + Matriz Psicométrica + Tracking 1-Fila -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06080F" />
-  <meta name="description" content="Descubre tu CI Real y tu Perfil Psicológico de Poder en 10 evaluaciones oficiales gratuitas. Recibe tu puntaje, Índice de Consistencia, Matriz Psicométrica 2x2, Perfil Bajo Presión y Protocolo de 14 Días." />
+  <meta name="description" content="Descubre en 4 minutos y 15 preguntas en qué te manipulan sin que te des cuenta, tu Tríada Oscura o tu CI Real. Recibe tu Matriz Psicométrica y Protocolo de 14 Días." />
   <meta property="og:title" content="Instituto Cognitivo & Perfil de Poder — 10 Evaluaciones Oficiales" />
-  <meta property="og:description" content="Mide tu CI bajo presión (40 preguntas) y 9 perfiles psicológicos estratégicos. Inicia gratis sin registro y obtén tu Matriz Psicométrica y Protocolo de 14 Días." />
+  <meta property="og:description" content="15 preguntas en 4 minutos: Manipulación, Tríada Oscura o CI Real. Empieza gratis sin registro y obtén tu Matriz Psicométrica y Protocolo de 14 Días." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_PE" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -643,6 +643,72 @@
       gap: 10px;
     }
     .milestone-banner.show { display: flex; }
+
+    /* DIRECT AD LANDING QUICK SWITCHER & HOOK STRIP */
+    .quiz-quick-switch {
+      max-width: 780px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .quiz-quick-switch::-webkit-scrollbar { display: none; }
+    .qs-pill {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .qs-pill:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .qs-pill.active {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.24), rgba(212, 175, 55, 0.12));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+    }
+    .qs-pill.qs-all {
+      border-style: dashed;
+      color: #BAE6FD;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .quiz-hook-strip {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(212, 175, 55, 0.10));
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 13px;
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .quiz-hook-strip strong { color: #6EE7B7; }
+    .dev-mode-pill {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 140;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #FDE68A;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      display: none;
+    }
+    .dev-mode-pill.show { display: inline-flex; align-items: center; gap: 6px; }
 
     /* QUESTION CARD */
     .quiz-card {
@@ -1778,21 +1844,24 @@
               <span class="live-dot"></span>
               10 Evaluaciones Oficiales • Sin Registro Previo
             </div>
-            <h1>Descubre tu <span>CI Real</span> y tu Perfil Psicológico de Poder</h1>
+            <h1>Descubre <span>en qué te manipulan</span>, tu CI Real y tus Puntos Ciegos</h1>
             <p class="hero-sub">
-              Desde razonamiento lógico bajo presión (<strong>40 preguntas</strong>) hasta liderazgo, estrategia fría, sesgos cognitivos y sombra. <strong>Empieza gratis en 1 toque</strong> y recibe al final tu puntaje, <strong>Matriz Psicométrica</strong> y <strong>Protocolo de 14 Días</strong>.
+              Evaluaciones reales bajo presión de <strong>4 minutos (15 preguntas)</strong> en Manipulación, Tríada Oscura y Poder, además del Test Oficial de CI. <strong>Empieza gratis en 1 toque</strong> y recibe tu <strong>Matriz Psicométrica</strong> y <strong>Protocolo de 14 Días</strong>.
             </p>
             <div class="hero-chips">
-              <span class="metric-chip">🔓 <strong>100% Gratis</strong> realizarlas</span>
-              <span class="metric-chip">⚡ <strong>Sin muro de datos</strong> al inicio</span>
-              <span class="metric-chip">📊 Incluye <strong>Matriz + Protocolo</strong></span>
+              <span class="metric-chip">⏱️ <strong>4 min</strong> (15 preguntas)</span>
+              <span class="metric-chip">🔓 <strong>Gratis</strong> sin registro previo</span>
+              <span class="metric-chip">📊 Incluye <strong>Matriz + Protocolo 14 días</strong></span>
             </div>
             <div class="hero-actions">
-              <button class="btn btn-primary-gold" onclick="startTest('ci')">
-                🧠 Iniciar Test de CI (25 min)
+              <button class="btn btn-primary-gold" onclick="startTest('manipulacion')">
+                🎭 Test de Manipulación (4 min)
               </button>
-              <button class="btn btn-outline" onclick="scrollToCatalog()">
-                Ver las 10 Evaluaciones ↓
+              <button class="btn btn-outline" onclick="startTest('triada')">
+                🖤 Tríada Oscura (4 min)
+              </button>
+              <button class="btn btn-outline" onclick="startTest('ci')">
+                🧠 Test de CI (25 min)
               </button>
             </div>
           </div>
@@ -1851,7 +1920,7 @@
             <div class="timer-box" id="quizTimerBox" style="display:none;">
               ⏱️ <span id="quizTimerText">25:00</span>
             </div>
-            <button class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="confirmExitQuiz()">Pausar</button>
+            <button class="btn btn-ghost" id="btnQuizExit" style="padding:6px 10px; font-size:11.5px;" onclick="confirmExitQuiz()">← Tests</button>
           </div>
         </div>
         <div class="progress-track">
@@ -1868,6 +1937,14 @@
         <div class="q-map-grid" id="qMapGrid"></div>
       </div>
 
+      <!-- QUICK TEST SWITCHER (ALIGNED WITH VIDEO AD: MANIPULACIÓN / TRÍADA OSCURA / CI / 10 TESTS) -->
+      <div class="quiz-quick-switch" id="quizQuickSwitch">
+        <button type="button" class="qs-pill" id="qs_manipulacion" onclick="switchDirectTest('manipulacion')">🎭 Manipulación (4 min)</button>
+        <button type="button" class="qs-pill" id="qs_triada" onclick="switchDirectTest('triada')">🖤 Tríada Oscura (4 min)</button>
+        <button type="button" class="qs-pill" id="qs_ci" onclick="switchDirectTest('ci')">🧠 Test de CI</button>
+        <button type="button" class="qs-pill qs-all" onclick="goHome()">📋 Ver los 10 tests</button>
+      </div>
+
       <!-- MILESTONE BANNER -->
       <div class="milestone-banner" id="milestoneBanner">
         <div id="milestoneText"></div>
@@ -1875,6 +1952,7 @@
       </div>
 
       <div class="quiz-card" id="quizCardAnchor">
+        <div class="quiz-hook-strip" id="quizHookStrip" style="display:none;"></div>
         <span class="q-cat-pill" id="qCatPill">Razonamiento</span>
         <div class="q-text" id="qText">Cargando pregunta...</div>
         <div class="options-list" id="qOptions"></div>
@@ -2080,6 +2158,7 @@
 
   <!-- MINI COPY FEEDBACK -->
   <div class="mini-feedback" id="miniFeedback">✓ Copiado al portapapeles</div>
+  <div class="dev-mode-pill" id="devModePill">🛠️ Modo Prueba (sin registro en Sheets)</div>
 
   <!-- HIDDEN CANVAS FOR VIRAL RESULT CARD EXPORT -->
   <canvas id="shareCardCanvas" width="1080" height="1350" style="display:none;"></canvas>
@@ -2866,8 +2945,73 @@
     let qMapOpen = false;
     let selectedPaywallPlan = "vip";
     let activeResultTestId = null;
+    let autoAdvanceTimer = null;
+    let isDevMode = false;
 
     const PAGE_OPEN_TS = Date.now();
+
+    function detectDevMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("dev") === "1" || params.get("testmode") === "1") {
+          sessionStorage.setItem("ic_dev_mode", "1");
+          return true;
+        }
+        if (params.get("dev") === "0") {
+          sessionStorage.removeItem("ic_dev_mode");
+          return false;
+        }
+        return sessionStorage.getItem("ic_dev_mode") === "1";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resolveTestFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("view") === "home" || params.get("portal") === "1") return "__HOME__";
+        const raw = (params.get("test") || params.get("t") || "").trim().toLowerCase();
+        if (!raw) return null;
+        const ALIASES = {
+          "home": "__HOME__",
+          "catalogo": "__HOME__",
+          "portal": "__HOME__",
+          "all": "__HOME__",
+          "todos": "__HOME__",
+          "manipulacion": "manipulacion",
+          "manip": "manipulacion",
+          "manipulacion-emocional": "manipulacion",
+          "triada": "triada",
+          "triada-oscura": "triada",
+          "oscura": "triada",
+          "ci": "ci",
+          "iq": "ci",
+          "inteligencia": "ci",
+          "alfa": "alfa",
+          "liderazgo": "alfa",
+          "maquiavelismo": "maquiavelismo",
+          "maq": "maquiavelismo",
+          "estrategia": "maquiavelismo",
+          "darwinismo": "darwinismo",
+          "dar": "darwinismo",
+          "sesgo": "sesgo",
+          "sesgos": "sesgo",
+          "astrologia": "astrologia",
+          "astro": "astrologia",
+          "ims": "ims",
+          "influencia": "ims",
+          "persuasion": "ims",
+          "sombra": "sombra",
+          "arquetipo": "sombra"
+        };
+        if (ALIASES[raw]) return ALIASES[raw];
+        const exact = ALL_TESTS_META.find(m => m.id === raw);
+        return exact ? exact.id : null;
+      } catch (e) {
+        return null;
+      }
+    }
 
     let activeQuiz = {
       testId: null,
@@ -2972,6 +3116,7 @@
     }
 
     function dispatchSheetPayload(payload, useBeacon) {
+      if (isDevMode) return;
       const jsonStr = JSON.stringify(payload);
       if (useBeacon && navigator.sendBeacon) {
         try {
@@ -3103,6 +3248,7 @@
     }
 
     function goHome() {
+      clearAutoAdvance();
       stopQuizTimer();
       sharedUrlResult = null;
       activeResultTestId = null;
@@ -3404,14 +3550,35 @@
       }
     }
 
-    function launchQuiz(testId, draft) {
+    function clearAutoAdvance() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
+
+    function switchDirectTest(newTestId) {
+      if (activeQuiz.testId === newTestId) return;
+      clearAutoAdvance();
+      stopQuizTimer();
+      clearQuizDraft();
+      launchQuiz(newTestId, null, "Cambio_Rapido");
+    }
+
+    function launchQuiz(testId, draft, entrySource) {
+      clearAutoAdvance();
       stopQuizTimer();
       hideSocialToastImmediately();
       qMapOpen = false;
 
       const meta = ALL_TESTS_META.find(m => m.id === testId);
       const totalQ = testId === "ci" ? CI_QUESTIONS.length : 15;
-      const quizExpId = (draft && draft.expId) ? draft.expId : generateExpId(meta.prefix);
+      // Reutilizar state.userExpId si aún no hay resultados previos guardados (evita crear 2 filas en la misma visita)
+      const hasCompletedBefore = Object.keys(state.results || {}).length > 0;
+      const baseExpId = state.results[testId]
+        ? state.results[testId].expId
+        : (!hasCompletedBefore ? state.userExpId : generateExpId(meta.prefix));
+      const quizExpId = (draft && draft.expId) ? draft.expId : baseExpId;
 
       if (draft && draft.testId === testId && Array.isArray(draft.answers) && draft.answers.length === totalQ) {
         activeQuiz = {
@@ -3439,26 +3606,19 @@
 
       saveQuizDraft();
 
-      // Marcar en la fila inicial del visitante que avanzó a este test
-      if (state.userExpId && state.userExpId !== quizExpId) {
-        dispatchSheetPayload({
-          action: "trackProgress",
-          expediente: state.userExpId,
-          test: `Catálogo Principal [${state.userExpId}]`,
-          etapaActual: `2_Paso_a_Test (${quizExpId})`,
-          estadoPago: `Inició ${meta.title}`,
-          dispositivo: getDeviceLabel(),
-          tiempoSegundos: getElapsedSeconds()
-        }, false);
-      }
+      const startStagePrefix = entrySource === "Directo_Video"
+        ? "1_Directo_Video"
+        : (entrySource === "URL_Directa"
+          ? "1_Directo_URL"
+          : (entrySource === "Cambio_Rapido" ? "2_Cambio_Test" : "2_Inicio_Test"));
 
       tracker.completed = false;
       tracker.exitSent = false;
       trackProgress({
         expId: quizExpId,
         testName: meta.title,
-        etapaActual: `2_Inicio_Test (Preg ${activeQuiz.index + 1}/${totalQ})`,
-        puntaje: `0/${totalQ} resp.`,
+        etapaActual: `${startStagePrefix} (Preg ${activeQuiz.index + 1}/${totalQ})`,
+        puntaje: `${activeQuiz.answers.filter(a => a !== null).length}/${totalQ} resp.`,
         codigo: quizExpId,
         estadoPago: `En curso (${quizExpId})`
       }, true);
@@ -3568,6 +3728,7 @@
     }
 
     function jumpToQuestion(idx) {
+      clearAutoAdvance();
       activeQuiz.index = idx;
       saveQuizDraft();
       renderCurrentQuestion();
@@ -3581,6 +3742,29 @@
       document.getElementById("quizHeaderSub").textContent = `Pregunta ${index + 1} de ${total}`;
       document.getElementById("quizProgressFill").style.width = `${(answeredCount / total) * 100}%`;
       renderQuestionMap();
+
+      // Mostrar selector rápido y gancho alineado al video solo en la Pregunta 1 para cero fricción
+      const qsWrap = document.getElementById("quizQuickSwitch");
+      if (qsWrap) {
+        qsWrap.style.display = index === 0 ? "flex" : "none";
+        ["manipulacion", "triada", "ci"].forEach(id => {
+          const b = document.getElementById(`qs_${id}`);
+          if (b) b.classList.toggle("active", testId === id);
+        });
+      }
+      const hookStrip = document.getElementById("quizHookStrip");
+      if (hookStrip) {
+        if (index === 0) {
+          hookStrip.style.display = "block";
+          hookStrip.innerHTML = testId === "ci"
+            ? "⚡ <strong>Gratis al responder • 40 preguntas (25 min):</strong> al finalizar recibes tu CI estimado, Gráficos Radar/Gauss y Matriz Psicométrica."
+            : "⚡ <strong>Gratis • 15 preguntas (4 min):</strong> responde con sinceridad y descubre tus puntos ciegos, tu Matriz Psicológica y Protocolo de 14 días.";
+        } else {
+          hookStrip.style.display = "none";
+        }
+      }
+      const exitBtn = document.getElementById("btnQuizExit");
+      if (exitBtn) exitBtn.textContent = answeredCount > 0 ? "Pausar" : "← Tests";
 
       const stageLabel = `3_Pregunta_${index + 1}_de_${total} (${answeredCount} resp.)`;
       const isMilestoneQ = ((index + 1) % 5 === 0) || (index === total - 1);
@@ -3629,12 +3813,29 @@
     }
 
     function selectOption(origIdx) {
+      clearAutoAdvance();
+      const wasUnanswered = activeQuiz.answers[activeQuiz.index] === null;
       activeQuiz.answers[activeQuiz.index] = origIdx;
       saveQuizDraft();
       renderCurrentQuestion();
+
+      // Auto-avance suave en móvil al responder una pregunta nueva (excepto la última)
+      if (wasUnanswered && activeQuiz.index < activeQuiz.answers.length - 1) {
+        const delayMs = activeQuiz.testId === "ci" ? 420 : 300;
+        autoAdvanceTimer = setTimeout(() => {
+          autoAdvanceTimer = null;
+          if (activeQuiz.testId && activeQuiz.index < activeQuiz.answers.length - 1) {
+            activeQuiz.index++;
+            saveQuizDraft();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }, delayMs);
+      }
     }
 
     function prevQuestion() {
+      clearAutoAdvance();
       if (activeQuiz.index > 0) {
         activeQuiz.index--;
         saveQuizDraft();
@@ -3643,6 +3844,7 @@
     }
 
     function skipQuestion() {
+      clearAutoAdvance();
       if (activeQuiz.index < activeQuiz.answers.length - 1) {
         activeQuiz.index++;
         saveQuizDraft();
@@ -3651,6 +3853,7 @@
     }
 
     function nextQuestion() {
+      clearAutoAdvance();
       const { index, answers, testId } = activeQuiz;
       if (index < answers.length - 1) {
         if (testId !== "ci" && answers[index] === null) {
@@ -3675,8 +3878,14 @@
     }
 
     function confirmExitQuiz() {
-      saveQuizDraft();
-      showMiniFeedback("✓ Progreso guardado automáticamente");
+      clearAutoAdvance();
+      const hasAnyAns = (activeQuiz.answers || []).some(a => a !== null);
+      if (hasAnyAns) {
+        saveQuizDraft();
+        showMiniFeedback("✓ Progreso guardado automáticamente");
+      } else {
+        clearQuizDraft();
+      }
       goHome();
     }
 
@@ -5458,25 +5667,51 @@
        INICIALIZACIÓN
        ========================================================================= */
     document.addEventListener("DOMContentLoaded", () => {
+      isDevMode = detectDevMode();
+      if (isDevMode) {
+        const pill = document.getElementById("devModePill");
+        if (pill) pill.classList.add("show");
+      }
+
       updateHeaderAndHomeUI();
       checkDraftAndPendingBanners();
 
       const shared = tryLoadSharedResultFromUrl();
+      const requestedTest = resolveTestFromUrl();
+      const isAdminHash = window.location.hash === "#admin-isaac";
+      const hasCompletedResults = Object.keys(state.results || {}).length > 0;
+
       if (shared) {
         sharedUrlResult = shared;
         showView("viewResult");
         renderResultScreen(shared);
+      } else if (isAdminHash) {
+        openAdminModal();
+      } else if (requestedTest === "__HOME__") {
+        trackProgress({
+          expId: state.userExpId,
+          testName: "Catálogo Principal",
+          etapaActual: "1_Abrio_Portal_Home",
+          estadoPago: "Visitante en inicio"
+        }, true);
+      } else if (requestedTest) {
+        // Arranque directo al test pedido por parámetro (?test=manipulacion, ?test=triada, ?test=ci, etc.)
+        const draft = loadQuizDraft();
+        const matchingDraft = (draft && draft.testId === requestedTest) ? draft : null;
+        launchQuiz(requestedTest, matchingDraft, "URL_Directa");
+      } else if (!hasCompletedResults) {
+        // Nuevo visitante desde anuncio de video -> entrar directo a Pregunta 1 de Manipulación Emocional (4 min)
+        const draft = loadQuizDraft();
+        const defaultTestId = (draft && draft.testId && (draft.answers || []).some(a => a !== null)) ? draft.testId : "manipulacion";
+        const matchingDraft = (draft && draft.testId === defaultTestId) ? draft : null;
+        launchQuiz(defaultTestId, matchingDraft, "Directo_Video");
       } else {
         trackProgress({
           expId: state.userExpId,
           testName: "Catálogo Principal",
-          etapaActual: "1_Abrio_Pagina",
-          estadoPago: "Visitante en inicio"
+          etapaActual: "1_Regreso_Portada",
+          estadoPago: "Usuario con historial"
         }, true);
-      }
-
-      if (window.location.hash === "#admin-isaac") {
-        openAdminModal();
       }
 
       setTimeout(() => {
