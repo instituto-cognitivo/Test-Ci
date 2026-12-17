@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#070B14" />
   <meta name="description" content="Evaluación Vocacional Integral (BEVI-136) calibrada por edad: descubre tu perfil RIASEC de Holland, aptitudes cognitivas objetivas, anclas de carrera y las 5 carreras universitarias o técnicas más compatibles en Perú." />
   <meta property="og:title" content="Instituto de Orientación Vocacional — Evaluación Integral Calibrada por Edad" />
-  <meta property="og:description" content="Hazlo para ti o regálalo por WhatsApp. 136 reactivos estructurados sobre Holland, DAT/PMA, Schein y Big Five. Incluye Guía Oficial en PDF y Matriz de 42 Carreras en Perú." />
+  <meta property="og:description" content="Plataforma 100% online y automatizada. 136 reactivos interactivos sobre Holland, DAT/PMA, Schein y Big Five con calificación al instante y Dossier de Resultados en PDF (4 páginas)." />
   <meta property="og:type" content="website" />
   <title>Evaluación Vocacional Integral (BEVI-136) — Orientación Científica Calibrada por Edad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -651,7 +651,7 @@
             <div>
               <div class="path-icon">🎓</div>
               <h3>Comprar para mí</h3>
-              <p>Configura tu edad, valida tu pago en segundos y <strong>empieza tu evaluación de inmediato</strong>. Incluye Guía PDF y guardado automático.</p>
+              <p>Configura tu edad, valida tu pago en segundos y <strong>empieza tu prueba interactiva online de inmediato</strong> con calificación automática y guardado en la nube.</p>
             </div>
             <button type="button" class="btn btn-gold btn-block" onclick="openCheckout('PERSONAL')">
               Comprar y Empezar (S/ 19.90) →
@@ -746,7 +746,7 @@
           <p class="sec-sub">Transparencia total antes de realizar cualquier pago:</p>
           <div class="deliver-list">
             <div class="deliver-item"><span>✓</span><div><strong>Usuario y Código personal (<code>VOC-XXXX-XXXX</code>):</strong> válidos para rendir desde celular o computadora con guardado automático pregunta por pregunta.</div></div>
-            <div class="deliver-item"><span>✓</span><div><strong>Guía Oficial en PDF (descarga inmediata al pagar):</strong> protocolo clínico paso a paso, cómo interpretar resultados y checklist para padres/evaluados.</div></div>
+            <div class="deliver-item"><span>✓</span><div><strong>Evaluación 100% Online, Interactiva y Automatizada:</strong> respondes directamente en la plataforma (no es un PDF para llenar), con cronómetro adaptativo y corrección automática al instante.</div></div>
             <div class="deliver-item"><span>✓</span><div><strong>Evaluación Adaptativa Calibrada por Edad:</strong> ajusta tiempos y baremos según tengas 14–15, 16–18, 19–24 o 25+ años.</div></div>
             <div class="deliver-item"><span>✓</span><div><strong>Informe Vocacional Oficial (Imprimible / PDF):</strong> Semáforo de Validez, Radar RIASEC, Matriz Interés vs. Aptitud, <strong>Top 5 Carreras en Perú</strong>, <strong>3 Carreras Trampa</strong> y <strong>Plan de 14 Días</strong>.</div></div>
           </div>
@@ -786,7 +786,7 @@
             </div>
           </div>
           <p style="font-size:13px; color:var(--text-soft);" id="chkHeaderLead">
-            Al confirmar tu pago <strong>ingresarás inmediatamente al test</strong> y tendrás a mano tu <strong>Usuario, Código y Guía Oficial en PDF</strong>.
+            Al confirmar tu pago <strong>ingresarás inmediatamente a tu evaluación interactiva online</strong> con calificación automática y tu <strong>Usuario y Código</strong> listos para guardar.
           </p>
         </div>
 
@@ -868,7 +868,7 @@
 
           <div class="total-summary-bar">
             <div>
-              <div style="font-size:11.5px; color:var(--text-soft);" id="chkBreakdownText">Evaluación Vocacional Integral (S/ 19.90) + Guía PDF</div>
+              <div style="font-size:11.5px; color:var(--text-soft);" id="chkBreakdownText">Evaluación Online Automatizada (S/ 19.90) + Informe Oficial al finalizar</div>
               <strong style="font-size:18px; color:var(--gold-bright);" id="chkTotalDisplay">Total a pagar: S/ 19.90</strong>
             </div>
             <div style="font-size:11.5px; color:#6EE7B7; font-weight:700;">✓ Pago único • Sin suscripciones</div>
@@ -1016,7 +1016,7 @@
   </main>
 
   <footer class="footer">
-    <p><strong>Instituto de Orientación Vocacional</strong> • Evaluación Psicométrica Calibrada por Edad (BEVI-136 MST)</p>
+    <p><strong>Instituto de Orientación Vocacional</strong> • Plataforma Interactiva Automatizada (BEVI-136 MST • v3.0)</p>
     <p style="margin-top:4px;">Soporte y validación de códigos: <strong>Isaac Escobedo</strong> • WhatsApp 930 201 691</p>
   </footer>
 
@@ -1756,7 +1756,7 @@ ${xrefPos}
       if (leadEl) {
         leadEl.innerHTML = isRegalo
           ? 'Al confirmar tu pago recibirás al instante el <strong>enlace directo, Usuario, Código y mensaje listo</strong> para enviar por WhatsApp.'
-          : 'Al confirmar tu pago <strong>entrarás inmediatamente al test (Pregunta 1)</strong> con tu <strong>Usuario, Código y Guía PDF</strong> visibles arriba para guardar.';
+          : 'Al confirmar tu pago <strong>entrarás inmediatamente a tu evaluación interactiva online (Pregunta 1)</strong> con tu <strong>Usuario y Código</strong> visibles arriba para guardar.';
       }
       const step3El = document.getElementById("chkStep3Title");
       if (step3El) {
@@ -1814,8 +1814,8 @@ ${xrefPos}
       const totalStr = total.toFixed(2);
       const addonsNames = checkoutState.selectedAddons.map(k => ADDON_MODULES[k].corto);
       document.getElementById("chkBreakdownText").textContent = addonsNames.length
-        ? `Vocacional Integral (S/ 19.90) + ${addonsNames.join(" + ")} + Guía PDF`
-        : "Evaluación Vocacional Integral (S/ 19.90) + Guía Oficial PDF";
+        ? `Evaluación Online Automatizada (S/ 19.90) + ${addonsNames.join(" + ")}`
+        : "Evaluación Online Automatizada (S/ 19.90) + Informe Oficial de 4 páginas al terminar";
       document.getElementById("chkTotalDisplay").textContent = `Total a pagar: S/ ${totalStr}`;
 
       const yM = document.getElementById("yapeMonto");
@@ -2113,14 +2113,9 @@ ${xrefPos}
             <button type="button" class="btn btn-gold btn-block" id="btnCopyGiftFullMsg">
               📋 Copiar Mensaje Completo (Link + Usuario + Código)
             </button>
-            <div class="grid-2">
-              <button type="button" class="btn btn-outline btn-block" id="btnDlGuidePdf">
-                📄 Descargar Guía PDF
-              </button>
-              <button type="button" class="btn btn-ghost btn-block" id="btnCopyGiftLinkOnly">
-                🔗 Copiar solo el enlace
-              </button>
-            </div>
+            <button type="button" class="btn btn-outline btn-block" id="btnCopyGiftLinkOnly">
+              🔗 Copiar solo el enlace directo
+            </button>
           </div>
         </div>
       `;
@@ -2137,7 +2132,6 @@ ${xrefPos}
 
       document.getElementById("btnCopyGiftFullMsg").onclick = () => copyText(ta.value, "✓ Mensaje completo con enlace, Usuario y Código copiado");
       document.getElementById("btnCopyGiftLinkOnly").onclick = () => copyText(directLink, "✓ Enlace directo copiado");
-      document.getElementById("btnDlGuidePdf").onclick = () => downloadOfficialGuidePdf({ ...info, miniUsuario: userHandle });
     }
 
     /* =========================================================================
@@ -2224,11 +2218,8 @@ ${xrefPos}
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold" style="flex:1;" onclick="resumeSavedConsultorioSession()">
+              <button type="button" class="btn btn-gold btn-block" onclick="resumeSavedConsultorioSession()">
                 ▶️ Continuar en ${whereLabel.split("(")[0].trim()} →
-              </button>
-              <button type="button" class="btn btn-outline" onclick="downloadOfficialGuidePdf(activeSession)">
-                📄 Guía PDF
               </button>
             </div>
           `;
@@ -2279,11 +2270,8 @@ ${xrefPos}
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold" style="flex:1;" onclick="beginConsultorioSession()">
-              🎯 Comenzar Evaluación Ahora →
-            </button>
-            <button type="button" class="btn btn-outline" onclick="downloadOfficialGuidePdf(activeSession)">
-              📄 Descargar Guía PDF
+            <button type="button" class="btn btn-gold btn-block" onclick="beginConsultorioSession()">
+              🎯 Comenzar Evaluación Online Ahora →
             </button>
           </div>
         `;
@@ -2393,8 +2381,7 @@ ${xrefPos}
             <span class="cred-chip">🔑 Código: <code style="color:var(--gold-bright);">${activeSession.codigo}</code></span>
           </div>
           <div class="cred-actions">
-            <button type="button" class="cred-mini-btn gold" onclick="copyConsultorioAccess()">📋 Copiar Usuario y Código</button>
-            <button type="button" class="cred-mini-btn" onclick="downloadOfficialGuidePdf(activeSession)">📄 Descargar Guía Oficial PDF</button>
+            <button type="button" class="cred-mini-btn gold" onclick="copyConsultorioAccess()">📋 Copiar Usuario, Código y enlace</button>
           </div>
         </div>
       `;
@@ -2547,7 +2534,7 @@ ${xrefPos}
                 <div id="cloudSyncBadge" style="font-size:11px; color:#6EE7B7; margin-top:2px;">☁️ Sincronizado pregunta por pregunta</div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="toggleConsultorioCredBanner()">🔑 Mis datos / Guía</button>
+                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="toggleConsultorioCredBanner()">🔑 Mi acceso</button>
                 <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="pauseAndExitConsultorio()">Guardar y salir</button>
               </div>
             </div>
@@ -2662,7 +2649,7 @@ ${xrefPos}
                 <div id="cloudSyncBadge" style="font-size:11px; color:#6EE7B7; margin-top:2px;">☁️ Sincronizado pregunta por pregunta</div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="toggleConsultorioCredBanner()">🔑 Mis datos / Guía</button>
+                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="toggleConsultorioCredBanner()">🔑 Mi acceso</button>
                 <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="pauseAndExitConsultorio()">Guardar y salir</button>
               </div>
             </div>
@@ -3377,8 +3364,7 @@ ${xrefPos}
         <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <button class="btn btn-ghost" onclick="goHome()">← Inicio</button>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-outline" onclick="downloadOfficialGuidePdf(activeSession)">📄 Guía PDF</button>
-            <button class="btn btn-gold" onclick="window.print()">🖨️ Guardar / Imprimir Dossier PDF (4 Páginas)</button>
+            <button class="btn btn-gold" onclick="window.print()">🖨️ Guardar / Imprimir Informe Oficial PDF (4 Páginas)</button>
           </div>
         </div>
 
