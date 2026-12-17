@@ -405,8 +405,89 @@
     .dev-pill.show { display: inline-flex; }
     .footer { text-align: center; padding: 24px 16px 36px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-size: 12px; }
 
+    
+    /* QUICK ACCESS INPUT IN HERO CARD 1 & HOW-IT-WORKS STRIP */
+    .hero-quick-box { display: grid; gap: 8px; margin-top: 6px; }
+    .hero-quick-input {
+      width: 100%; background: rgba(6, 10, 20, 0.85);
+      border: 1.5px solid rgba(255,255,255,0.18); color: #fff;
+      padding: 11px 13px; border-radius: 11px; font-size: 13.5px;
+      font-family: monospace; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; outline: none; transition: border-color 0.2s ease;
+    }
+    .hero-quick-input:focus { border-color: var(--gold-bright); background: rgba(6, 10, 20, 0.98); }
+    .hero-quick-input::placeholder { text-transform: none; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+
+    .how-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-bottom: 20px;
+    }
+    .how-step {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 15px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 11px;
+    }
+    .how-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--gold-dim); border: 1px solid var(--border-strong);
+      color: var(--gold-bright); font-weight: 800; font-size: 12.5px;
+      display: grid; place-items: center; margin-top: 1px;
+    }
+    .how-step strong { display: block; font-size: 13.2px; color: #fff; margin-bottom: 2px; }
+    .how-step span { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+    /* COLLAPSIBLE CREDENTIALS BANNER IN MODO CONSULTORIO */
+    .cred-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(212, 175, 55, 0.11));
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-radius: 15px; padding: 13px 15px; margin-bottom: 12px;
+    }
+    .cred-banner-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cred-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;
+    }
+    .cred-chip {
+      background: rgba(6, 10, 20, 0.85); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 9px; padding: 6px 11px; font-size: 12.5px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cred-chip code { font-family: monospace; font-weight: 800; font-size: 13.5px; letter-spacing: 0.05em; }
+    .cred-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cred-mini-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; padding: 6px 11px; border-radius: 9px; font-size: 12px;
+      font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.16s ease;
+    }
+    .cred-mini-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+    .cred-mini-btn.gold { background: var(--gold-dim); border-color: var(--border-strong); color: var(--gold-bright); }
+
+    /* GIFT DELIVERY SCREEN */
+    .gift-cred-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      background: rgba(6, 10, 20, 0.88); border: 1.5px solid var(--gold-bright);
+      border-radius: 15px; padding: 15px; margin: 14px 0; text-align: left;
+    }
+    .gift-cred-item {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .gift-cred-item.full { grid-column: 1 / -1; }
+    .gift-cred-label { font-size: 10.5px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 3px; }
+    .gift-cred-val { font-family: monospace; font-size: 16px; font-weight: 900; color: var(--gold-bright); word-break: break-all; }
+    .gift-msg-box {
+      width: 100%; min-height: 155px; background: rgba(6, 10, 20, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 13px;
+      color: #ECFDF5; padding: 13px 14px; font-family: 'Inter', sans-serif;
+      font-size: 13.2px; line-height: 1.52; resize: vertical; outline: none;
+    }
+    .gift-msg-box:focus { border-color: var(--emerald); }
+
+    .field-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.38; }
+
     @media (max-width: 820px) {
-      .paths-grid, .grid-2, .age-grid, .pay-grid-3 { grid-template-columns: 1fr; }
+      .paths-grid, .grid-2, .age-grid, .pay-grid-3, .how-strip, .gift-cred-grid { grid-template-columns: 1fr; }
     }
     @media print {
       body { background: #fff !important; color: #0F172A !important; }
@@ -433,7 +514,7 @@
       </div>
       <div class="nav-actions">
         <button class="nav-pill" onclick="openSampleReportModal()">👁️ Ver Ejemplo de Informe</button>
-        <button class="nav-pill" onclick="goRedeemView()">🔑 Canjear Código</button>
+        <button class="nav-pill" onclick="goRedeemView()">🔑 Ya tengo mi código</button>
       </div>
     </div>
   </header>
@@ -452,37 +533,68 @@
         </p>
 
         <div class="paths-grid">
-          <div class="path-card featured">
-            <div>
-              <div class="path-icon">🎓</div>
-              <h3>Hacerlo para mí</h3>
-              <p>Obtén tu código personal, descarga tu <strong>Guía Oficial en PDF</strong> y rinde los 4 bloques en Modo Consultorio sin distracciones.</p>
-            </div>
-            <button class="btn btn-gold btn-block" onclick="openCheckout('PERSONAL')">
-              Obtener Mi Código (S/ 19.90) →
-            </button>
-          </div>
-
-          <div class="path-card">
-            <div>
-              <div class="path-icon">🎁</div>
-              <h3>Regalar a alguien</h3>
-              <p>Ideal para hijos, sobrinos o amigos. Genera una tarjeta personalizada con código único lista para enviar por WhatsApp.</p>
-            </div>
-            <button class="btn btn-emerald btn-block" onclick="openCheckout('REGALO')">
-              Generar Código de Regalo →
-            </button>
-          </div>
-
+          <!-- 1.ª OPCIÓN: YA TENGO MI CÓDIGO (ACCESO DIRECTO) -->
           <div class="path-card">
             <div>
               <div class="path-icon">🔑</div>
-              <h3>Ya tengo un código</h3>
-              <p>Canjea el código que compraste o te regalaron, retoma una sesión pausada o abre tu Informe Oficial ya completado.</p>
+              <h3>Ya tengo mi código</h3>
+              <p>Ingresa tu <strong>Código</strong> o <strong>Usuario</strong> para iniciar, continuar en la pregunta donde te quedaste o abrir tu Informe Oficial.</p>
             </div>
-            <button class="btn btn-outline btn-block" onclick="goRedeemView()">
-              Ingresar Mi Código →
+            <div class="hero-quick-box">
+              <input class="hero-quick-input" id="heroQuickCode" type="text" placeholder="Ej. VOC-8K4M-2P9X o MATEO-4821" onkeydown="if(event.key==='Enter') quickHeroRedeem()" />
+              <button type="button" class="btn btn-outline btn-block" onclick="quickHeroRedeem()">
+                Ingresar ahora →
+              </button>
+            </div>
+          </div>
+
+          <!-- 2.ª OPCIÓN: COMPRAR PARA MÍ (DESTACADA EN DORADO -> DIRECTO AL TEST) -->
+          <div class="path-card featured">
+            <div>
+              <div class="path-icon">🎓</div>
+              <h3>Comprar para mí</h3>
+              <p>Configura tu edad, valida tu pago en segundos y <strong>empieza tu evaluación de inmediato</strong>. Incluye Guía PDF y guardado automático.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-block" onclick="openCheckout('PERSONAL')">
+              Comprar y Empezar (S/ 19.90) →
             </button>
+          </div>
+
+          <!-- 3.ª OPCIÓN: REGALAR UN CÓDIGO -->
+          <div class="path-card">
+            <div>
+              <div class="path-icon">🎁</div>
+              <h3>Regalar un código</h3>
+              <p>Ideal para hijos, sobrinos o amigos. Recibe al instante el <strong>enlace directo, Usuario, Código y mensaje listo</strong> para enviar por WhatsApp.</p>
+            </div>
+            <button type="button" class="btn btn-emerald btn-block" onclick="openCheckout('REGALO')">
+              Regalar un Código →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRANJA CLARA: CÓMO FUNCIONA EN 3 PASOS -->
+      <div class="how-strip">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <div>
+            <strong>Compra o ingresa tu código</strong>
+            <span>Si compras para ti, entras directo a la Pregunta 1. Si regalas, recibes el enlace y mensaje listo para enviar.</span>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <div>
+            <strong>Avance guardado pregunta por pregunta</strong>
+            <span>Si cambias de celular, navegador o pierdes conexión, retomas exactamente donde te quedaste con tu Usuario o Código.</span>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <div>
+            <strong>Informe Oficial imprimible en PDF</strong>
+            <span>Recibes tu perfil RIASEC, 5 aptitudes objetivas, Top 5 carreras en Perú, 3 carreras trampa y Plan de 14 Días.</span>
           </div>
         </div>
       </div>
@@ -535,7 +647,7 @@
           <h2 class="sec-title">3. Qué Recibes Exactamente al Adquirir tu Código</h2>
           <p class="sec-sub">Transparencia total antes de realizar cualquier pago:</p>
           <div class="deliver-list">
-            <div class="deliver-item"><span>✓</span><div><strong>Código Único Activable (<code>VOC-XXXX-XXXX</code>):</strong> válido para rendir desde celular o computadora con guardado automático entre bloques.</div></div>
+            <div class="deliver-item"><span>✓</span><div><strong>Usuario y Código personal (<code>VOC-XXXX-XXXX</code>):</strong> válidos para rendir desde celular o computadora con guardado automático pregunta por pregunta.</div></div>
             <div class="deliver-item"><span>✓</span><div><strong>Guía Oficial en PDF (descarga inmediata al pagar):</strong> protocolo clínico paso a paso, cómo interpretar resultados y checklist para padres/evaluados.</div></div>
             <div class="deliver-item"><span>✓</span><div><strong>Evaluación Adaptativa Calibrada por Edad:</strong> ajusta tiempos y baremos según tengas 14–15, 16–18, 19–24 o 25+ años.</div></div>
             <div class="deliver-item"><span>✓</span><div><strong>Informe Vocacional Oficial (Imprimible / PDF):</strong> Semáforo de Validez, Radar RIASEC, Matriz Interés vs. Aptitud, <strong>Top 5 Carreras en Perú</strong>, <strong>3 Carreras Trampa</strong> y <strong>Plan de 14 Días</strong>.</div></div>
@@ -575,8 +687,8 @@
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:12px;" id="btnSwitchRegalo" onclick="setCheckoutMode('REGALO')">Para regalar 🎁</button>
             </div>
           </div>
-          <p style="font-size:13px; color:var(--text-soft);">
-            Al confirmar tu pago recibirás al instante tu <strong>Código Único</strong> y la descarga directa de la <strong>Guía Oficial en PDF</strong>.
+          <p style="font-size:13px; color:var(--text-soft);" id="chkHeaderLead">
+            Al confirmar tu pago <strong>ingresarás inmediatamente al test</strong> y tendrás a mano tu <strong>Usuario, Código y Guía Oficial en PDF</strong>.
           </p>
         </div>
 
@@ -606,6 +718,14 @@
               <strong>25 años a más</strong>
               <span>Adulto / Reinvención o posgrado</span>
             </button>
+          </div>
+
+          <div id="chkPersonalFields" style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08);">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="chkNombrePersonal">Nombre completo de quien realizará la evaluación (aparecerá en el Informe Oficial) *</label>
+              <input class="input-field" id="chkNombrePersonal" type="text" placeholder="Ej. Mateo Rojas" />
+              <div class="field-hint">Si otra persona (mamá, papá o familiar) realizará el Yape/Plin, igual escribe aquí el nombre del estudiante o evaluado.</div>
+            </div>
           </div>
 
           <div id="chkGiftFields" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08);">
@@ -661,7 +781,7 @@
         <div class="step-box">
           <div class="step-head">
             <div class="step-num">3</div>
-            <h3>Confirma tu pago y descarga tu Código + Guía PDF</h3>
+            <h3 id="chkStep3Title">Confirma tu pago y comienza tu evaluación al instante</h3>
           </div>
 
           <div class="pay-tabs">
@@ -686,7 +806,7 @@
             </div>
             <div class="pay-grid-3">
               <div>
-                <label for="yapeNombre">Nombre en tu Yape *</label>
+                <label for="yapeNombre">Titular del Yape (quien pagó) *</label>
                 <input class="input-field" id="yapeNombre" type="text" placeholder="Ej. Carlos Mendoza" />
               </div>
               <div>
@@ -694,12 +814,12 @@
                 <input class="input-field" id="yapeMonto" type="number" step="0.01" inputmode="decimal" value="19.90" />
               </div>
               <div>
-                <label for="yapeCod3">Cód. seguridad (3 díg.) *</label>
+                <label for="yapeCod3">Cód. seguridad Yape (3 díg.) *</label>
                 <input class="input-field" id="yapeCod3" type="text" maxlength="3" inputmode="numeric" placeholder="000" style="text-align:center; font-weight:800; letter-spacing:0.2em;" />
               </div>
             </div>
             <button type="button" class="btn btn-emerald btn-block" id="btnVerifyYape" onclick="submitPaymentVerification('yape')">
-              ⚡ Verificar Yape y Generar Código + Guía PDF
+              ⚡ Verificar Yape y Continuar →
             </button>
             <div class="code-msg" id="msgYape"></div>
           </div>
@@ -711,7 +831,7 @@
             </div>
             <div class="grid-2" style="margin-bottom:12px;">
               <div>
-                <label for="plinNombre">Nombre y apellido en tu Plin *</label>
+                <label for="plinNombre">Titular del Plin (quien pagó) *</label>
                 <input class="input-field" id="plinNombre" type="text" placeholder="Ej. Carlos Mendoza" />
               </div>
               <div>
@@ -720,7 +840,7 @@
               </div>
             </div>
             <button type="button" class="btn btn-emerald btn-block" id="btnVerifyPlin" onclick="submitPaymentVerification('plin')">
-              ⚡ Verificar Plin y Generar Código + Guía PDF
+              ⚡ Verificar Plin y Continuar →
             </button>
             <div class="code-msg" id="msgPlin"></div>
           </div>
@@ -738,7 +858,7 @@
           <!-- BOTÓN SOLO EN MODO PRUEBA (?dev=1) -->
           <div id="devCheckoutBox" style="display:none; margin-top:14px; padding-top:12px; border-top:1px dashed rgba(245,158,11,0.5);">
             <button type="button" class="btn btn-outline btn-block" onclick="simulateDevPurchase()">
-              🛠️ [Modo Prueba ?dev=1] Simular Pago Exitoso y Generar Código + PDF
+              🛠️ [Modo Prueba ?dev=1] Simular Pago Exitoso
             </button>
           </div>
         </div>
@@ -762,15 +882,15 @@
         </div>
 
         <div class="step-box highlight" id="redeemLookupBox">
-          <span class="pill-badge">🔑 Activación de Expediente</span>
-          <h2 style="font-size:22px; color:#fff; margin-bottom:6px;">Ingresa tu Código o Mini Usuario</h2>
+          <span class="pill-badge">🔑 Acceso con Código o Usuario</span>
+          <h2 style="font-size:22px; color:#fff; margin-bottom:6px;">Ingresa tu Código o Usuario</h2>
           <p style="font-size:13px; color:var(--text-soft); margin-bottom:14px;">
-            Escribe tu <strong>Código Único</strong> (ej. <code>VOC-8K4M-2P9X</code>) o tu <strong>Mini Usuario</strong> (ej. <code>MATEO-4821</code>) para retomar exactamente en la pregunta donde te quedaste desde cualquier navegador o dispositivo.
+            Escribe tu <strong>Código</strong> (ej. <code>VOC-8K4M-2P9X</code>) o tu <strong>Usuario</strong> (ej. <code>MATEO-4821</code>) para iniciar tu prueba, retomar exactamente la pregunta donde te quedaste o abrir tu Informe Oficial.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <input class="input-field" id="redeemCodeInput" type="text" placeholder="VOC-XXXX-XXXX o MATEO-4821" style="flex:1; min-width:200px; text-transform:uppercase; font-weight:800; letter-spacing:0.1em; font-size:16px;" onkeydown="if(event.key==='Enter') lookupRedeemCode()" />
             <button type="button" class="btn btn-gold" id="btnLookupCode" onclick="lookupRedeemCode()">
-              Continuar →
+              Ingresar →
             </button>
           </div>
           <div class="code-msg" id="redeemLookupMsg"></div>
@@ -1184,7 +1304,7 @@
         { y: 780, size: 16, bold: true,  txt: "INSTITUTO DE ORIENTACION VOCACIONAL" },
         { y: 760, size: 12, bold: true,  txt: "GUIA OFICIAL DEL EVALUADO Y PROTOCOLO DE APLICACION (BEVI-136)" },
         { y: 734, size: 10, bold: true,  txt: "DATOS DE TU EXPEDIENTE ACTIVADO:" },
-        { y: 718, size: 10, bold: false, txt: "Codigo: " + (codeInfo.codigo || "VOC-ACTIVO") + "  |  Mini Usuario: " + (codeInfo.miniUsuario || "AUTO") + "  |  Modalidad: " + (codeInfo.modalidad || "PERSONAL") },
+        { y: 718, size: 10, bold: false, txt: "Codigo: " + (codeInfo.codigo || "VOC-ACTIVO") + "  |  Usuario: " + (codeInfo.miniUsuario || "AUTO") + "  |  Modalidad: " + (codeInfo.modalidad || "PERSONAL") },
         { y: 704, size: 10, bold: false, txt: "Tramo de Edad Calibrado: " + baremo.etiqueta },
         { y: 690, size: 10, bold: false, txt: "Complementos Activos: " + addonsTxt },
 
@@ -1439,11 +1559,28 @@ ${xrefPos}
     }
 
     function goHome() { switchView("viewHome", false); }
+    function cleanServerText(str) {
+      return String(str || "").replace(/mini\s+usuario/gi, "usuario");
+    }
+
     function goRedeemView() {
       trackFunnelPhase("2B_Abrio_Canje_Codigo", { detalle: "Entró a pantalla de canje" });
       switchView("viewRedeem", false);
       document.getElementById("redeemWelcomeBox").style.display = "none";
       document.getElementById("redeemLookupMsg").textContent = "";
+    }
+
+    function quickHeroRedeem() {
+      const quickEl = document.getElementById("heroQuickCode");
+      const val = quickEl ? quickEl.value.trim().toUpperCase() : "";
+      goRedeemView();
+      const inputEl = document.getElementById("redeemCodeInput");
+      if (val && inputEl) {
+        inputEl.value = val;
+        lookupRedeemCode();
+      } else if (inputEl) {
+        inputEl.focus();
+      }
     }
     function openSampleReportModal() { trackFunnelPhase("2_Vio_Ejemplo_Informe", { detalle: "Abrió modal de muestra" }); document.getElementById("sampleModal").classList.add("open"); }
     function closeSampleModal() { document.getElementById("sampleModal").classList.remove("open"); }
@@ -1512,6 +1649,24 @@ ${xrefPos}
       document.getElementById("btnSwitchPersonal").classList.toggle("btn-gold", !isRegalo);
       document.getElementById("btnSwitchRegalo").classList.toggle("btn-gold", isRegalo);
       document.getElementById("chkGiftFields").style.display = isRegalo ? "block" : "none";
+      const persBox = document.getElementById("chkPersonalFields");
+      if (persBox) persBox.style.display = isRegalo ? "none" : "block";
+      const leadEl = document.getElementById("chkHeaderLead");
+      if (leadEl) {
+        leadEl.innerHTML = isRegalo
+          ? 'Al confirmar tu pago recibirás al instante el <strong>enlace directo, Usuario, Código y mensaje listo</strong> para enviar por WhatsApp.'
+          : 'Al confirmar tu pago <strong>entrarás inmediatamente al test (Pregunta 1)</strong> con tu <strong>Usuario, Código y Guía PDF</strong> visibles arriba para guardar.';
+      }
+      const step3El = document.getElementById("chkStep3Title");
+      if (step3El) {
+        step3El.textContent = isRegalo
+          ? "Confirma tu pago y genera el enlace + credenciales de regalo"
+          : "Confirma tu pago e ingresa inmediatamente a tu evaluación";
+      }
+      const btnY = document.getElementById("btnVerifyYape");
+      const btnP = document.getElementById("btnVerifyPlin");
+      if (btnY && !btnY.disabled) btnY.textContent = isRegalo ? "⚡ Verificar Yape y Generar Regalo →" : "⚡ Verificar Yape y Empezar Test Ahora →";
+      if (btnP && !btnP.disabled) btnP.textContent = isRegalo ? "⚡ Verificar Plin y Generar Regalo →" : "⚡ Verificar Plin y Empezar Test Ahora →";
 
       document.querySelectorAll("#chkAgeGrid .age-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.age === checkoutState.edadTramo);
@@ -1593,18 +1748,26 @@ ${xrefPos}
       const btn = document.getElementById(isYape ? "btnVerifyYape" : "btnVerifyPlin");
 
       const isRegalo = checkoutState.modalidad === "REGALO";
-      const destinatario = isRegalo ? document.getElementById("chkDestinatario").value.trim() : nombre;
-      const comprador = isRegalo ? (document.getElementById("chkCompradorRegalo").value.trim() || nombre) : nombre;
+      const nombrePersonal = (document.getElementById("chkNombrePersonal")?.value || "").trim();
+      const destinatario = isRegalo ? document.getElementById("chkDestinatario").value.trim() : (nombrePersonal || nombre);
+      const comprador = isRegalo ? (document.getElementById("chkCompradorRegalo").value.trim() || nombre) : (nombrePersonal || nombre);
       const dedicatoria = isRegalo ? document.getElementById("chkDedicatoria").value.trim() : "";
 
+      if (!isRegalo && !nombrePersonal) {
+        msgEl.style.color = "#FDA4AF";
+        msgEl.textContent = "Escribe arriba en el Paso 1 el nombre completo de quien realizará la evaluación.";
+        document.getElementById("chkNombrePersonal")?.focus();
+        return;
+      }
       if (isRegalo && !destinatario) {
         msgEl.style.color = "#FDA4AF";
         msgEl.textContent = "Escribe el nombre de la persona que recibirá el regalo arriba en el Paso 1.";
+        document.getElementById("chkDestinatario")?.focus();
         return;
       }
       if (!nombre || isNaN(monto) || monto <= 0) {
         msgEl.style.color = "#FDA4AF";
-        msgEl.textContent = "Completa tu nombre y el monto enviado.";
+        msgEl.textContent = "Completa el nombre del titular del pago y el monto enviado.";
         return;
       }
       if (isYape && cod3.length !== 3) {
@@ -1651,10 +1814,18 @@ ${xrefPos}
             codigoEmitido: res.codigo,
             detalle: "Venta completada S/ " + Number(res.monto || monto).toFixed(2)
           }, true);
-          showIssuedCodeScreen(res);
+
+          if (res.modalidad === "REGALO") {
+            showIssuedCodeScreen(res);
+          } else {
+            launchImmediatePersonalTest({
+              ...res,
+              evaluadoNombre: nombrePersonal || res.comprador || nombre
+            });
+          }
         } else {
           msgEl.style.color = "#FDA4AF";
-          msgEl.textContent = "⚠️ " + ((res && res.error) || "No encontramos el pago aún. Espera 10 segundos y reintenta.");
+          msgEl.textContent = "⚠️ " + cleanServerText((res && res.error) || "No encontramos el pago aún. Espera 10 segundos y reintenta.");
         }
       } catch (err) {
         msgEl.style.color = "#FCD34D";
@@ -1677,11 +1848,12 @@ ${xrefPos}
 
     function simulateDevPurchase() {
       const isRegalo = checkoutState.modalidad === "REGALO";
-      const destinatario = isRegalo ? (document.getElementById("chkDestinatario").value.trim() || "Mateo (Prueba)") : "Evaluado Prueba";
-      const comprador = isRegalo ? (document.getElementById("chkCompradorRegalo").value.trim() || "Tío Carlos") : "Evaluado Prueba";
+      const nombrePersonal = (document.getElementById("chkNombrePersonal")?.value || "").trim() || "Mateo Rojas";
+      const destinatario = isRegalo ? (document.getElementById("chkDestinatario").value.trim() || "Mateo Rojas") : nombrePersonal;
+      const comprador = isRegalo ? (document.getElementById("chkCompradorRegalo").value.trim() || "Tío Carlos") : nombrePersonal;
       const dedicatoria = isRegalo ? (document.getElementById("chkDedicatoria").value.trim() || "Para que elijas tu carrera con claridad y evidencia.") : "";
       const fakeCode = "VOC-DEV" + Math.floor(1 + Math.random() * 9) + "-" + Math.floor(1000 + Math.random() * 8999);
-      const miniUsuario = generateClientMiniUser(isRegalo ? destinatario : comprador);
+      const miniUsuario = generateClientMiniUser(isRegalo ? destinatario : nombrePersonal);
 
       const codeObj = {
         ok: true,
@@ -1693,10 +1865,15 @@ ${xrefPos}
         comprador,
         destinatario,
         dedicatoria,
+        evaluadoNombre: destinatario,
         isDevSimulated: true
       };
       saveDevCodeLocal(codeObj);
-      showIssuedCodeScreen(codeObj);
+      if (isRegalo) {
+        showIssuedCodeScreen(codeObj);
+      } else {
+        launchImmediatePersonalTest(codeObj);
+      }
     }
 
     function saveDevCodeLocal(obj) {
@@ -1712,7 +1889,7 @@ ${xrefPos}
           comprador: obj.comprador,
           destinatario: obj.destinatario,
           dedicatoria: obj.dedicatoria,
-          evaluadoNombre: obj.destinatario || obj.comprador,
+          evaluadoNombre: obj.evaluadoNombre || obj.destinatario || obj.comprador,
           resultadoJSON: null,
           addonsResultadosJSON: "{}"
         };
@@ -1720,101 +1897,150 @@ ${xrefPos}
       } catch (e) {}
     }
 
+    /* =========================================================================
+       REDIRECCIÓN INMEDIATA AL TEST TRAS COMPRA PERSONAL (0 PANTALLAS EXTRA)
+       ========================================================================= */
+    let consultorioBannerOpen = false;
+
+    function launchImmediatePersonalTest(info) {
+      const userHandle = info.miniUsuario || generateClientMiniUser(info.evaluadoNombre || info.comprador);
+      activeSession = {
+        ok: true,
+        estado: "EN_PROGRESO",
+        codigo: info.codigo,
+        miniUsuario: userHandle,
+        modalidad: "PERSONAL",
+        edadTramo: info.edadTramo || checkoutState.edadTramo || "16-18",
+        addons: info.addons || [],
+        comprador: info.comprador || info.evaluadoNombre || "",
+        destinatario: info.destinatario || "",
+        dedicatoria: "",
+        evaluadoNombre: info.evaluadoNombre || info.comprador || "Evaluado",
+        addonsResultadosJSON: "{}"
+      };
+
+      // Activar expediente en servidor en segundo plano sin frenar el inicio del test
+      if (activeSession.codigo.startsWith("VOC-DEV")) {
+        try {
+          const db = JSON.parse(localStorage.getItem("voc_dev_codes") || "{}");
+          if (db[activeSession.codigo]) {
+            db[activeSession.codigo].estado = "EN_PROGRESO";
+            db[activeSession.codigo].evaluadoNombre = activeSession.evaluadoNombre;
+            localStorage.setItem("voc_dev_codes", JSON.stringify(db));
+          }
+        } catch (e) {}
+      } else {
+        apiGet({
+          action: "redeemVocationalCode",
+          codigo: activeSession.codigo,
+          evaluadoNombre: activeSession.evaluadoNombre,
+          edadTramo: activeSession.edadTramo,
+          miniUsuario: activeSession.miniUsuario,
+          soloConsultar: "0"
+        }).catch(() => {});
+      }
+
+      consultorioBannerOpen = true;
+      startVocationalRunner(null);
+      saveSessionCheckpoint(true);
+      showToast("✅ Pago confirmado • Tu evaluación ha comenzado");
+    }
+
+    /* =========================================================================
+       PANTALLA DE ENTREGA DE REGALO: LINK + USUARIO + CÓDIGO + MENSAJE LISTO
+       ========================================================================= */
     function showIssuedCodeScreen(info) {
       switchView("viewIssued", false);
-      const isRegalo = info.modalidad === "REGALO";
       const baseUrl = window.location.href.split("?")[0].split("#")[0];
       const directLink = `${baseUrl}?codigo=${encodeURIComponent(info.codigo)}`;
       const baremo = MOTOR.obtenerBaremo(info.edadTramo);
       const addonsNames = (info.addons || []).map(k => ADDON_MODULES[k] ? ADDON_MODULES[k].corto : k);
-      const miniUser = info.miniUsuario || generateClientMiniUser(info.destinatario || info.comprador);
+      const userHandle = info.miniUsuario || generateClientMiniUser(info.destinatario || info.comprador);
+      const destName = info.destinatario || "hola";
+      const senderName = info.comprador || "Alguien especial";
 
-      const waGiftText =
-        `🎁 *¡Hola ${info.destinatario || ""}! ${info.comprador || "Alguien especial"} te regaló tu Evaluación Vocacional Integral (BEVI-136).*
-
-` +
-        (info.dedicatoria ? `_"${info.dedicatoria}"_
-
-` : "") +
-        `🔑 *Tu Código Único:* ${info.codigo}
-` +
-        `👤 *Tu Mini Usuario:* ${miniUser}
-` +
-        `🎯 *Calibrado para:* ${baremo.etiqueta}
-` +
-        (addonsNames.length ? `✨ *Incluye además:* ${addonsNames.join(" + ")}
-` : "") +
-        `
-👉 *Abre este enlace directo para comenzar (puedes retomarlo en cualquier navegador con tu Código o Mini Usuario):*
-${directLink}`;
-
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(waGiftText)}`;
+      const defaultGiftMsg =
+        `🎁 ¡Hola ${destName}! ${senderName} te regaló tu Evaluación Vocacional Integral (BEVI-136).\n\n` +
+        (info.dedicatoria ? `"${info.dedicatoria}"\n\n` : "") +
+        `👉 Ingresa directo desde este enlace:\n${directLink}\n\n` +
+        `🔑 Tus credenciales de acceso:\n` +
+        `• Usuario: ${userHandle}\n` +
+        `• Código: ${info.codigo}\n` +
+        `🎯 Calibrado para: ${baremo.etiqueta}\n` +
+        (addonsNames.length ? `✨ Incluye además: ${addonsNames.join(" + ")}\n` : "") +
+        `\n☁️ Tu avance se guarda pregunta por pregunta: si cambias de celular o navegador, solo ingresa tu Usuario o Código para continuar exactamente donde te quedaste.`;
 
       document.getElementById("issuedContainer").innerHTML = `
-        <div class="step-box highlight" style="text-align:center;">
-          <span class="pill-badge">✅ Pago Confirmado • Expediente Generado</span>
-          <h2 style="font-size:24px; color:#fff; margin-bottom:6px;">
-            ${isRegalo ? "¡Tu Código de Regalo está Listo!" : "¡Tu Código y Mini Usuario están Listos!"}
-          </h2>
-          <p style="font-size:13.5px; color:var(--text-soft); max-width:560px; margin:0 auto 16px;">
-            Con tu <strong>Código</strong> o tu <strong>Mini Usuario</strong> cada respuesta queda guardada en la nube para continuar en cualquier otro navegador o dispositivo exactamente donde te quedaste.
-          </p>
+        <div class="step-box highlight">
+          <div style="text-align:center;">
+            <span class="pill-badge">✅ Pago Confirmado • Regalo Listo para Enviar</span>
+            <h2 style="font-size:24px; color:#fff; margin-bottom:6px;">¡Tu Regalo Vocacional está Listo!</h2>
+            <p style="font-size:13.5px; color:var(--text-soft); max-width:580px; margin:0 auto 12px;">
+              Aquí tienes el <strong>enlace directo</strong>, las <strong>credenciales</strong> y el <strong>mensaje listo</strong> para enviar a <strong>${info.destinatario || "tu destinatario"}</strong>.
+            </p>
+          </div>
 
-          <div style="background:rgba(6,10,20,0.9); border:1.5px solid var(--gold-bright); border-radius:16px; padding:18px; max-width:480px; margin:0 auto 18px;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:center;">
-              <div style="border-right:1px solid rgba(255,255,255,0.12); padding-right:10px;">
-                <div style="font-size:10.5px; color:var(--gold); font-weight:800; text-transform:uppercase;">Código Único</div>
-                <div style="font-family:monospace; font-size:18px; font-weight:900; color:var(--gold-bright); letter-spacing:0.06em; margin:4px 0;">
-                  ${info.codigo}
-                </div>
-              </div>
-              <div style="padding-left:6px;">
-                <div style="font-size:10.5px; color:#6EE7B7; font-weight:800; text-transform:uppercase;">Mini Usuario</div>
-                <div style="font-family:monospace; font-size:18px; font-weight:900; color:#6EE7B7; letter-spacing:0.06em; margin:4px 0;">
-                  ${miniUser}
-                </div>
-              </div>
+          <!-- TARJETA LIMPIA DE CREDENCIALES -->
+          <div class="gift-cred-grid">
+            <div class="gift-cred-item">
+              <div class="gift-cred-label">👤 Usuario</div>
+              <div class="gift-cred-val" style="color:#6EE7B7;">${userHandle}</div>
             </div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);">
-              ${baremo.etiqueta} ${addonsNames.length ? "• + " + addonsNames.join(", ") : ""}
+            <div class="gift-cred-item">
+              <div class="gift-cred-label">🔑 Código</div>
+              <div class="gift-cred-val">${info.codigo}</div>
+            </div>
+            <div class="gift-cred-item full">
+              <div class="gift-cred-label">🔗 Enlace directo de ingreso</div>
+              <div style="font-size:13px; color:#38BDF8; word-break:break-all; font-family:monospace;">${directLink}</div>
+              <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">
+                Para: <strong>${info.destinatario || "-"}</strong> • ${baremo.etiqueta}${addonsNames.length ? " • + " + addonsNames.join(", ") : ""}
+              </div>
             </div>
           </div>
 
-          <div style="display:grid; gap:10px; max-width:460px; margin:0 auto;">
-            <button type="button" class="btn btn-gold btn-block" id="btnDlGuidePdf">
-              📄 Descargar Guía Oficial en PDF (Ahora)
-            </button>
+          <!-- VISTA PREVIA EDITABLE DEL MENSAJE COMPLETO -->
+          <div class="form-group" style="margin-top:14px;">
+            <label for="giftMsgTextarea">📩 Mensaje listo para enviar (puedes editarlo si deseas antes de enviar o copiar)</label>
+            <textarea id="giftMsgTextarea" class="gift-msg-box"></textarea>
+          </div>
 
-            ${isRegalo ? `
-              <a class="btn btn-emerald btn-block" href="${waUrl}" target="_blank" rel="noopener">
-                🎁 Enviar Tarjeta de Regalo por WhatsApp
-              </a>
-              <button type="button" class="btn btn-outline btn-block" id="btnCopyGiftLink">
-                🔗 Copiar Enlace Directo para el Destinatario
+          <div style="display:grid; gap:10px; margin-top:14px;">
+            <a class="btn btn-emerald btn-block" id="btnSendGiftWa" href="#" target="_blank" rel="noopener">
+              💬 Enviar Regalo por WhatsApp (con enlace y credenciales)
+            </a>
+            <button type="button" class="btn btn-gold btn-block" id="btnCopyGiftFullMsg">
+              📋 Copiar Mensaje Completo (Link + Usuario + Código)
+            </button>
+            <div class="grid-2">
+              <button type="button" class="btn btn-outline btn-block" id="btnDlGuidePdf">
+                📄 Descargar Guía PDF
               </button>
-            ` : `
-              <button type="button" class="btn btn-emerald btn-block" id="btnStartNowPersonal">
-                🎯 Comenzar Evaluación Ahora (Modo Consultorio) →
+              <button type="button" class="btn btn-ghost btn-block" id="btnCopyGiftLinkOnly">
+                🔗 Copiar solo el enlace
               </button>
-            `}
+            </div>
           </div>
         </div>
       `;
 
-      document.getElementById("btnDlGuidePdf").onclick = () => downloadOfficialGuidePdf({ ...info, miniUsuario: miniUser });
-      if (isRegalo) {
-        document.getElementById("btnCopyGiftLink").onclick = () => copyText(directLink, "✓ Enlace directo con código copiado");
-      } else {
-        document.getElementById("btnStartNowPersonal").onclick = () => {
-          document.getElementById("redeemCodeInput").value = info.codigo;
-          goRedeemView();
-          lookupRedeemCode();
-        };
-      }
+      const ta = document.getElementById("giftMsgTextarea");
+      const waBtn = document.getElementById("btnSendGiftWa");
+      ta.value = defaultGiftMsg;
+
+      const syncWaHref = () => {
+        waBtn.href = `https://wa.me/?text=${encodeURIComponent(ta.value)}`;
+      };
+      syncWaHref();
+      ta.addEventListener("input", syncWaHref);
+
+      document.getElementById("btnCopyGiftFullMsg").onclick = () => copyText(ta.value, "✓ Mensaje completo con enlace, Usuario y Código copiado");
+      document.getElementById("btnCopyGiftLinkOnly").onclick = () => copyText(directLink, "✓ Enlace directo copiado");
+      document.getElementById("btnDlGuidePdf").onclick = () => downloadOfficialGuidePdf({ ...info, miniUsuario: userHandle });
     }
 
     /* =========================================================================
-       CANJE DE CÓDIGO O MINI USUARIO + REANUDACIÓN EN PREGUNTA EXACTA
+       CANJE DE CÓDIGO O USUARIO (3 ESTADOS INTELIGENTES SIN FRICCIÓN)
        ========================================================================= */
     async function lookupRedeemCode() {
       const queryVal = (document.getElementById("redeemCodeInput").value || "").trim().toUpperCase();
@@ -1823,9 +2049,9 @@ ${directLink}`;
       if (!queryVal) return;
 
       btn.disabled = true;
-      btn.textContent = "⏳ Buscando expediente...";
+      btn.textContent = "⏳ Buscando...";
       msg.style.color = "#F5C542";
-      msg.textContent = "Consultando código / mini usuario en servidor...";
+      msg.textContent = "Consultando tu Código / Usuario...";
 
       try {
         let data = null;
@@ -1847,7 +2073,7 @@ ${directLink}`;
             }
             data = { ok: true, ...matched, progresoJSON: localProg || null, preguntaActual: qLabel, porcentajeAvance: pct };
           } else {
-            data = { ok: false, error: "Código o mini usuario de prueba no encontrado en este navegador." };
+            data = { ok: false, error: "No encontramos ese código o usuario de prueba en este navegador." };
           }
         } else {
           data = await apiGet({ action: "redeemVocationalCode", codigo: queryVal, soloConsultar: "1" });
@@ -1855,13 +2081,14 @@ ${directLink}`;
 
         if (!data || !data.ok) {
           msg.style.color = "#FDA4AF";
-          msg.textContent = "✕ " + ((data && data.error) || "Expediente no encontrado.");
+          msg.textContent = "✕ " + cleanServerText((data && data.error) || "Expediente no encontrado. Revisa tu Código o Usuario.");
           return;
         }
 
         msg.textContent = "";
         activeSession = data;
 
+        // CASO 1: COMPLETADO -> ABRIR INFORME OFICIAL DIRECTO
         if (data.estado === "COMPLETADO" && data.resultadoJSON) {
           const parsedRes = typeof data.resultadoJSON === "string" ? JSON.parse(data.resultadoJSON) : data.resultadoJSON;
           const parsedAddonsRes = typeof data.addonsResultadosJSON === "string" ? JSON.parse(data.addonsResultadosJSON || "{}") : (data.addonsResultadosJSON || {});
@@ -1874,12 +2101,40 @@ ${directLink}`;
         const isRegalo = data.modalidad === "REGALO";
         const addonsNames = (data.addons || []).map(k => ADDON_MODULES[k] ? ADDON_MODULES[k].corto : k);
         const hasSaved = !!(data.progresoJSON && data.progresoJSON.length > 10);
-        const resumeBadge = hasSaved
-          ? `🔄 Avance guardado en la nube: ${data.preguntaActual || "En progreso"} (${data.porcentajeAvance || 0}%)`
-          : (data.estado === "EN_PROGRESO" ? "🔄 Sesión activa lista para continuar" : "✓ Código Válido • Listo para iniciar");
-
         const wBox = document.getElementById("redeemWelcomeBox");
         wBox.style.display = "block";
+
+        // CASO 2: SESIÓN EN PROGRESO CON AVANCE GUARDADO -> REANUDACIÓN EN 1 CLIC (SIN REPETIR FORMULARIOS)
+        if (hasSaved) {
+          const whereLabel = data.preguntaActual || "la última pregunta respondida";
+          const pctVal = data.porcentajeAvance || 0;
+          wBox.innerHTML = `
+            <span class="pill-badge">☁️ Progreso recuperado • ${pctVal}% completado</span>
+            <h3 style="font-size:21px; color:#fff; margin-bottom:6px;">
+              ¡Hola${data.evaluadoNombre ? ", " + data.evaluadoNombre : ""}! Tu evaluación está lista para continuar
+            </h3>
+            <p style="font-size:13.5px; color:var(--text-soft); margin-bottom:14px;">
+              Tus respuestas están respaldadas en la nube. Retomarás exactamente en <strong>${whereLabel}</strong>.
+            </p>
+
+            <div style="background:rgba(6,10,20,0.85); border:1px solid rgba(212,175,55,0.35); border-radius:12px; padding:11px 14px; margin-bottom:16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px;">
+              <span>👤 <strong>Usuario:</strong> <code style="color:#6EE7B7;">${data.miniUsuario || "AUTO"}</code></span>
+              <span>🔑 <strong>Código:</strong> <code style="color:var(--gold-bright);">${data.codigo}</code></span>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" style="flex:1;" onclick="resumeSavedConsultorioSession()">
+                ▶️ Continuar en ${whereLabel.split("(")[0].trim()} →
+              </button>
+              <button type="button" class="btn btn-outline" onclick="downloadOfficialGuidePdf(activeSession)">
+                📄 Guía PDF
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        // CASO 3: CÓDIGO NUEVO (REGALO, LOTE O PERSONAL SIN INICIAR) -> BIENVENIDA + CONFIRMACIÓN RÁPIDA
         wBox.innerHTML = `
           ${isRegalo ? `
             <div style="background:linear-gradient(135deg, rgba(16,185,129,0.16), rgba(212,175,55,0.14)); border:1px solid var(--emerald); border-radius:14px; padding:15px; margin-bottom:14px;">
@@ -1888,12 +2143,12 @@ ${directLink}`;
               ${data.dedicatoria ? `<p style="font-size:13.5px; color:#FEF3C7; font-style:italic;">"${data.dedicatoria}"</p>` : ""}
             </div>
           ` : `
-            <span class="pill-badge">${resumeBadge}</span>
+            <span class="pill-badge">✓ Código Válido • Listo para iniciar</span>
           `}
 
           <div style="background:rgba(6,10,20,0.85); border:1px solid rgba(212,175,55,0.35); border-radius:12px; padding:11px 14px; margin-bottom:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px;">
+            <span>👤 <strong>Usuario:</strong> <code style="color:#6EE7B7;">${data.miniUsuario || "AUTO"}</code></span>
             <span>🔑 <strong>Código:</strong> <code style="color:var(--gold-bright);">${data.codigo}</code></span>
-            <span>👤 <strong>Mini Usuario:</strong> <code style="color:#6EE7B7;">${data.miniUsuario || "AUTO"}</code></span>
           </div>
 
           <div class="grid-2" style="margin-bottom:12px;">
@@ -1902,8 +2157,8 @@ ${directLink}`;
               <input class="input-field" id="evalNombreInput" type="text" value="${data.evaluadoNombre || data.destinatario || ""}" placeholder="Ej. Mateo Rojas" required />
             </div>
             <div class="form-group">
-              <label for="evalMiniUserInput">Tu Mini Usuario (puedes personalizarlo antes de empezar)</label>
-              <input class="input-field" id="evalMiniUserInput" type="text" value="${data.miniUsuario || ""}" ${hasSaved ? "readonly" : ""} style="text-transform:uppercase; font-family:monospace; font-weight:700;" />
+              <label for="evalMiniUserInput">Tu Usuario (para retomar en otro celular o navegador)</label>
+              <input class="input-field" id="evalMiniUserInput" type="text" value="${data.miniUsuario || ""}" style="text-transform:uppercase; font-family:monospace; font-weight:700;" />
             </div>
           </div>
 
@@ -1918,13 +2173,13 @@ ${directLink}`;
           </div>
 
           <div style="font-size:12.5px; color:var(--text-soft); margin-bottom:14px;">
-            ☁️ <strong>Guardado automático pregunta por pregunta:</strong> si cambias de navegador o celular, ingresa tu <strong>Código</strong> o tu <strong>Mini Usuario</strong> y retomarás exactamente en la pregunta donde te quedaste.
+            ☁️ <strong>Guardado automático pregunta por pregunta:</strong> si cambias de navegador o celular, ingresa tu <strong>Usuario</strong> o <strong>Código</strong> y continuarás exactamente donde te quedaste.
             ${addonsNames.length ? `<br/>✨ <strong>Módulos extra incluidos:</strong> ${addonsNames.join(" + ")}` : ""}
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-gold" style="flex:1;" onclick="beginConsultorioSession()">
-              ${hasSaved ? `▶️ Retomar desde ${data.preguntaActual || "donde me quedé"} →` : "🎯 Entrar al Modo Consultorio e Iniciar →"}
+              🎯 Comenzar Evaluación Ahora →
             </button>
             <button type="button" class="btn btn-outline" onclick="downloadOfficialGuidePdf(activeSession)">
               📄 Descargar Guía PDF
@@ -1936,8 +2191,23 @@ ${directLink}`;
         msg.textContent = "⚠️ No se pudo conectar con el servidor. Revisa tu internet.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Continuar →";
+        btn.textContent = "Ingresar →";
       }
+    }
+
+    function resumeSavedConsultorioSession() {
+      let savedProgress = null;
+      if (activeSession && activeSession.progresoJSON) {
+        try { savedProgress = JSON.parse(activeSession.progresoJSON); } catch (e) {}
+      }
+      if (!savedProgress && activeSession) {
+        try {
+          const localProg = localStorage.getItem("voc_prog_" + activeSession.codigo);
+          if (localProg) savedProgress = JSON.parse(localProg);
+        } catch (e) {}
+      }
+      consultorioBannerOpen = false;
+      startVocationalRunner(savedProgress);
     }
 
     async function beginConsultorioSession() {
@@ -1979,6 +2249,7 @@ ${directLink}`;
         } catch (e) {}
       }
 
+      consultorioBannerOpen = false;
       startVocationalRunner(savedProgress);
     }
 
@@ -1991,6 +2262,41 @@ ${directLink}`;
 
     function stopSubtestTimer() {
       if (subtestTimerId) { clearInterval(subtestTimerId); subtestTimerId = null; }
+    }
+
+    function toggleConsultorioCredBanner() {
+      consultorioBannerOpen = !consultorioBannerOpen;
+      const el = document.getElementById("consultorioCredBanner");
+      if (el) {
+        el.style.display = consultorioBannerOpen ? "block" : "none";
+      }
+    }
+
+    function copyConsultorioAccess() {
+      if (!activeSession) return;
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      const txt = `🔑 Mi acceso — Evaluación Vocacional Integral\n• Usuario: ${activeSession.miniUsuario || ""}\n• Código: ${activeSession.codigo}\n• Enlace: ${baseUrl}?codigo=${encodeURIComponent(activeSession.codigo)}`;
+      copyText(txt, "✓ Usuario, Código y enlace copiados");
+    }
+
+    function buildConsultorioAccessBannerHtml() {
+      if (!activeSession) return "";
+      return `
+        <div class="cred-banner" id="consultorioCredBanner" style="display:${consultorioBannerOpen ? "block" : "none"};">
+          <div class="cred-banner-top">
+            <strong style="font-size:13px; color:#6EE7B7;">✅ Acceso activo • Guarda tus credenciales por si cambias de celular o navegador</strong>
+            <button type="button" class="cred-mini-btn" onclick="toggleConsultorioCredBanner()">Ocultar ▲</button>
+          </div>
+          <div class="cred-chips">
+            <span class="cred-chip">👤 Usuario: <code style="color:#6EE7B7;">${activeSession.miniUsuario || "AUTO"}</code></span>
+            <span class="cred-chip">🔑 Código: <code style="color:var(--gold-bright);">${activeSession.codigo}</code></span>
+          </div>
+          <div class="cred-actions">
+            <button type="button" class="cred-mini-btn gold" onclick="copyConsultorioAccess()">📋 Copiar Usuario y Código</button>
+            <button type="button" class="cred-mini-btn" onclick="downloadOfficialGuidePdf(activeSession)">📄 Descargar Guía Oficial PDF</button>
+          </div>
+        </div>
+      `;
     }
 
     function startVocationalRunner(saved) {
@@ -2124,12 +2430,14 @@ ${directLink}`;
       const pct = calcVocationalProgressPct();
       const qInfo = getGlobalQuestionNumberAndLabel();
       const userChip = activeSession.miniUsuario ? ` • Usuario: ${activeSession.miniUsuario}` : "";
+      const credBannerHtml = buildConsultorioAccessBannerHtml();
 
       if (b === 1) {
         const b1 = SUITE_VOCACIONAL_PRO_V2.vocacional.bloques[0];
         const item = b1.items[quizRunner.idx];
         const currVal = quizRunner.bloque1[item.id] || null;
         wrap.innerHTML = `
+          ${credBannerHtml}
           <div class="consultorio-bar">
             <div class="cbar-top">
               <div>
@@ -2137,7 +2445,10 @@ ${directLink}`;
                 <div style="font-size:12px; color:var(--text-muted);">${qInfo.label} • Avance: ${pct}%${userChip}</div>
                 <div id="cloudSyncBadge" style="font-size:11px; color:#6EE7B7; margin-top:2px;">☁️ Sincronizado pregunta por pregunta</div>
               </div>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="pauseAndExitConsultorio()">Guardar y salir</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="toggleConsultorioCredBanner()">🔑 Mis datos / Guía</button>
+                <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="pauseAndExitConsultorio()">Guardar y salir</button>
+              </div>
             </div>
             <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
           </div>
@@ -2179,6 +2490,7 @@ ${directLink}`;
         if (quizRunner.subIntroPending) {
           const secs = MOTOR.obtenerTiempoSubprueba(sub.id, activeSession.edadTramo);
           wrap.innerHTML = `
+            ${credBannerHtml}
             <div class="q-box" style="text-align:center;">
               <span class="q-sub-badge">Bloque 2 de 4 • Subprueba ${quizRunner.subIdx + 1} de 5</span>
               <h2 style="font-size:21px; color:#fff; margin-bottom:8px;">${sub.titulo}</h2>
@@ -2193,7 +2505,6 @@ ${directLink}`;
           return;
         }
 
-        // Asegurar que si reanuda en mitad de segunda fase (ej. pregunta 5, 6, 7 u 8 de la subprueba) tenga cargados subBranchItems
         if (quizRunner.subPhase === "segunda" && (!quizRunner.subBranchItems || !quizRunner.subBranchItems.length)) {
           const rec = quizRunner.bloque2[sub.id];
           const branch = MOTOR.seleccionarRamaVocacional(sub.id, rec.ruteo || []);
@@ -2207,6 +2518,7 @@ ${directLink}`;
         const letters = ["A", "B", "C", "D"];
 
         wrap.innerHTML = `
+          ${credBannerHtml}
           <div class="consultorio-bar">
             <div class="cbar-top">
               <div>
@@ -2239,6 +2551,7 @@ ${directLink}`;
         const item = blkObj.items[quizRunner.idx];
         const currVal = store[item.id] || null;
         wrap.innerHTML = `
+          ${credBannerHtml}
           <div class="consultorio-bar">
             <div class="cbar-top">
               <div>
@@ -2246,7 +2559,10 @@ ${directLink}`;
                 <div style="font-size:12px; color:var(--text-muted);">${qInfo.label} • Avance: ${pct}%${userChip}</div>
                 <div id="cloudSyncBadge" style="font-size:11px; color:#6EE7B7; margin-top:2px;">☁️ Sincronizado pregunta por pregunta</div>
               </div>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="pauseAndExitConsultorio()">Guardar y salir</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="toggleConsultorioCredBanner()">🔑 Mis datos / Guía</button>
+                <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11.5px;" onclick="pauseAndExitConsultorio()">Guardar y salir</button>
+              </div>
             </div>
             <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
           </div>
@@ -2278,6 +2594,9 @@ ${directLink}`;
       store[itemId] = val;
       if (quizRunner.idx < maxIdx) {
         quizRunner.idx++;
+      }
+      if (blk === 1 && quizRunner.idx >= 2 && consultorioBannerOpen) {
+        consultorioBannerOpen = false;
       }
       saveSessionCheckpoint(false);
       renderConsultorioStep();
@@ -2461,8 +2780,10 @@ ${directLink}`;
     }
 
     function pauseAndExitConsultorio() {
-      saveSessionCheckpoint();
-      showToast("✓ Progreso guardado en tu código " + activeSession.codigo);
+      saveSessionCheckpoint(true);
+      if (pendingSyncSnapshot) flushPendingProgressSync();
+      const qShort = getGlobalQuestionNumberAndLabel().label.split("(")[0].trim();
+      showToast(`✓ Guardado (${qShort}) • Vuelve con Usuario ${activeSession.miniUsuario || activeSession.codigo}`);
       goHome();
     }
 
