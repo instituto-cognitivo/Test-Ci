@@ -581,6 +581,18 @@
     }
     .bar-note { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.38; }
 
+    
+    #sampleModal .report-page {
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+    }
+    @media (max-width: 600px) {
+      #sampleModal { padding: 8px; }
+      #sampleModal .modal-box { padding: 14px 12px !important; max-height: 94vh; border-radius: 16px; }
+      #sampleModal .report-page { padding: 14px 12px; }
+    }
+
     @media (max-width: 820px) {
       .paths-grid, .grid-2, .age-grid, .pay-grid-3, .how-strip, .gift-cred-grid, .route-compare-grid { grid-template-columns: 1fr; }
     }
@@ -1043,12 +1055,12 @@
   </main>
 
   <footer class="footer">
-    <p><strong>Instituto de Orientación Vocacional</strong> • Plataforma Interactiva Automatizada (BEVI-136 MST • v3.1)</p>
+    <p><strong>Instituto de Orientación Vocacional</strong> • Plataforma Interactiva Automatizada (BEVI-136 MST • v3.2)</p>
     <p style="margin-top:4px;">Soporte y validación de códigos: <strong>Isaac Escobedo</strong> • WhatsApp 930 201 691</p>
   </footer>
 
   <!-- MODAL DE EJEMPLO DE INFORME COMPLETO (TRANSPARENCIA ANTES DE PAGAR) -->
-  <div class="modal-backdrop" id="sampleModal">
+  <div class="modal-backdrop" id="sampleModal" onclick="if(event.target===this) closeSampleModal()">
     <div class="modal-box" style="max-width:860px; padding:22px 20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.10);">
         <div>
@@ -1073,7 +1085,7 @@
   </div>
 
   <!-- MODAL ADMIN PRIVADO (5 TOQUES EN LOGO O #admin-isaac) -->
-  <div class="modal-backdrop" id="adminModal">
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="color:var(--gold-bright); font-size:18px;">🔐 Panel Admin — Emisión de Códigos y Lotes</h3>
@@ -1702,6 +1714,7 @@ ${xrefPos}
       checkoutState.modalidad = modalidad || "PERSONAL";
       checkoutState.selectedAddons = [];
       checkoutState.showAllAddons = false;
+      resetPaymentSupportState();
       trackFunnelPhase("3_Entro_Checkout_" + checkoutState.modalidad, {
         modalidad: checkoutState.modalidad,
         edadTramo: checkoutState.edadTramo,
@@ -1714,6 +1727,7 @@ ${xrefPos}
 
     function setCheckoutMode(modalidad) {
       checkoutState.modalidad = modalidad;
+      resetPaymentSupportState();
       renderCheckoutUI();
     }
 
@@ -1850,14 +1864,26 @@ ${xrefPos}
     }
 
     const paymentAttemptCounter = { yape: 0, plin: 0 };
-    let checkoutSessionRef = "";
+    let checkoutSessionRand = "";
+
+    function resetPaymentSupportState() {
+      paymentAttemptCounter.yape = 0;
+      paymentAttemptCounter.plin = 0;
+      checkoutSessionRand = "";
+      hidePaymentSupportWhatsApp("yape");
+      hidePaymentSupportWhatsApp("plin");
+      const mY = document.getElementById("msgYape");
+      const mP = document.getElementById("msgPlin");
+      if (mY) mY.textContent = "";
+      if (mP) mP.textContent = "";
+    }
 
     function getCheckoutPurchaseRef() {
-      if (!checkoutSessionRef) {
-        const rand = Math.floor(1000 + Math.random() * 9000);
-        checkoutSessionRef = `COMPRA-${checkoutState.modalidad}-${checkoutState.edadTramo}-${rand}`;
+      if (!checkoutSessionRand) {
+        checkoutSessionRand = String(Math.floor(1000 + Math.random() * 9000));
       }
-      return checkoutSessionRef;
+      const modTag = checkoutState.modalidad === "REGALO" ? "REG" : "PER";
+      return `COMPRA-${modTag}-${checkoutState.edadTramo}-${checkoutSessionRand}`;
     }
 
     function getIncludedTestsSummary() {
@@ -1994,7 +2020,7 @@ Monto declarado: ${montoTxt}</div>
           hidePaymentSupportWhatsApp("plin");
           paymentAttemptCounter.yape = 0;
           paymentAttemptCounter.plin = 0;
-          checkoutSessionRef = "";
+          checkoutSessionRand = "";
           FUNNEL_TRACKER.completed = true;
           trackFunnelPhase("8_COMPRA_CONFIRMADA", {
             modalidad: checkoutState.modalidad,
@@ -2014,14 +2040,19 @@ Monto declarado: ${montoTxt}</div>
           }
         } else {
           msgEl.style.color = "#FDA4AF";
-          msgEl.textContent = "⚠️ " + cleanServerText((res && res.error) || "No encontramos el pago aún. Espera 10 segundos y reintenta.");
+          const baseErr = cleanServerText((res && res.error) || "No encontramos el pago aún. Espera 10 segundos y reintenta.");
+          msgEl.textContent = paymentAttemptCounter[modo] === 2
+            ? `⚠️ (Intento 2) ${baseErr} Si vuelve a fallar en el siguiente intento, aparecerá el botón directo de soporte por WhatsApp.`
+            : "⚠️ " + baseErr;
           if (paymentAttemptCounter[modo] > 2) {
             renderPaymentSupportWhatsApp(modo, nombre, monto, cod3);
           }
         }
       } catch (err) {
         msgEl.style.color = "#FCD34D";
-        msgEl.textContent = "⚠️ Error de conexión con el servidor. Reintenta en unos segundos.";
+        msgEl.textContent = paymentAttemptCounter[modo] === 2
+          ? "⚠️ (Intento 2) Error de conexión con el servidor. Si vuelve a fallar, aparecerá el botón directo de soporte por WhatsApp."
+          : "⚠️ Error de conexión con el servidor. Reintenta en unos segundos.";
         if (paymentAttemptCounter[modo] > 2) {
           renderPaymentSupportWhatsApp(modo, nombre, monto, cod3);
         }
@@ -3403,11 +3434,11 @@ Monto declarado: ${montoTxt}</div>
           C01:3, C02:5, C03:4, C04:4, C05:4, C06:4, C07:5, C08:3, C09:4, C10:4
         },
         bloque2: {
-          verbal:    { ruteo:[1,2,2,1], rama:"ramaAvanzada", segundaMitad:[2,1,1,2] },
-          numerica:  { ruteo:[1,1,2,2], rama:"ramaAvanzada", segundaMitad:[1,1,1,2] },
-          logica:    { ruteo:[1,1,1,2], rama:"ramaAvanzada", segundaMitad:[2,1,1,3] },
-          espacial:  { ruteo:[2,1,1,0], rama:"ramaAvanzada", segundaMitad:[1,2,2,1] },
-          precision: { ruteo:[1,1,2,1], rama:"ramaAvanzada", segundaMitad:[1,1,1,1] }
+          verbal:    { ruteo:[1,2,0,0], rama:"ramaBase",     segundaMitad:[1,1,1,0] },
+          numerica:  { ruteo:[1,1,2,0], rama:"ramaAvanzada", segundaMitad:[1,1,1,0] },
+          logica:    { ruteo:[1,1,1,2], rama:"ramaAvanzada", segundaMitad:[2,1,1,0] },
+          espacial:  { ruteo:[2,1,1,3], rama:"ramaAvanzada", segundaMitad:[1,2,0,0] },
+          precision: { ruteo:[1,1,2,0], rama:"ramaAvanzada", segundaMitad:[1,1,1,0] }
         },
         bloque3: {
           W01:4, W02:5, W03:4,
@@ -3440,7 +3471,12 @@ Monto declarado: ${montoTxt}</div>
       if (bodyEl) {
         renderReportContentToTarget(sampleRep, bodyEl, { isSample: true, sampleUsuario: "MATEO-7420" });
       }
-      document.getElementById("sampleModal").classList.add("open");
+      const modal = document.getElementById("sampleModal");
+      if (modal) {
+        modal.classList.add("open");
+        const box = modal.querySelector(".modal-box");
+        if (box) box.scrollTop = 0;
+      }
     }
 
     function renderReportContentToTarget(rep, targetEl, opts = {}) {
@@ -3517,71 +3553,6 @@ Monto declarado: ${montoTxt}</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="window.print()">🖨️ Guardar / Imprimir Informe Oficial PDF (4 Páginas)</button>
           </div>
-        </div>
-      `;
-      const arch = getArchetypeForReport(rep);
-      const dualRoutes = computeDualRoutesForReport(rep);
-      const unlockedAddons = activeSession.addons || [];
-      const doneAddons = activeSession.parsedAddonsRes || {};
-      const minsTaken = Math.max(1, Math.round((rep.validez && rep.validez.tiempoTotalSeg ? rep.validez.tiempoTotalSeg : 1200) / 60));
-
-      // Ordenar las 6 anclas de carrera de mayor a menor para mostrar barras completas + alerta de fricción
-      const sortedAnchors = Object.entries(rep.valoresPct || {}).sort((a, b) => b[1] - a[1]);
-      const topAnchorKey = sortedAnchors[0] ? sortedAnchors[0][0] : "EST";
-      const secondAnchorKey = sortedAnchors[1] ? sortedAnchors[1][0] : "AUT";
-      const topAnchorObj = ANCHOR_DETAILS[topAnchorKey] || ANCHOR_DETAILS.EST;
-
-      // Big Five completo (Bloque 4) con interpretación accionable
-      const bfOrder = ["CON", "ESTB", "EXT", "APE", "AMA"];
-      const bigFiveHtml = bfOrder.map(k => {
-        const val = (rep.bigFivePct && typeof rep.bigFivePct[k] === "number") ? rep.bigFivePct[k] : 50;
-        const meta = BIGFIVE_DETAILS[k];
-        const nivel = val >= 68 ? "Alto" : (val >= 42 ? "Equilibrado" : "Por fortalecer");
-        const texto = val >= 68 ? meta.alto : (val >= 42 ? meta.medio : meta.bajo);
-        return `
-          <div class="bar-row">
-            <div class="bar-top">
-              <span><strong>${meta.nombre}</strong> <small style="color:var(--text-muted);">(${nivel})</small></span>
-              <strong style="color:var(--gold-bright);">${val}%</strong>
-            </div>
-            <div class="bar-bg"><div class="bar-fg" style="width:${val}%"></div></div>
-            <div class="bar-note">${texto}</div>
-          </div>
-        `;
-      }).join("");
-
-      const addonsPanelHtml = unlockedAddons.length ? `
-        <div class="report-card no-print" style="border-color:var(--emerald);">
-          <span class="pill-badge">✨ Tus Módulos Complementarios Activos (+S/ 4.90)</span>
-          <h3 style="font-size:19px; color:#fff; margin-bottom:6px;">2das Sesiones Científicas Desbloqueadas con tu Código</h3>
-          <p style="font-size:13px; color:var(--text-soft); margin-bottom:14px;">
-            Al completar cada módulo, su resultado se integra automáticamente en el Anexo Consolidado de la Página 4 de tu PDF:
-          </p>
-          <div class="grid-2">
-            ${unlockedAddons.map(k => {
-              const mod = ADDON_MODULES[k];
-              if (!mod) return "";
-              const resDone = doneAddons[k];
-              return `
-                <div class="info-tile" style="border-color:${resDone ? "rgba(16,185,129,0.5)" : "rgba(212,175,55,0.4)"};">
-                  <span class="tag">${resDone ? "✓ Completado e Integrado" : mod.duracion}</span>
-                  <h4>${mod.titulo}</h4>
-                  <p style="margin-bottom:10px;">${mod.descripcion}</p>
-                  ${resDone
-                    ? `<button class="btn btn-outline btn-block" onclick="viewAddonReport('${k}')">Ver Detalle de ${mod.corto} →</button>`
-                    : `<button class="btn btn-emerald btn-block" onclick="startAddonSession('${k}')">Iniciar Sesión Ahora →</button>`
-                  }
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      ` : "";
-
-      const pageHeaderMeta = (pageNum) => `
-        <div class="page-meta-bar">
-          <span><strong>Instituto de Orientación Vocacional</strong> • Expediente ${rep.codigo}${activeSession.miniUsuario ? " • Usuario: " + activeSession.miniUsuario : ""}</span>
-          <span class="page-folio">Página ${pageNum} de 4</span>
         </div>
       `;
 
@@ -4153,10 +4124,23 @@ Monto declarado: ${montoTxt}</div>
       e.preventDefault();
       const pass = document.getElementById("adminPassField").value.trim();
       const msg = document.getElementById("adminPingMsg");
+      const btn = document.getElementById("btnAdminPing");
+      if (!pass || (btn && btn.disabled)) return;
+
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Verificando..."; }
+      msg.style.color = "#F5C542";
+      msg.textContent = "Validando acceso...";
+
       try {
-        const res = await apiPost({ action: "adminPing", password: pass });
+        let res = null;
+        try {
+          res = await apiPost({ action: "adminPing", password: pass });
+        } catch (postErr) {
+          res = await apiGet({ action: "adminPing", password: pass });
+        }
         if (res && res.ok) {
           adminPassSession = pass;
+          msg.textContent = "";
           document.getElementById("adminLoginBox").style.display = "none";
           document.getElementById("adminPanelBody").style.display = "block";
         } else {
@@ -4166,6 +4150,8 @@ Monto declarado: ${montoTxt}</div>
       } catch (err) {
         msg.style.color = "#FCD34D";
         msg.textContent = "Error de conexión con Apps Script.";
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Ingresar"; }
       }
     }
 
@@ -4177,7 +4163,10 @@ Monto declarado: ${montoTxt}</div>
       const addons = Array.from(document.querySelectorAll(".adm-addon-cb:checked")).map(c => c.value).join(",");
       const msg = document.getElementById("admGenMsg");
       const out = document.getElementById("admCodesOut");
+      const btn = document.getElementById("btnAdmGen");
+      if (btn && btn.disabled) return;
 
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Generando..."; }
       msg.style.color = "#F5C542";
       msg.textContent = "Generando en Google Sheets...";
       try {
@@ -4198,12 +4187,21 @@ Monto declarado: ${montoTxt}</div>
       } catch (e) {
         msg.style.color = "#FCD34D";
         msg.textContent = "Error de red.";
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "⚡ Generar Código(s) en Google Sheets"; }
       }
     }
 
     /* =========================================================================
        INICIALIZACIÓN (?codigo=VOC-XXXX-XXXX & ?dev=1)
        ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSampleModal();
+        closeAdminModal();
+      }
+    });
+
     document.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
       if (params.get("dev") === "1") {
