@@ -293,6 +293,31 @@
       border-radius: 13px; padding: 13px 15px; margin-bottom: 12px; font-size: 13px;
     }
     .pay-grid-3 { display: grid; grid-template-columns: 1.3fr 0.8fr 0.9fr; gap: 10px; margin-bottom: 12px; }
+
+    .wa-support-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
+    }
+    .wa-support-box p {
+      font-size: 12.4px;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .wa-support-meta {
+      font-family: monospace;
+      font-size: 11.5px;
+      color: #6EE7B7;
+      background: rgba(6, 10, 20, 0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
     .code-msg { margin-top: 9px; font-size: 13px; min-height: 18px; }
 
     /* MODO CONSULTORIO (ZERO-DISTRACTION TEST RUNNER) */
@@ -920,6 +945,7 @@
               ⚡ Verificar Yape y Continuar →
             </button>
             <div class="code-msg" id="msgYape"></div>
+            <div id="waSupportYape" style="display:none;"></div>
           </div>
 
           <!-- PLIN -->
@@ -941,6 +967,7 @@
               ⚡ Verificar Plin y Continuar →
             </button>
             <div class="code-msg" id="msgPlin"></div>
+            <div id="waSupportPlin" style="display:none;"></div>
           </div>
 
           <!-- WHATSAPP / LOTES -->
@@ -1016,50 +1043,31 @@
   </main>
 
   <footer class="footer">
-    <p><strong>Instituto de Orientación Vocacional</strong> • Plataforma Interactiva Automatizada (BEVI-136 MST • v3.0)</p>
+    <p><strong>Instituto de Orientación Vocacional</strong> • Plataforma Interactiva Automatizada (BEVI-136 MST • v3.1)</p>
     <p style="margin-top:4px;">Soporte y validación de códigos: <strong>Isaac Escobedo</strong> • WhatsApp 930 201 691</p>
   </footer>
 
-  <!-- MODAL DE EJEMPLO DE INFORME (TRANSPARENCIA ANTES DE PAGAR) -->
+  <!-- MODAL DE EJEMPLO DE INFORME COMPLETO (TRANSPARENCIA ANTES DE PAGAR) -->
   <div class="modal-backdrop" id="sampleModal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="color:var(--gold-bright); font-size:18px;">👁️ Ejemplo Real del Informe Oficial</h3>
-        <button onclick="closeSampleModal()" style="background:none; border:none; color:var(--text-muted); font-size:20px; cursor:pointer;">✕</button>
+    <div class="modal-box" style="max-width:860px; padding:22px 20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.10);">
+        <div>
+          <span class="pill-badge" style="margin-bottom:4px;">👁️ Vista Previa Completa del Informe Oficial</span>
+          <h3 style="color:var(--gold-bright); font-size:19px;">Ejemplo Real del Dossier Vocacional (4 Páginas)</h3>
+        </div>
+        <button onclick="closeSampleModal()" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:9px; color:#fff; width:34px; height:34px; font-size:17px; cursor:pointer;">✕</button>
       </div>
       <p style="font-size:12.8px; color:var(--text-soft); margin-bottom:14px;">
-        Así se visualiza el informe que recibe el evaluado al terminar los 4 bloques (datos ilustrativos de un estudiante de 17 años):
+        Así luce un informe completo generado por la plataforma (ejemplo ilustrativo de un evaluado de 17 años en Perú). Al finalizar tu evaluación, el informe se calcula con <strong>tus propias respuestas reales</strong> y se guarda en tu código.
       </p>
-      <div class="validity-banner val-ALTA">
-        <strong>🛡️ Semáforo de Validez Clínica: ALTA</strong>
-        <span>0 contradicciones en pares espejo • Tiempo: 31 min</span>
-      </div>
-      <div class="archetype-hero" style="padding:14px 16px; margin-bottom:12px;">
-        <span class="tag" style="margin-bottom:4px;">Arquetipo Vocacional • Código Holland I-R-C</span>
-        <h4 style="font-family:'Cinzel',serif; color:var(--gold-bright); font-size:16px; margin:2px 0 4px;">Arquitecto de Sistemas y Soluciones Técnicas</h4>
-        <p style="font-size:12.4px;">Índice Cognitivo Académico (16–18 años): <strong>Percentil 82</strong> • Combina Razonamiento Lógico (P88) y Numérico (P84) con alta Maestría Técnica.</p>
-      </div>
-      <div style="font-size:12px; color:#6EE7B7; margin-bottom:12px; padding:9px 12px; background:rgba(16,185,129,0.09); border:1px solid rgba(16,185,129,0.28); border-radius:10px;">
-        📄 <strong>Tu Dossier Oficial en PDF (4 páginas) incluye además:</strong> Matriz visual de 4 cuadrantes (Interés vs. Aptitud), barras completas de tus 6 Anclas de Carrera y 5 rasgos Big Five, comparativa <strong>Universitaria vs. Técnica</strong>, plan de nivelación preventiva, Guía para Padres/Etapa y Plan de 14 Días.
-      </div>
-      <div class="career-card">
-        <div class="career-head">
-          <div>
-            <span class="zone-pill">★ Zona de Talento Natural</span>
-            <strong style="color:#fff; font-size:15px;">#1 Ingeniería de Software / Ciencias de la Computación</strong>
-          </div>
-          <span class="fit-badge">91% Ajuste</span>
-        </div>
-        <p style="font-size:12.5px; color:var(--text-soft);">
-          <strong>Ruta:</strong> Universitaria (5 años) • <strong>Curso filtro a preparar:</strong> Algoritmos y Matemática Discreta.
-        </p>
-      </div>
-      <div class="trap-card">
-        <strong style="color:#FDA4AF; font-size:13px;">⚠️ Carrera Trampa a Evitar: Derecho Corporativo (42% ajuste)</strong>
-        <p style="font-size:12.2px; color:var(--text-soft); margin-top:4px;">Alta carga de argumentación verbal extensa y baja afinidad con tu núcleo Investigador-Realista.</p>
-      </div>
-      <div style="margin-top:16px; display:flex; gap:10px;">
-        <button class="btn btn-gold btn-block" onclick="closeSampleModal(); openCheckout('PERSONAL');">Quiero Obtener Mi Evaluación →</button>
+      <div id="sampleReportBody"></div>
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.10); display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+        <button type="button" class="btn btn-gold btn-block" onclick="closeSampleModal(); openCheckout('PERSONAL');">
+          Comprar para mí (S/ 19.90) →
+        </button>
+        <button type="button" class="btn btn-emerald btn-block" onclick="closeSampleModal(); openCheckout('REGALO');">
+          Regalar un código 🎁
+        </button>
       </div>
     </div>
   </div>
@@ -1577,13 +1585,15 @@ ${xrefPos}
     }
 
     function handleFunnelUnload() {
-      if (isDevMode || FUNNEL_TRACKER.completed || FUNNEL_TRACKER.exitSent) return;
-      FUNNEL_TRACKER.exitSent = true;
+      if (isDevMode || FUNNEL_TRACKER.completed) return;
       const base = FUNNEL_TRACKER.faseActual || "1_Abrio_Portada";
+      const prevFase = FUNNEL_TRACKER.faseActual;
       if (!base.startsWith("Abandono_en_")) {
         FUNNEL_TRACKER.faseActual = "Abandono_en_" + base;
       }
       sendFunnelBeaconOrFetch(true);
+      // Restaurar fase activa para no bloquear futuros eventos si el usuario vuelve a la pestaña
+      FUNNEL_TRACKER.faseActual = prevFase;
     }
 
     window.addEventListener("pagehide", () => { handleFunnelUnload(); if (pendingSyncSnapshot) flushPendingProgressSync(); });
@@ -1683,7 +1693,6 @@ ${xrefPos}
         inputEl.focus();
       }
     }
-    function openSampleReportModal() { trackFunnelPhase("2_Vio_Ejemplo_Informe", { detalle: "Abrió modal de muestra" }); document.getElementById("sampleModal").classList.add("open"); }
     function closeSampleModal() { document.getElementById("sampleModal").classList.remove("open"); }
 
     /* =========================================================================
@@ -1840,6 +1849,77 @@ ${xrefPos}
       });
     }
 
+    const paymentAttemptCounter = { yape: 0, plin: 0 };
+    let checkoutSessionRef = "";
+
+    function getCheckoutPurchaseRef() {
+      if (!checkoutSessionRef) {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        checkoutSessionRef = `COMPRA-${checkoutState.modalidad}-${checkoutState.edadTramo}-${rand}`;
+      }
+      return checkoutSessionRef;
+    }
+
+    function getIncludedTestsSummary() {
+      const addonsNames = checkoutState.selectedAddons.map(k => ADDON_MODULES[k] ? ADDON_MODULES[k].corto : k);
+      return addonsNames.length
+        ? `Evaluación Vocacional Integral (BEVI-136) + ${addonsNames.join(" + ")}`
+        : "Evaluación Vocacional Integral (BEVI-136)";
+    }
+
+    function renderPaymentSupportWhatsApp(modo, pagadorNombre, montoSoles, cod3) {
+      const boxId = modo === "yape" ? "waSupportYape" : "waSupportPlin";
+      const boxEl = document.getElementById(boxId);
+      if (!boxEl) return;
+
+      const refCode = getCheckoutPurchaseRef();
+      const testsTxt = getIncludedTestsSummary();
+      const montoTxt = `S/ ${Number(montoSoles || 0).toFixed(2)}`;
+      const evaluadoTxt = checkoutState.modalidad === "REGALO"
+        ? ((document.getElementById("chkDestinatario")?.value || "").trim() || "-")
+        : ((document.getElementById("chkNombrePersonal")?.value || "").trim() || pagadorNombre);
+
+      const waMessage =
+        `Hola ${CONFIG.advisorName}, intenté validar mi pago por ${modo.toUpperCase()} más de una vez y necesito apoyo:
+` +
+        `• Código de compra: ${refCode}
+` +
+        `• Pruebas incluidas: ${testsTxt}
+` +
+        `• Monto pagado: ${montoTxt}
+` +
+        `• Titular del pago: ${pagadorNombre}
+` +
+        `• Evaluado: ${evaluadoTxt} (Edad: ${checkoutState.edadTramo})` +
+        (modo === "yape" && cod3 ? `
+• Código seguridad (3 díg.): ${cod3}` : "");
+
+      const waHref = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+
+      boxEl.style.display = "block";
+      boxEl.innerHTML = `
+        <div class="wa-support-box">
+          <p>
+            <strong style="color:#6EE7B7;">¿Sigues sin validar tras ${paymentAttemptCounter[modo]} intentos?</strong> Envía este reporte automático por WhatsApp para activar tu acceso al instante:
+          </p>
+          <div class="wa-support-meta">Código: ${refCode}
+Incluye: ${testsTxt}
+Monto declarado: ${montoTxt}</div>
+          <a class="btn btn-emerald btn-block" href="${waHref}" target="_blank" rel="noopener">
+            💬 Enviar Reporte de Compra por WhatsApp
+          </a>
+        </div>
+      `;
+    }
+
+    function hidePaymentSupportWhatsApp(modo) {
+      const boxEl = document.getElementById(modo === "yape" ? "waSupportYape" : "waSupportPlin");
+      if (boxEl) {
+        boxEl.style.display = "none";
+        boxEl.innerHTML = "";
+      }
+    }
+
     async function submitPaymentVerification(modo) {
       const isYape = modo === "yape";
       const nombre = document.getElementById(isYape ? "yapeNombre" : "plinNombre").value.trim();
@@ -1879,11 +1959,14 @@ ${xrefPos}
 
       const montoEsperado = CONFIG.basePrice + checkoutState.selectedAddons.length * CONFIG.addonPrice;
       const origTxt = btn.textContent;
+      paymentAttemptCounter[modo] = (paymentAttemptCounter[modo] || 0) + 1;
+      getCheckoutPurchaseRef();
+
       trackFunnelPhase("7_Intento_Validar_Pago_" + modo.toUpperCase(), {
         modalidad: checkoutState.modalidad,
         edadTramo: checkoutState.edadTramo,
         addons: checkoutState.selectedAddons.length ? checkoutState.selectedAddons.join(",") : "Ninguno",
-        detalle: "Pagador: " + nombre + " | Monto: S/" + monto.toFixed(2)
+        detalle: "Intento #" + paymentAttemptCounter[modo] + " | Pagador: " + nombre + " | Monto: S/" + monto.toFixed(2)
       }, true);
       btn.disabled = true;
       btn.textContent = "⏳ Verificando pago en servidor...";
@@ -1907,6 +1990,11 @@ ${xrefPos}
         });
 
         if (res && res.ok && res.codigo) {
+          hidePaymentSupportWhatsApp("yape");
+          hidePaymentSupportWhatsApp("plin");
+          paymentAttemptCounter.yape = 0;
+          paymentAttemptCounter.plin = 0;
+          checkoutSessionRef = "";
           FUNNEL_TRACKER.completed = true;
           trackFunnelPhase("8_COMPRA_CONFIRMADA", {
             modalidad: checkoutState.modalidad,
@@ -1927,10 +2015,16 @@ ${xrefPos}
         } else {
           msgEl.style.color = "#FDA4AF";
           msgEl.textContent = "⚠️ " + cleanServerText((res && res.error) || "No encontramos el pago aún. Espera 10 segundos y reintenta.");
+          if (paymentAttemptCounter[modo] > 2) {
+            renderPaymentSupportWhatsApp(modo, nombre, monto, cod3);
+          }
         }
       } catch (err) {
         msgEl.style.color = "#FCD34D";
         msgEl.textContent = "⚠️ Error de conexión con el servidor. Reintenta en unos segundos.";
+        if (paymentAttemptCounter[modo] > 2) {
+          renderPaymentSupportWhatsApp(modo, nombre, monto, cod3);
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = origTxt;
@@ -3294,6 +3388,137 @@ ${xrefPos}
 
     function renderOfficialVocationalReport(rep) {
       switchView("viewReport", false);
+      renderReportContentToTarget(rep, document.getElementById("reportContainer"), { isSample: false });
+    }
+
+    function buildRealisticSampleReportData() {
+      const rep = MOTOR.evaluarVocacional({
+        edadTramo: "16-18",
+        bloque1: {
+          R01:5, R02:4, R03:4, R04:3, R05:5, R06:3, R07:5, R08:4, R09:4, R10:5,
+          I01:5, I02:5, I03:4, I04:5, I05:3, I06:4, I07:5, I08:5, I09:4, I10:5,
+          A01:4, A02:2, A03:3, A04:4, A05:3, A06:4, A07:4, A08:2, A09:3, A10:4,
+          S01:2, S02:3, S03:2, S04:2, S05:2, S06:2, S07:2, S08:3, S09:2, S10:3,
+          E01:2, E02:3, E03:4, E04:2, E05:3, E06:3, E07:2, E08:3, E09:3, E10:2,
+          C01:3, C02:5, C03:4, C04:4, C05:4, C06:4, C07:5, C08:3, C09:4, C10:4
+        },
+        bloque2: {
+          verbal:    { ruteo:[1,2,2,1], rama:"ramaAvanzada", segundaMitad:[2,1,1,2] },
+          numerica:  { ruteo:[1,1,2,2], rama:"ramaAvanzada", segundaMitad:[1,1,1,2] },
+          logica:    { ruteo:[1,1,1,2], rama:"ramaAvanzada", segundaMitad:[2,1,1,3] },
+          espacial:  { ruteo:[2,1,1,0], rama:"ramaAvanzada", segundaMitad:[1,2,2,1] },
+          precision: { ruteo:[1,1,2,1], rama:"ramaAvanzada", segundaMitad:[1,1,1,1] }
+        },
+        bloque3: {
+          W01:4, W02:5, W03:4,
+          W04:5, W05:4, W06:3,
+          W07:3, W08:3, W09:3,
+          W10:2, W11:3, W12:3,
+          W13:4, W14:4, W15:5,
+          W16:5, W17:5, W18:4
+        },
+        bloque4: {
+          B01:4, B02:4, B03:2,
+          B04:4, B05:2, B06:4,
+          B07:2, B08:4, B09:2,
+          B10:5, B11:4, B12:2,
+          B13:4, B14:3, B15:2,
+          VAL01:3, VAL02:4, VAL03:2
+        },
+        tiempoTotalSeg: 1860
+      });
+      rep.evaluadoNombre = "Mateo Quispe Paredes (Ejemplo)";
+      rep.codigo = "VOC-MUESTRA-17A";
+      rep.fecha = new Date().toLocaleDateString("es-PE");
+      return rep;
+    }
+
+    function openSampleReportModal() {
+      trackFunnelPhase("2_Vio_Ejemplo_Informe", { detalle: "Abrió modal de muestra completo" });
+      const sampleRep = buildRealisticSampleReportData();
+      const bodyEl = document.getElementById("sampleReportBody");
+      if (bodyEl) {
+        renderReportContentToTarget(sampleRep, bodyEl, { isSample: true, sampleUsuario: "MATEO-7420" });
+      }
+      document.getElementById("sampleModal").classList.add("open");
+    }
+
+    function renderReportContentToTarget(rep, targetEl, opts = {}) {
+      if (!targetEl || !rep) return;
+      const isSample = !!opts.isSample;
+      const arch = getArchetypeForReport(rep);
+      const dualRoutes = computeDualRoutesForReport(rep);
+      const unlockedAddons = isSample ? [] : ((activeSession && activeSession.addons) || []);
+      const doneAddons = isSample ? {} : ((activeSession && activeSession.parsedAddonsRes) || {});
+      const userHandle = isSample ? (opts.sampleUsuario || "MATEO-7420") : ((activeSession && activeSession.miniUsuario) || "");
+      const minsTaken = Math.max(1, Math.round((rep.validez && rep.validez.tiempoTotalSeg ? rep.validez.tiempoTotalSeg : 1200) / 60));
+
+      const sortedAnchors = Object.entries(rep.valoresPct || {}).sort((a, b) => b[1] - a[1]);
+      const topAnchorKey = sortedAnchors[0] ? sortedAnchors[0][0] : "EST";
+      const secondAnchorKey = sortedAnchors[1] ? sortedAnchors[1][0] : "AUT";
+      const topAnchorObj = ANCHOR_DETAILS[topAnchorKey] || ANCHOR_DETAILS.EST;
+
+      const bfOrder = ["CON", "ESTB", "EXT", "APE", "AMA"];
+      const bigFiveHtml = bfOrder.map(k => {
+        const val = (rep.bigFivePct && typeof rep.bigFivePct[k] === "number") ? rep.bigFivePct[k] : 50;
+        const meta = BIGFIVE_DETAILS[k];
+        const nivel = val >= 68 ? "Alto" : (val >= 42 ? "Equilibrado" : "Por fortalecer");
+        const texto = val >= 68 ? meta.alto : (val >= 42 ? meta.medio : meta.bajo);
+        return `
+          <div class="bar-row">
+            <div class="bar-top">
+              <span><strong>${meta.nombre}</strong> <small style="color:var(--text-muted);">(${nivel})</small></span>
+              <strong style="color:var(--gold-bright);">${val}%</strong>
+            </div>
+            <div class="bar-bg"><div class="bar-fg" style="width:${val}%"></div></div>
+            <div class="bar-note">${texto}</div>
+          </div>
+        `;
+      }).join("");
+
+      const addonsPanelHtml = (!isSample && unlockedAddons.length) ? `
+        <div class="report-card no-print" style="border-color:var(--emerald);">
+          <span class="pill-badge">✨ Tus Módulos Complementarios Activos (+S/ 4.90)</span>
+          <h3 style="font-size:19px; color:#fff; margin-bottom:6px;">2das Sesiones Científicas Desbloqueadas con tu Código</h3>
+          <p style="font-size:13px; color:var(--text-soft); margin-bottom:14px;">
+            Al completar cada módulo, su resultado se integra automáticamente en el Anexo Consolidado de la Página 4 de tu PDF:
+          </p>
+          <div class="grid-2">
+            ${unlockedAddons.map(k => {
+              const mod = ADDON_MODULES[k];
+              if (!mod) return "";
+              const resDone = doneAddons[k];
+              return `
+                <div class="info-tile" style="border-color:${resDone ? "rgba(16,185,129,0.5)" : "rgba(212,175,55,0.4)"};">
+                  <span class="tag">${resDone ? "✓ Completado e Integrado" : mod.duracion}</span>
+                  <h4>${mod.titulo}</h4>
+                  <p style="margin-bottom:10px;">${mod.descripcion}</p>
+                  ${resDone
+                    ? `<button class="btn btn-outline btn-block" onclick="viewAddonReport('${k}')">Ver Detalle de ${mod.corto} →</button>`
+                    : `<button class="btn btn-emerald btn-block" onclick="startAddonSession('${k}')">Iniciar Sesión Ahora →</button>`
+                  }
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const pageHeaderMeta = (pageNum) => `
+        <div class="page-meta-bar">
+          <span><strong>Instituto de Orientación Vocacional</strong> • Expediente ${rep.codigo}${userHandle ? " • Usuario: " + userHandle : ""}</span>
+          <span class="page-folio">Página ${pageNum} de 4</span>
+        </div>
+      `;
+
+      const topActionsHtml = isSample ? "" : `
+        <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <button class="btn btn-ghost" onclick="goHome()">← Inicio</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="window.print()">🖨️ Guardar / Imprimir Informe Oficial PDF (4 Páginas)</button>
+          </div>
+        </div>
+      `;
       const arch = getArchetypeForReport(rep);
       const dualRoutes = computeDualRoutesForReport(rep);
       const unlockedAddons = activeSession.addons || [];
@@ -3360,13 +3585,8 @@ ${xrefPos}
         </div>
       `;
 
-      document.getElementById("reportContainer").innerHTML = `
-        <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <button class="btn btn-ghost" onclick="goHome()">← Inicio</button>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="window.print()">🖨️ Guardar / Imprimir Informe Oficial PDF (4 Páginas)</button>
-          </div>
-        </div>
+      targetEl.innerHTML = `
+        ${topActionsHtml}
 
         <!-- ===============================================================
              PÁGINA 1: RESUMEN EJECUTIVO, ARQUETIPO Y ADN VOCACIONAL (RIASEC)
@@ -3382,7 +3602,7 @@ ${xrefPos}
             </div>
             <div style="text-align:right;">
               <div style="font-family:monospace; font-weight:800; color:var(--gold-bright); background:var(--gold-dim); padding:6px 12px; border-radius:9px;">${rep.codigo}</div>
-              ${activeSession.miniUsuario ? `<div style="font-family:monospace; font-size:11.5px; color:#6EE7B7; margin-top:4px;">Usuario: ${activeSession.miniUsuario}</div>` : ""}
+              ${userHandle ? `<div style="font-family:monospace; font-size:11.5px; color:#6EE7B7; margin-top:4px;">Usuario: ${userHandle}</div>` : ""}
             </div>
           </div>
 
